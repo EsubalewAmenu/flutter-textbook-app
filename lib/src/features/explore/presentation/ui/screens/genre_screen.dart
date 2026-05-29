@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
@@ -42,14 +40,15 @@ class _GenreScreenState extends ConsumerState<GenreScreen> {
   void didUpdateWidget(covariant GenreScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.url != widget.url) {
+      page = 1;
       _fetch();
     }
   }
 
   void paginationListener() {
-    if (_scrollController.position.pixels ==
-        _scrollController.position.maxScrollExtent) {
-      ref.watch(genreFeedNotifierProvider(widget.url)).maybeWhen(
+    if (!_scrollController.hasClients) return;
+    if (_scrollController.position.extentAfter < 250) {
+      ref.read(genreFeedNotifierProvider(widget.url)).maybeWhen(
         data: (data) {
           final loadingMore = data.loadingMore;
           if (!loadingMore) {
@@ -57,14 +56,6 @@ class _GenreScreenState extends ConsumerState<GenreScreen> {
             ref
                 .read(genreFeedNotifierProvider(widget.url).notifier)
                 .paginate(page);
-            // Animate to bottom of list
-            Timer(const Duration(milliseconds: 100), () {
-              _scrollController.animateTo(
-                _scrollController.position.maxScrollExtent,
-                duration: const Duration(milliseconds: 100),
-                curve: Curves.easeIn,
-              );
-            });
           }
         },
         orElse: () {

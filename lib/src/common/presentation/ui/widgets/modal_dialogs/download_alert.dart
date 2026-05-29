@@ -48,13 +48,32 @@ class DownloadAlert extends ConsumerStatefulWidget {
 }
 
 class _DownloadAlertState extends ConsumerState<DownloadAlert> {
-  Dio dio = Dio()..interceptors.add(LogmanDioInterceptor());
+  static const _channel = MethodChannel('ethio_digital_library/pdf_renderer');
+
+  late final Dio dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 60),
+      sendTimeout: const Duration(seconds: 60),
+      receiveTimeout: const Duration(minutes: 10),
+      followRedirects: true,
+      headers: const {
+        'accept': 'application/pdf,*/*',
+        'user-agent': 'Mozilla/5.0 FlutterEbookApp',
+      },
+    ),
+  )..interceptors.add(LogmanDioInterceptor());
   int received = 0;
   String progress = '0';
   int total = 0;
 
-  String get fileName =>
-      widget.name.replaceAll(' ', '_').replaceAll(r"\'", "'");
+  String get fileName {
+    final safeId = widget.id.replaceAll(RegExp('[^a-zA-Z0-9_-]+'), '_');
+    final safeName = widget.name
+        .replaceAll(RegExp('[^a-zA-Z0-9_-]+'), '_')
+        .replaceAll(RegExp('_+'), '_')
+        .replaceAll(RegExp('^_|_\$'), '');
+    return '${safeId}_$safeName';
+  }
 
   Future<void> checkPermissionAndDownload() async {
     if (kIsWeb || Platform.isMacOS) {
@@ -82,18 +101,8 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         : await getApplicationDocumentsDirectory();
 
     final String dirPath = path.join(appDocDir!.path, appName);
-    if (Platform.isAndroid) {
-      Directory(appDocDir.path.split('Android')[0] + appName).createSync();
-    } else {
-      Directory(dirPath).createSync();
-    }
-    final String filePath = Platform.isAndroid
-        ? path.join(
-            appDocDir.path.split('Android')[0],
-            appName,
-            '$fileName.pdf',
-          )
-        : path.join(dirPath, '$fileName.pdf');
+    Directory(dirPath).createSync(recursive: true);
+    final String filePath = path.join(dirPath, '$fileName.pdf');
     final File file = File(filePath);
     if (!await file.exists()) {
       await file.create();
@@ -111,19 +120,43 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       return;
     }
 
-    await dio.download(
-      widget.url,
-      filePath,
-      onReceiveProgress: (receivedBytes, totalBytes) {
-        setState(() {
-          received = receivedBytes;
-          total = totalBytes;
-          progress = (received / total * 100).toStringAsFixed(0);
-        });
+    if (Platform.isAndroid) {
+      await _downloadWithAndroidManager(filePath: filePath);
+      return;
+    }
 
-        //Check if download is complete and close the alert dialog
-        if (receivedBytes == totalBytes) {
-          final size = formatBytes(total, 1);
+    final tempPath = '$filePath.part';
+    try {
+      await dio.download(
+        widget.url,
+        tempPath,
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: const {
+            'accept-encoding': 'identity',
+          },
+        ),
+        onReceiveProgress: (receivedBytes, totalBytes) {
+          setState(() {
+            received = receivedBytes;
+            total = totalBytes;
+            progress =
+                total > 0 ? (received / total * 100).toStringAsFixed(0) : '0';
+          });
+
+          // The book is saved after Dio finishes and the .part file is renamed.
+        },
+      );
+      final tempFile = File(tempPath);
+      if (await tempFile.exists()) {
+        final bytes = await tempFile.length();
+        if (bytes > 0) {
+          final file = File(filePath);
+          if (await file.exists()) {
+            await file.delete();
+          }
+          await tempFile.rename(filePath);
+          final size = formatBytes(bytes, 1);
           final book = {
             'id': widget.id,
             'path': filePath,
@@ -133,10 +166,54 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
           };
 
           ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
-          Navigator.pop(context, size);
+          if (mounted) Navigator.pop(context, size);
         }
-      },
-    );
+      }
+    } on DioException {
+      for (final failedPath in [filePath, tempPath]) {
+        final file = File(failedPath);
+        if (await file.exists()) {
+          await file.delete();
+        }
+      }
+      if (!mounted) return;
+      Navigator.pop(context);
+      context.showSnackBarUsingText('Could not download this PDF.');
+    }
+  }
+
+  Future<void> _downloadWithAndroidManager({required String filePath}) async {
+    try {
+      final sizeBytes = await _channel.invokeMethod<int>(
+        'downloadPdf',
+        {
+          'url': widget.url,
+          'path': filePath,
+          'downloadId': widget.id,
+        },
+      );
+      final size = formatBytes(sizeBytes ?? 0, 1);
+      final book = {
+        'id': widget.id,
+        'path': filePath,
+        'image': widget.image,
+        'size': size,
+        'name': widget.name,
+      };
+
+      ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
+      if (mounted) Navigator.pop(context, size);
+    } on PlatformException catch (error) {
+      final file = File(filePath);
+      if (await file.exists()) {
+        await file.delete();
+      }
+      if (!mounted) return;
+      Navigator.pop(context);
+      context.showSnackBarUsingText(
+        error.message ?? 'Could not download this PDF.',
+      );
+    }
   }
 
   Future<void> _copyAsset({required String filePath}) async {
@@ -167,7 +244,30 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   @override
   void initState() {
     super.initState();
+    _channel.setMethodCallHandler(_handleNativeDownloadProgress);
     checkPermissionAndDownload();
+  }
+
+  @override
+  void dispose() {
+    _channel.setMethodCallHandler(null);
+    super.dispose();
+  }
+
+  Future<void> _handleNativeDownloadProgress(MethodCall call) async {
+    if (call.method != 'downloadProgress' || !mounted) return;
+    final args = Map<String, dynamic>.from(call.arguments as Map);
+    if (args['downloadId'] != widget.id) return;
+
+    final receivedBytes = args['received'] as int? ?? 0;
+    final totalBytes = args['total'] as int? ?? 0;
+    setState(() {
+      received = receivedBytes;
+      total = totalBytes;
+      progress = totalBytes > 0
+          ? (receivedBytes / totalBytes * 100).toStringAsFixed(0)
+          : '0';
+    });
   }
 
   @override

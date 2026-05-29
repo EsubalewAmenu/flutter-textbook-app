@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -242,16 +244,90 @@ class _CategoryChips extends StatelessWidget {
   }
 }
 
-class _ChapterDownloadsSection extends StatelessWidget {
+class _ChapterDownloadsSection extends StatefulWidget {
   final Entry entry;
 
   const _ChapterDownloadsSection({required this.entry});
 
   @override
+  State<_ChapterDownloadsSection> createState() =>
+      _ChapterDownloadsSectionState();
+}
+
+class _ChapterDownloadsSectionState extends State<_ChapterDownloadsSection> {
+  late final Future<List<_ChapterTab>> _tabs = _loadTabs(widget.entry);
+  int _selectedIndex = 0;
+
+  @override
   Widget build(BuildContext context) {
+    return FutureBuilder<List<_ChapterTab>>(
+      future: _tabs,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const LoadingWidget();
+        }
+
+        final tabs = snapshot.data ?? _fallbackTabs(widget.entry);
+        final selectedTab = tabs[_selectedIndex.clamp(0, tabs.length - 1)];
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (var index = 0; index < tabs.length; index++)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: ChoiceChip(
+                        label: Text(tabs[index].title),
+                        selected: _selectedIndex == index,
+                        onSelected: (_) {
+                          setState(() => _selectedIndex = index);
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            for (final material in selectedTab.materials)
+              _ChapterMaterialSection(
+                entry: widget.entry,
+                material: material,
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ChapterMaterialSection extends StatelessWidget {
+  final Entry entry;
+  final _ChapterMaterial material;
+
+  const _ChapterMaterialSection({
+    required this.entry,
+    required this.material,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final showTitle = material.title != entry.title?.t;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final chapter in _chaptersFor(entry))
+        if (showTitle)
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0, bottom: 2.0),
+            child: Text(
+              material.title,
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        for (final chapter in material.chapters)
           _ChapterDownloadTile(entry: entry, chapter: chapter),
       ],
     );
@@ -267,7 +343,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
     required this.chapter,
   });
 
-  String get id => '${entry.id!.t}-chapter-${chapter.number}';
+  String get id => chapter.id;
   String get title => '${entry.title!.t} - ${chapter.title}';
 
   @override
@@ -300,7 +376,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
         onPressed: () {
           DownloadAlert.show(
             context: context,
-            url: entry.link![3].href!,
+            url: chapter.url,
             name: title,
             image: '${entry.link![1].href}',
             id: id,
@@ -387,47 +463,129 @@ class _SectionTitle extends StatelessWidget {
 }
 
 class _BookChapter {
-  final int number;
+  final String id;
   final String title;
   final String subtitle;
+  final String url;
 
   const _BookChapter({
-    required this.number,
+    required this.id,
     required this.title,
     required this.subtitle,
+    required this.url,
   });
 }
 
-List<_BookChapter> _chaptersFor(Entry entry) {
-  final subject = _subjectFor(entry);
-  final count = subject == 'Civics' ? 8 : 6;
+class _ChapterTab {
+  final String title;
+  final List<_ChapterMaterial> materials;
+
+  const _ChapterTab({
+    required this.title,
+    required this.materials,
+  });
+}
+
+class _ChapterMaterial {
+  final String id;
+  final String title;
+  final List<_BookChapter> chapters;
+
+  const _ChapterMaterial({
+    required this.id,
+    required this.title,
+    required this.chapters,
+  });
+}
+
+Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
+  final raw = await rootBundle.loadString('assets/data/local_catalog.json');
+  final json = jsonDecode(raw) as Map<String, dynamic>;
+  final groups = json['chapterGroups'] as Map<String, dynamic>?;
+  final group = groups?[entry.id?.t] as List<dynamic>?;
+  if (group == null || group.isEmpty) {
+    return _fallbackTabs(entry);
+  }
+
+  return group.map((tabJson) {
+    final tab = tabJson as Map<String, dynamic>;
+    final materialsJson = tab['materials'] as List<dynamic>? ?? [];
+    return _ChapterTab(
+      title: tab['title'] as String? ?? 'PDF',
+      materials: materialsJson.map((materialJson) {
+        final material = materialJson as Map<String, dynamic>;
+        return _ChapterMaterial(
+          id: material['id'] as String? ?? entry.id!.t!,
+          title: material['title'] as String? ?? entry.title!.t!,
+          chapters: _chaptersFromJson(
+            material['chapters'] as List<dynamic>?,
+            material['id'] as String? ?? entry.id!.t!,
+            material['title'] as String? ?? entry.title!.t!,
+            material['url'] as String? ?? entry.link![3].href!,
+          ),
+        );
+      }).toList(),
+    );
+  }).toList();
+}
+
+List<_BookChapter> _chaptersFromJson(
+  List<dynamic>? chaptersJson,
+  String materialId,
+  String materialTitle,
+  String materialUrl,
+) {
+  if (chaptersJson == null || chaptersJson.isEmpty) {
+    return _fallbackChapters(materialId, materialTitle, materialUrl);
+  }
+
+  return chaptersJson.map((chapterJson) {
+    final chapter = chapterJson as Map<String, dynamic>;
+    return _BookChapter(
+      id: chapter['id'] as String? ?? materialId,
+      title: chapter['title'] as String? ?? 'Chapter',
+      subtitle: chapter['subtitle'] as String? ?? '$materialTitle PDF',
+      url: chapter['url'] as String? ?? materialUrl,
+    );
+  }).toList();
+}
+
+List<_BookChapter> _fallbackChapters(
+  String materialId,
+  String materialTitle,
+  String url,
+) {
+  final count = materialTitle.contains('Civics') ? 8 : 6;
   return List.generate(
     count,
     (index) {
       final number = index + 1;
       return _BookChapter(
-        number: number,
+        id: '$materialId-chapter-$number',
         title: 'Chapter $number',
-        subtitle: '$subject chapter $number PDF',
+        subtitle: '$materialTitle chapter $number PDF',
+        url: url,
       );
     },
   );
 }
 
-String _subjectFor(Entry entry) {
-  final labels =
-      entry.category?.map((category) => category.label).toList() ?? [];
-  for (final label in labels) {
-    if (label == null) continue;
-    if (label == 'PDF' ||
-        label == 'Textbook' ||
-        label == 'Guidebook' ||
-        label == 'Old Curriculum' ||
-        label == 'New Curriculum' ||
-        label.startsWith('Grade ')) {
-      continue;
-    }
-    return label;
-  }
-  return 'Book';
+List<_ChapterTab> _fallbackTabs(Entry entry) {
+  final title = entry.title!.t ?? 'PDF';
+  return [
+    _ChapterTab(
+      title: 'PDF',
+      materials: [
+        _ChapterMaterial(
+          id: entry.id!.t!,
+          title: title,
+          chapters: _fallbackChapters(
+            entry.id!.t!,
+            title,
+            entry.link![3].href!,
+          ),
+        ),
+      ],
+    ),
+  ];
 }

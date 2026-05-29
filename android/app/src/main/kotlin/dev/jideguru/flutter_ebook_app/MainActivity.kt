@@ -12,7 +12,9 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.net.HttpURLConnection
+import java.net.InetAddress
 import java.net.URL
+import java.net.UnknownHostException
 
 class MainActivity : FlutterActivity() {
     private val channel = "ethio_digital_library/pdf_renderer"
@@ -71,7 +73,20 @@ class MainActivity : FlutterActivity() {
                 if (destination.exists()) destination.delete()
                 if (partial.exists()) partial.delete()
 
-                val connection = URL(url).openConnection() as HttpURLConnection
+                val parsedUrl = URL(url)
+                if (!resolveHostWithRetry(parsedUrl.host)) {
+                    partial.delete()
+                    runOnUiThread {
+                        result.error(
+                            "download_dns_error",
+                            "Could not resolve ${parsedUrl.host}. Please check the device DNS/network or move the PDFs to a stable CDN/domain.",
+                            url,
+                        )
+                    }
+                    return@Thread
+                }
+
+                val connection = parsedUrl.openConnection() as HttpURLConnection
                 connection.instanceFollowRedirects = true
                 connection.connectTimeout = 60_000
                 connection.readTimeout = 10 * 60_000
@@ -140,6 +155,21 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }.start()
+    }
+
+    private fun resolveHostWithRetry(host: String): Boolean {
+        if (host.isBlank()) return false
+
+        repeat(3) { attempt ->
+            try {
+                InetAddress.getAllByName(host)
+                return true
+            } catch (_: UnknownHostException) {
+                if (attempt < 2) Thread.sleep(1_000)
+            }
+        }
+
+        return false
     }
 
     private fun sendDownloadProgress(downloadId: String, received: Long, total: Long) {

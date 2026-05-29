@@ -87,6 +87,37 @@ const subjectNames = new Map(
   }),
 );
 
+const parentConfigs = [
+  ['University', 'University Courses', 'Courses', 'university'],
+  ['High School', 'Grade 9-12', 'Grade Levels', 'high-school'],
+  ['Entrance', 'EUEE Exams', 'Exams', 'entrance'],
+  ['Ministry', 'Addis Ababa Exams', 'Exams', 'ministry'],
+  ['Addis Ababa City', 'Grade 1-8', 'Grade Levels', 'addis-ababa-city'],
+  ['Dire Dawa', 'Grade 1-8', 'Grade Levels', 'dire-dawa'],
+  ['Oromia Region', 'Grade 1-8', 'Grade Levels', 'oromia-region'],
+  ['Amhara Region', 'Grade 1-8', 'Grade Levels', 'amhara-region'],
+  ['Tigray Region', 'Grade 1-8', 'Grade Levels', 'tigray-region'],
+  ['Harari Region', 'Grade 1-8', 'Grade Levels', 'harari-region'],
+  ['Old Books', 'Archive', 'Books', 'old-books'],
+].map(([title, subtitle, button, code]) => ({title, subtitle, button, code}));
+
+const parentAliases = new Map(
+  Object.entries({
+    addisAbeba: 'addis-ababa-city',
+    amhara: 'amhara-region',
+    dire: 'dire-dawa',
+    EUEE: 'entrance',
+    harari: 'harari-region',
+    highSchool: 'high-school',
+    kgAddis: 'addis-ababa-city',
+    ministry: 'ministry',
+    MoeOld: 'old-books',
+    oromia: 'oromia-region',
+    tigray: 'tigray-region',
+    university: 'university',
+  }),
+);
+
 class Node {
   constructor({title, code, subtitle = '', summary = '', cover = ''}) {
     this.title = title;
@@ -95,7 +126,7 @@ class Node {
     this.summary = summary;
     this.cover = cover;
     this.children = new Map();
-    this.books = [];
+    this.books = new Map();
   }
 
   child({title, code, subtitle = '', summary = '', cover = ''}) {
@@ -107,6 +138,26 @@ class Node {
     }
     return this.children.get(code);
   }
+}
+
+const root = new Node({
+  title: 'Ethio Digital Library',
+  code: 'root',
+  subtitle: 'All in One',
+});
+
+const parents = new Map();
+for (const config of parentConfigs) {
+  parents.set(
+    config.code,
+    root.child({
+      title: config.title,
+      code: config.code,
+      subtitle: config.subtitle,
+      summary: `${config.title} section with ${config.subtitle.toLowerCase()} PDF materials.`,
+      cover: config.code,
+    }),
+  );
 }
 
 const author = (name) => ({
@@ -140,83 +191,17 @@ const collectionEntry = (node) => ({
 
 const bookEntry = (book) => ({
   title: {'$t': book.title},
-  id: {'$t': `pdf-${book.code}`},
+  id: {'$t': book.id},
   author: author(book.owner),
   summary: {'$t': book.summary},
   category: book.categories.map((label) => ({label})),
   link: [
     {href: `/books/${book.code}`},
     {href: `local-cover:${book.cover}`},
-    {href: book.url},
-    {href: book.url},
+    {href: book.defaultUrl},
+    {href: book.defaultUrl},
   ],
 });
-
-const parentConfigs = [
-  ['University', 'University Courses', 'Courses', 'university'],
-  ['High School', 'Grade 9-12', 'Grade Levels', 'high-school'],
-  ['Entrance', 'EUEE Exams', 'Exams', 'entrance'],
-  ['Ministry', 'Addis Ababa Exams', 'Exams', 'ministry'],
-  ['Addis Ababa City', 'Grade 1-8', 'Grade Levels', 'addis-ababa-city'],
-  ['Dire Dawa', 'Grade 1-8', 'Grade Levels', 'dire-dawa'],
-  ['Oromia Region', 'Grade 1-8', 'Grade Levels', 'oromia-region'],
-  ['Amhara Region', 'Grade 1-8', 'Grade Levels', 'amhara-region'],
-  ['Tigray Region', 'Grade 1-8', 'Grade Levels', 'tigray-region'],
-  ['Harari Region', 'Grade 1-8', 'Grade Levels', 'harari-region'],
-  ['Old Books', 'Archive', 'Books', 'old-books'],
-  ['Grammar', 'English Practice', 'Books', 'grammar'],
-].map(([title, subtitle, button, code]) => ({title, subtitle, button, code}));
-
-const root = new Node({
-  title: 'Ethio Digital Library',
-  code: 'root',
-  subtitle: 'All in One',
-});
-
-const parents = new Map();
-for (const config of parentConfigs) {
-  parents.set(
-    config.code,
-    root.child({
-      title: config.title,
-      code: config.code,
-      subtitle: config.subtitle,
-      summary: `${config.title} section with ${config.subtitle.toLowerCase()} PDF materials.`,
-      cover: config.code,
-    }),
-  );
-}
-
-const parentAliases = new Map(
-  Object.entries({
-    addisAbeba: 'addis-ababa-city',
-    amhara: 'amhara-region',
-    dire: 'dire-dawa',
-    EUEE: 'entrance',
-    harari: 'harari-region',
-    highSchool: 'high-school',
-    kgAddis: 'addis-ababa-city',
-    ministry: 'ministry',
-    MoeOld: 'old-books',
-    oromia: 'oromia-region',
-    tigray: 'tigray-region',
-    university: 'university',
-  }),
-);
-
-const gradeInfo = (segment) => {
-  const match = segment.match(/^grade(\d+)(NC|OC)$/i);
-  if (!match) return null;
-  const grade = Number(match[1]);
-  const curriculum = match[2].toUpperCase() === 'NC' ? 'New' : 'Old';
-  return {
-    grade,
-    curriculum,
-    title: `Grade ${grade}`,
-    subtitle: `${curriculum} Curriculum`,
-    codePart: `grade-${grade}-${curriculum.toLowerCase()}`,
-  };
-};
 
 const normalizeUrl = (line) => {
   const start = line.indexOf(remoteRoot);
@@ -226,6 +211,20 @@ const normalizeUrl = (line) => {
   if (pdfIndex === -1) return null;
   url = url.slice(0, pdfIndex + 4);
   return encodeURI(url);
+};
+
+const gradeInfo = (segment) => {
+  const match = segment.match(/^grade(\d+)(NC|OC)$/i);
+  if (!match) return null;
+  const grade = Number(match[1]);
+  const curriculum = match[2].toUpperCase() === 'NC' ? 'Current' : 'Old';
+  return {
+    grade,
+    curriculum,
+    gradeTitle: `Grade ${grade}`,
+    gradeCode: `grade-${grade}`,
+    curriculumLabel: `${curriculum} Curriculum`,
+  };
 };
 
 const subjectTitle = (fileName) => {
@@ -240,22 +239,121 @@ const subjectTitle = (fileName) => {
   };
 };
 
-const examTitle = (fileName) => {
-  const baseName = fileName.replace(/\.pdf$/i, '');
-  const cleaned = baseName.replace(/_Compressed$/i, '');
-  return titleCase(cleaned);
+const tabTitleFor = ({curriculum, type}) => {
+  const typeLabel = type === 'Guidebook' ? 'Guidebooks' : 'Textbooks';
+  return `${curriculum} Curriculum ${typeLabel}`;
 };
 
-const addBook = ({node, owner, url, pathParts, title, categories, cover}) => {
-  const code = clean(pathParts.join('-'));
-  node.books.push({
-    title,
-    code,
-    owner,
+const chapterListFor = ({materialId, materialTitle, subject, url}) => {
+  const count = subject === 'Civics' ? 8 : 6;
+  return Array.from({length: count}, (_, index) => {
+    const number = index + 1;
+    return {
+      id: `${materialId}-chapter-${number}`,
+      title: `Chapter ${number}`,
+      subtitle: `${materialTitle} chapter ${number} PDF`,
+      url,
+    };
+  });
+};
+
+const addGroupedBook = ({
+  node,
+  owner,
+  url,
+  pathParts,
+  subject,
+  gradeTitle,
+  curriculum,
+  type,
+  cover,
+}) => {
+  const groupCode = clean([node.code, subject.raw].join('-'));
+  const id = `pdf-${groupCode}`;
+  const title = subject.subject;
+  if (!node.books.has(id)) {
+    node.books.set(id, {
+      id,
+      code: groupCode,
+      title,
+      owner,
+      cover: subject.raw,
+      defaultUrl: url,
+      summary: `${title} PDF materials from ${owner}. Choose the curriculum and book type, then download only the chapter you need.`,
+      categories: ['PDF', gradeTitle, subject.subject],
+      tabs: new Map(),
+    });
+  }
+
+  const book = node.books.get(id);
+  if (book.defaultUrl == null) book.defaultUrl = url;
+
+  const tabTitle = tabTitleFor({curriculum, type});
+  if (!book.tabs.has(tabTitle)) {
+    book.tabs.set(tabTitle, {
+      title: tabTitle,
+      materials: [],
+    });
+  }
+
+  const materialCode = clean(pathParts.join('-'));
+  const materialId = `pdf-${materialCode}`;
+  const materialTitle = `${subject.subject} ${type}`;
+  book.tabs.get(tabTitle).materials.push({
+    id: materialId,
+    title: materialTitle,
+    subtitle: `${gradeTitle} ${curriculum} Curriculum`,
     url,
     cover,
-    summary: `${title} PDF from ${owner}. Download it once, then read it inside the app.`,
+    type,
+    curriculum,
+    chapters: chapterListFor({
+      materialId,
+      materialTitle,
+      subject: subject.subject,
+      url,
+    }),
+  });
+};
+
+const addFlatBook = ({node, owner, url, pathParts, title, categories, cover}) => {
+  const groupCode = clean(pathParts.join('-'));
+  const id = `pdf-${groupCode}`;
+  const titleIncludesCivics = title.includes('Civics');
+  node.books.set(id, {
+    id,
+    code: groupCode,
+    title,
+    owner,
+    cover,
+    defaultUrl: url,
+    summary: `${title} PDF from ${owner}. Download only the chapter you need.`,
     categories: ['PDF', ...categories],
+    tabs: new Map([
+      [
+        'PDF',
+        {
+          title: 'PDF',
+          materials: [
+            {
+              id,
+              title,
+              subtitle: categories.join(' - '),
+              url,
+              cover,
+              type: 'PDF',
+              curriculum: '',
+              chapters: chapterListFor({
+                materialId: id,
+                materialTitle: title,
+                subject: titleIncludesCivics ? 'Civics' : title,
+                url,
+              }),
+            },
+          ],
+        },
+      ],
+    ]),
   });
 };
 
@@ -274,17 +372,19 @@ const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) 
       title: kgTitle,
       code: `${parent.code}-${clean(gradeSegment)}`,
       subtitle: 'KG',
-      summary: `${kgTitle} PDF books.`,
+      summary: `${kgTitle} PDF subjects.`,
       cover: gradeSegment,
     });
     const subject = subjectTitle(fileName);
-    addBook({
+    addGroupedBook({
       node: levelNode,
       owner,
       url,
       pathParts: [parent.code, gradeSegment, fileName],
-      title: `${subject.subject} ${subject.type}`,
-      categories: [kgTitle, subject.subject, subject.type],
+      subject,
+      gradeTitle: kgTitle,
+      curriculum: 'Current',
+      type: subject.type,
       cover: `${subject.raw}-${subject.type.toLowerCase()}`,
     });
     return;
@@ -293,23 +393,28 @@ const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) 
   const info = gradeInfo(gradeSegment);
   if (!info) return;
   const gradeNode = parent.child({
-    title: info.title,
-    code: `${parent.code}-${info.codePart}`,
-    subtitle: info.subtitle,
-    summary: `${owner} ${info.title} ${info.subtitle.toLowerCase()} PDF books.`,
-    cover: info.codePart,
+    title: info.gradeTitle,
+    code: `${parent.code}-${info.gradeCode}`,
+    subtitle: 'Grade Level',
+    summary: `${owner} ${info.gradeTitle} subjects.`,
+    cover: info.gradeCode,
   });
   const subject = subjectTitle(fileName);
-  addBook({
+  addGroupedBook({
     node: gradeNode,
     owner,
     url,
     pathParts: [parent.code, gradeSegment, fileName],
-    title: `${subject.subject} ${subject.type}`,
-    categories: [info.title, info.subtitle, subject.subject, subject.type],
+    subject,
+    gradeTitle: info.gradeTitle,
+    curriculum: info.curriculum,
+    type: subject.type,
     cover: `${subject.raw}-${subject.type.toLowerCase()}`,
   });
 };
+
+const examTitle = (fileName) =>
+  titleCase(fileName.replace(/\.pdf$/i, '').replace(/_Compressed$/i, ''));
 
 const routeBook = (url) => {
   const rawPath = decodeURI(url.slice(remoteRoot.length));
@@ -339,10 +444,10 @@ const routeBook = (url) => {
       title: year,
       code: `${groupCode}-${clean(year)}`,
       subtitle: 'Exam Year',
-      summary: `${year} entrance exam PDF books.`,
+      summary: `${year} entrance exam PDFs.`,
       cover: `exam-${year}`,
     });
-    addBook({
+    addFlatBook({
       node: yearNode,
       owner: groupTitle,
       url,
@@ -372,7 +477,7 @@ const routeBook = (url) => {
       cover: `exam-${year}`,
     });
     const subject = subjectTitle(fileName);
-    addBook({
+    addFlatBook({
       node: yearNode,
       owner: 'Ministry of Education',
       url,
@@ -396,7 +501,7 @@ const routeBook = (url) => {
       cover: `university-${clean(stream)}`,
     });
     const subject = subjectTitle(fileName);
-    addBook({
+    addFlatBook({
       node: streamNode,
       owner: 'University Courses',
       url,
@@ -419,8 +524,12 @@ const routeBook = (url) => {
     return true;
   }
 
-  const owner = parent.title;
-  addGradeBook({parent, owner, url, parts: parts.slice(1)});
+  addGradeBook({
+    parent,
+    owner: parent.title,
+    url,
+    parts: parts.slice(1),
+  });
   return true;
 };
 
@@ -428,27 +537,46 @@ const orderNodes = (nodes) =>
   [...nodes].sort((a, b) => {
     const gradeA = a.title.match(/^Grade (\d+)$/)?.[1];
     const gradeB = b.title.match(/^Grade (\d+)$/)?.[1];
-    if (gradeA && gradeB) {
-      const byGrade = Number(gradeB) - Number(gradeA);
-      if (byGrade !== 0) return byGrade;
-      return a.subtitle.localeCompare(b.subtitle);
-    }
+    if (gradeA && gradeB) return Number(gradeB) - Number(gradeA);
     return a.title.localeCompare(b.title);
   });
 
 const orderBooks = (books) =>
   [...books].sort((a, b) => a.title.localeCompare(b.title));
 
+const chapterGroups = {};
+
+const materialToJson = (material) => ({
+  id: material.id,
+  title: material.title,
+  subtitle: material.subtitle,
+  url: material.url,
+  cover: material.cover,
+  chapters: material.chapters,
+});
+
+const tabToJson = ([, tab]) => ({
+  title: tab.title,
+  materials: tab.materials
+    .sort((a, b) => a.title.localeCompare(b.title))
+    .map(materialToJson),
+});
+
 const collectFeeds = (node, feeds) => {
   if (node !== root) {
+    const books = orderBooks(node.books.values());
     feeds[urlFor(node.code)] = feed(node.title, [
       ...orderNodes(node.children.values()).map(collectionEntry),
-      ...orderBooks(node.books).map(bookEntry),
+      ...books.map(bookEntry),
     ]);
+
+    for (const book of books) {
+      chapterGroups[book.id] = [...book.tabs.entries()]
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(tabToJson);
+    }
   }
-  for (const child of node.children.values()) {
-    collectFeeds(child, feeds);
-  }
+  for (const child of node.children.values()) collectFeeds(child, feeds);
 };
 
 const raw = await fs.readFile(urlsPath, 'utf8');
@@ -471,44 +599,39 @@ const hiddenLinks = [
   ['Library', base],
 ];
 
-const parentEntries = parentConfigs
+const activeParents = parentConfigs
   .map((config) => parents.get(config.code))
-  .filter((node) => node.children.size || node.books.length)
-  .map(collectionEntry);
-
-const parentLinks = parentConfigs
-  .map((config) => parents.get(config.code))
-  .filter((node) => node.children.size || node.books.length)
-  .map((node) => ({title: node.title, href: urlFor(node.code)}));
+  .filter((node) => node.children.size || node.books.size);
 
 const feeds = {
   [base]: feed(
     'Ethio Digital Library',
-    parentEntries,
-    hiddenLinks.map(([title, href]) => ({title, href})).concat(parentLinks),
+    activeParents.map(collectionEntry),
+    hiddenLinks
+      .map(([title, href]) => ({title, href}))
+      .concat(activeParents.map((node) => ({title: node.title, href: urlFor(node.code)}))),
   ),
 };
 
 feeds['/publicdomain/browse/homepage_selection.atom'] = feeds[base];
 feeds['/publicdomain/browse/recent.atom'] = feed(
   'Recently Added PDFs',
-  [...urls]
-    .slice(-20)
-    .map((url) => {
-      const rawPath = decodeURI(url.slice(remoteRoot.length));
-      const parts = rawPath.split('/').filter(Boolean);
-      const fileName = parts.at(-1);
-      const subject = subjectTitle(fileName);
-      return bookEntry({
-        title: `${subject.subject} ${subject.type}`,
-        code: clean(`recent-${rawPath}`),
-        owner: 'Ethio Digital Library',
-        url,
-        cover: `${subject.raw}-${subject.type.toLowerCase()}`,
-        summary: `${subject.subject} PDF from the latest catalog import.`,
-        categories: ['PDF', 'Recently Added', subject.subject],
-      });
-    }),
+  [...urls].slice(-20).map((url) => {
+    const rawPath = decodeURI(url.slice(remoteRoot.length));
+    const parts = rawPath.split('/').filter(Boolean);
+    const fileName = parts.at(-1);
+    const subject = subjectTitle(fileName);
+    return bookEntry({
+      id: `pdf-${clean(`recent-${rawPath}`)}`,
+      title: subject.subject,
+      code: clean(`recent-${rawPath}`),
+      owner: 'Ethio Digital Library',
+      defaultUrl: url,
+      cover: subject.raw,
+      summary: `${subject.subject} PDF from the latest catalog import.`,
+      categories: ['PDF', 'Recently Added', subject.subject],
+    });
+  }),
 );
 
 collectFeeds(root, feeds);
@@ -525,5 +648,10 @@ for (const name of [
   feeds[`/authors/${clean(name)}.atom`] = feed(name, []);
 }
 
-await fs.writeFile(outputPath, `${JSON.stringify({feeds}, null, 2)}\n`);
-console.log(`Read ${urls.length} URLs, routed ${routed}, wrote ${Object.keys(feeds).length} feeds.`);
+await fs.writeFile(
+  outputPath,
+  `${JSON.stringify({feeds, chapterGroups}, null, 2)}\n`,
+);
+console.log(
+  `Read ${urls.length} URLs, routed ${routed}, wrote ${Object.keys(feeds).length} feeds and ${Object.keys(chapterGroups).length} chapter groups.`,
+);

@@ -9,6 +9,7 @@ class BookCover extends StatelessWidget {
   final double? width;
   final double? height;
   final BoxFit fit;
+  final bool showGeneratedLocalCover;
 
   const BookCover({
     super.key,
@@ -18,6 +19,7 @@ class BookCover extends StatelessWidget {
     this.width,
     this.height,
     this.fit = BoxFit.cover,
+    this.showGeneratedLocalCover = false,
   });
 
   bool get _isLocalCover => source.startsWith('local-cover:');
@@ -25,11 +27,27 @@ class BookCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (_isLocalCover) {
-      return _GeneratedCover(
-        title: title,
-        author: author,
+      if (showGeneratedLocalCover) {
+        return _GeneratedCover(
+          title: title,
+          author: author,
+          width: width,
+          height: height,
+        );
+      }
+
+      final coverName = source.replaceFirst('local-cover:', '').trim();
+      return Image.asset(
+        'assets/images/${coverName.isEmpty ? 'place' : coverName}.png',
+        fit: fit,
         width: width,
         height: height,
+        errorBuilder: (_, __, ___) => Image.asset(
+          'assets/images/place.png',
+          fit: fit,
+          width: width,
+          height: height,
+        ),
       );
     }
 

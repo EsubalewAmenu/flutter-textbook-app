@@ -47,6 +47,7 @@ class BookCard extends ConsumerWidget {
                 source: img,
                 title: entry.title?.t ?? '',
                 author: entry.author?.name?.t,
+                showGeneratedLocalCover: true,
               ),
             ),
           ),

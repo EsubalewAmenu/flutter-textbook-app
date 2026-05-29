@@ -545,6 +545,24 @@ const orderNodes = (nodes) =>
 const orderBooks = (books) =>
   [...books].sort((a, b) => a.title.localeCompare(b.title));
 
+const tabOrder = new Map(
+  [
+    'Textbooks',
+    "Teacher's Guide",
+    'Old Curriculum Textbooks',
+    "Old Curriculum Teacher's Guide",
+    'Book',
+  ].map((title, index) => [title, index]),
+);
+
+const orderTabs = (tabs) =>
+  [...tabs].sort((a, b) => {
+    const orderA = tabOrder.get(a[0]) ?? tabOrder.size;
+    const orderB = tabOrder.get(b[0]) ?? tabOrder.size;
+    if (orderA !== orderB) return orderA - orderB;
+    return a[0].localeCompare(b[0]);
+  });
+
 const chapterGroups = {};
 
 const materialToJson = (material) => ({
@@ -572,9 +590,7 @@ const collectFeeds = (node, feeds) => {
     ]);
 
     for (const book of books) {
-      chapterGroups[book.id] = [...book.tabs.entries()]
-        .sort((a, b) => a[0].localeCompare(b[0]))
-        .map(tabToJson);
+      chapterGroups[book.id] = orderTabs(book.tabs.entries()).map(tabToJson);
     }
   }
   for (const child of node.children.values()) collectFeeds(child, feeds);

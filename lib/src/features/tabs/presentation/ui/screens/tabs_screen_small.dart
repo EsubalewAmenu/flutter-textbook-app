@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
+import 'package:flutter_ebook_app/src/features/features.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,7 +12,6 @@ class TabsScreenSmall extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AutoTabsRouter(
       routes: const [
-        HomeRoute(),
         ExploreRoute(),
         SettingsRoute(),
       ],
@@ -31,10 +31,6 @@ class TabsScreenSmall extends ConsumerWidget {
             type: BottomNavigationBarType.fixed,
             items: const <BottomNavigationBarItem>[
               BottomNavigationBarItem(
-                icon: Icon(Feather.home),
-                label: 'Home',
-              ),
-              BottomNavigationBarItem(
                 icon: Icon(Feather.compass),
                 label: 'Explore',
               ),
@@ -43,7 +39,10 @@ class TabsScreenSmall extends ConsumerWidget {
                 label: 'Settings',
               ),
             ],
-            onTap: tabsRouter.setActiveIndex,
+            onTap: (index) {
+              ref.read(currentTabNotifierProvider).changePage(index);
+              tabsRouter.setActiveIndex(index);
+            },
             currentIndex: tabsRouter.activeIndex,
           ),
         );

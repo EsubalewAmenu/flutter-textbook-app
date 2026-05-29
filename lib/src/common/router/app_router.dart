@@ -22,23 +22,7 @@ class AppRouter extends _$AppRouter {
           child: child,
         ),
         children: <AutoRoute>[
-          RedirectRoute(path: '', redirectTo: 'home-tab'),
-          CupertinoRoute(
-            page: HomeRoute.page,
-            path: 'home-tab',
-            children: [
-              CustomRoute(
-                transitionsBuilder: (_, __, ___, child) => child,
-                page: BookDetailsRoute.page,
-                path: 'book-details-nested-tab',
-              ),
-              CustomRoute(
-                transitionsBuilder: (_, __, ___, child) => child,
-                page: GenreRoute.page,
-                path: 'genre-nested-tab',
-              ),
-            ],
-          ),
+          RedirectRoute(path: '', redirectTo: 'explore-tab'),
           CupertinoRoute(
             page: ExploreRoute.page,
             path: 'explore-tab',

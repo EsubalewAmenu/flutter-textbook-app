@@ -28,7 +28,8 @@ class BookItem extends ConsumerWidget {
       width: 150,
       child: InkWell(
         onTap: () {
-          final bool isHomeTab = ref.read(currentTabNotifierProvider).isHomeTab;
+          final bool isLibraryTab =
+              ref.read(currentTabNotifierProvider).isLibraryTab;
           final route = BookDetailsRoute(
             entry: entry,
             imgTag: imgTag,
@@ -36,7 +37,7 @@ class BookItem extends ConsumerWidget {
             authorTag: authorTag,
           );
 
-          if (context.isLargeScreen && isHomeTab) {
+          if (context.isLargeScreen && isLibraryTab) {
             context.router.replace(route);
           } else {
             context.router.push(route);

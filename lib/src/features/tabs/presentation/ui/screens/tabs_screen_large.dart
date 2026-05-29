@@ -12,7 +12,6 @@ class TabsScreenLarge extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AutoTabsRouter(
       routes: const [
-        HomeRoute(),
         ExploreRoute(),
         SettingsRoute(),
       ],
@@ -32,7 +31,7 @@ class TabsScreenLarge extends ConsumerWidget {
                 ),
                 selectedIndex: tabsRouter.activeIndex,
                 onDestinationSelected: (index) {
-                  ref.read(currentTabNotifierProvider).value = index;
+                  ref.read(currentTabNotifierProvider).changePage(index);
                   tabsRouter.setActiveIndex(index);
                 },
                 labelType: NavigationRailLabelType.all,
@@ -40,10 +39,6 @@ class TabsScreenLarge extends ConsumerWidget {
                 indicatorColor:
                     context.theme.colorScheme.secondary.withOpacity(0.5),
                 destinations: const <NavigationRailDestination>[
-                  NavigationRailDestination(
-                    icon: Icon(Feather.home),
-                    label: Text('Home'),
-                  ),
                   NavigationRailDestination(
                     icon: Icon(Feather.compass),
                     label: Text('Explore'),

@@ -18,14 +18,14 @@ void openLibraryEntry({
   required String titleTag,
   required String authorTag,
 }) {
-  final isHomeTab = ref.read(currentTabNotifierProvider).isHomeTab;
+  final isLibraryTab = ref.read(currentTabNotifierProvider).isLibraryTab;
 
   if (isLibraryCollection(entry)) {
     final route = GenreRoute(
       title: entry.title?.t ?? 'Digital Library',
       url: entry.link![3].href!,
     );
-    if (context.isLargeScreen && isHomeTab) {
+    if (context.isLargeScreen && isLibraryTab) {
       context.router.replace(route);
     } else {
       context.router.push(route);
@@ -40,7 +40,7 @@ void openLibraryEntry({
     authorTag: authorTag,
   );
 
-  if (context.isLargeScreen && isHomeTab) {
+  if (context.isLargeScreen && isLibraryTab) {
     context.router.replace(route);
   } else {
     context.router.push(route);

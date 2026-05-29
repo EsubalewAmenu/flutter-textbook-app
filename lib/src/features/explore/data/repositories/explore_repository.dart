@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class ExploreRepository extends BookRepository {
   ExploreRepository(super.httpClient);
 
+  Future<BookRepositoryData> getPopularExploreFeed() {
+    final successOrFailure = getCategory(popular);
+    return successOrFailure;
+  }
+
+  Future<BookRepositoryData> getRecentExploreFeed() {
+    final successOrFailure = getCategory(recent);
+    return successOrFailure;
+  }
+
   Future<BookRepositoryData> getGenreFeed(
     String url,
   ) {

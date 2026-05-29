@@ -15,18 +15,18 @@ class ExploreScreenSmall extends ConsumerStatefulWidget {
 class _ExploreScreenSmallState extends ConsumerState<ExploreScreenSmall>
     with AutomaticKeepAliveClientMixin {
   void loadData() {
-    ref.read(homeFeedNotifierProvider.notifier).fetch();
+    ref.read(exploreFeedNotifierProvider.notifier).fetch();
   }
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final homeDataState = ref.watch(homeFeedNotifierProvider);
+    final exploreDataState = ref.watch(exploreFeedNotifierProvider);
     return Scaffold(
       appBar: context.isSmallScreen
           ? AppBar(centerTitle: true, title: const Text('Explore'))
           : null,
-      body: homeDataState.maybeWhen(
+      body: exploreDataState.maybeWhen(
         orElse: () => const SizedBox.shrink(),
         loading: () => const LoadingWidget(),
         data: (feeds) {

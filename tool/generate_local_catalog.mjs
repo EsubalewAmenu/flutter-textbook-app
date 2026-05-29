@@ -240,7 +240,8 @@ const subjectTitle = (fileName) => {
 };
 
 const tabTitleFor = ({curriculum, type}) => {
-  const typeLabel = type === 'Guidebook' ? 'Guidebooks' : 'Textbooks';
+  const typeLabel = type === 'Guidebook' ? "Teacher's Guide" : 'Textbooks';
+  if (curriculum === 'Current') return typeLabel;
   return `${curriculum} Curriculum ${typeLabel}`;
 };
 

@@ -1,12 +1,12 @@
 buildscript {
-    ext.kotlin_version = '1.7.10'
+    ext.kotlin_version = '2.2.20'
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.2.2'
+        classpath 'com.android.tools.build:gradle:8.11.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
@@ -24,6 +24,29 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(':app')
+}
+
+subprojects { subproject ->
+    subproject.plugins.withId('com.android.library') {
+        def androidExtension = subproject.extensions.findByName('android')
+        if (androidExtension != null && androidExtension.namespace == null) {
+            def manifestFile = subproject.file('src/main/AndroidManifest.xml')
+            def manifestPackage = null
+            if (manifestFile.exists()) {
+                def matcher = manifestFile.text =~ /package="([^"]+)"/
+                if (matcher.find()) {
+                    manifestPackage = matcher.group(1)
+                }
+            }
+            androidExtension.namespace = manifestPackage ?: "dev.jideguru.${subproject.name.replace('-', '_')}"
+        }
+    }
+
+    subproject.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            jvmTarget = '17'
+        }
+    }
 }
 
 tasks.register("clean", Delete) {

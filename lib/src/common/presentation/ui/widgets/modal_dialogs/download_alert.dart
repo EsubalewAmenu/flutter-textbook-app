@@ -91,9 +91,9 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         ? path.join(
             appDocDir.path.split('Android')[0],
             appName,
-            '$fileName.epub',
+            '$fileName.pdf',
           )
-        : path.join(dirPath, '$fileName.epub');
+        : path.join(dirPath, '$fileName.pdf');
     final File file = File(filePath);
     if (!await file.exists()) {
       await file.create();

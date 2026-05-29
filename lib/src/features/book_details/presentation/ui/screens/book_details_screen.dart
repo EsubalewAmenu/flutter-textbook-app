@@ -6,7 +6,6 @@ import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_ebook_app/src/features/features.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iridium_reader_widget/views/viewers/epub_screen.dart';
 import 'package:share_plus/share_plus.dart';
 
 @RoutePage()
@@ -90,7 +89,7 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
             titleTag: widget.titleTag,
           ),
           const SizedBox(height: 30.0),
-          const _SectionTitle(title: 'Book Description'),
+          const _SectionTitle(title: 'PDF Description'),
           const _Divider(),
           const SizedBox(height: 10.0),
           DescriptionTextWidget(text: '${widget.entry.summary!.t}'),
@@ -278,7 +277,7 @@ class _DownloadButton extends ConsumerWidget {
             padding: EdgeInsets.zero,
           ),
           child: Text(
-            'Read Book'.toUpperCase(),
+            'Read PDF'.toUpperCase(),
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
@@ -305,7 +304,7 @@ class _DownloadButton extends ConsumerWidget {
           );
         },
         child: Text(
-          'Download'.toUpperCase(),
+          'Download PDF'.toUpperCase(),
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
@@ -326,7 +325,10 @@ class _DownloadButton extends ConsumerWidget {
         context,
         MaterialPageRoute(
           builder: (_) {
-            return EpubScreen.fromPath(filePath: path);
+            return PdfReaderScreen(
+              filePath: path,
+              title: entry.title?.t ?? 'PDF Reader',
+            );
           },
         ),
       );

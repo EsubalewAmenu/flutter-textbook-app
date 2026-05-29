@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iridium_reader_widget/views/viewers/epub_screen.dart';
 import 'package:uuid/uuid.dart';
 
 @RoutePage()
@@ -50,7 +49,10 @@ class DownloadsScreen extends ConsumerWidget {
                             context,
                             MaterialPageRoute(
                               builder: (_) {
-                                return EpubScreen.fromPath(filePath: path);
+                                return PdfReaderScreen(
+                                  filePath: path,
+                                  title: book['name'] as String,
+                                );
                               },
                             ),
                           );

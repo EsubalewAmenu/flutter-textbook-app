@@ -1,7 +1,5 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
-import 'package:flutter_ebook_app/src/features/features.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -31,22 +29,14 @@ class BookCard extends ConsumerWidget {
         elevation: 4.0,
         child: InkWell(
           borderRadius: const BorderRadius.all(Radius.circular(10.0)),
-          onTap: () {
-            final bool isHomeTab =
-                ref.read(currentTabNotifierProvider).isHomeTab;
-            final route = BookDetailsRoute(
-              entry: entry,
-              imgTag: imgTag,
-              titleTag: titleTag,
-              authorTag: authorTag,
-            );
-
-            if (context.isLargeScreen && isHomeTab) {
-              context.router.replace(route);
-            } else {
-              context.router.push(route);
-            }
-          },
+          onTap: () => openLibraryEntry(
+            context: context,
+            ref: ref,
+            entry: entry,
+            imgTag: imgTag,
+            titleTag: titleTag,
+            authorTag: authorTag,
+          ),
           child: ClipRRect(
             borderRadius: const BorderRadius.all(
               Radius.circular(10.0),

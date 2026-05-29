@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_ebook_app/src/features/features.dart';
@@ -147,15 +146,10 @@ class _BookDescriptionSection extends StatelessWidget {
       children: <Widget>[
         Hero(
           tag: imgTag,
-          child: CachedNetworkImage(
-            imageUrl: '${entry.link![1].href}',
-            placeholder: (context, url) => const SizedBox(
-              height: 200.0,
-              width: 130.0,
-              child: LoadingWidget(),
-            ),
-            errorWidget: (context, url, error) => const Icon(Feather.x),
-            fit: BoxFit.cover,
+          child: BookCover(
+            source: '${entry.link![1].href}',
+            title: entry.title?.t ?? '',
+            author: entry.author?.name?.t,
             height: 200.0,
             width: 130.0,
           ),

@@ -56,3 +56,5 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/data/local_catalog.json
+    - packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub

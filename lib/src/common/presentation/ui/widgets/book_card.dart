@@ -1,5 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_ebook_app/src/features/features.dart';
@@ -54,16 +53,10 @@ class BookCard extends ConsumerWidget {
             ),
             child: Hero(
               tag: imgTag,
-              child: CachedNetworkImage(
-                imageUrl: img,
-                placeholder: (context, url) => const LoadingWidget(
-                  isImage: true,
-                ),
-                errorWidget: (context, url, error) => Image.asset(
-                  'assets/images/place.png',
-                  fit: BoxFit.cover,
-                ),
-                fit: BoxFit.cover,
+              child: BookCover(
+                source: img,
+                title: entry.title?.t ?? '',
+                author: entry.author?.name?.t,
               ),
             ),
           ),

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as path;
@@ -105,6 +106,11 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   }
 
   Future<void> download({required String filePath}) async {
+    if (widget.url.startsWith('asset://')) {
+      await _copyAsset(filePath: filePath);
+      return;
+    }
+
     await dio.download(
       widget.url,
       filePath,
@@ -131,6 +137,31 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         }
       },
     );
+  }
+
+  Future<void> _copyAsset({required String filePath}) async {
+    final assetPath = widget.url.replaceFirst('asset://', '');
+    final data = await rootBundle.load(assetPath);
+    final bytes = data.buffer.asUint8List();
+    await File(filePath).writeAsBytes(bytes, flush: true);
+
+    setState(() {
+      received = bytes.length;
+      total = bytes.length;
+      progress = '100';
+    });
+
+    final size = formatBytes(bytes.length, 1);
+    final book = {
+      'id': widget.id,
+      'path': filePath,
+      'image': widget.image,
+      'size': size,
+      'name': widget.name,
+    };
+
+    ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
+    if (mounted) Navigator.pop(context, size);
   }
 
   @override

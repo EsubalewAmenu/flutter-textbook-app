@@ -1,0 +1,135 @@
+{
+  "feeds": {
+    "/publicdomain/browse/top.atom": {
+      "version": "1.0",
+      "encoding": "utf-8",
+      "feed": {
+        "title": {"$t": "Popular Books"},
+        "link": [
+          {"title": "Self", "href": "/publicdomain/browse/top.atom"},
+          {"title": "Start", "href": "/publicdomain/browse/top.atom"},
+          {"title": "Recent", "href": "/publicdomain/browse/recent.atom"},
+          {"title": "Popular", "href": "/publicdomain/browse/top.atom"},
+          {"title": "Awards", "href": "/publicdomain/browse/awards.atom"},
+          {"title": "Featured", "href": "/publicdomain/browse/homepage_selection.atom"},
+          {"title": "Fiction", "href": "/publicdomain/browse/top.atom?cat=FBFIC000000"},
+          {"title": "Literature", "href": "/publicdomain/browse/top.atom?cat=FBLIT000000"},
+          {"title": "Public Domain", "href": "/publicdomain/browse/top.atom"},
+          {"title": "All Books", "href": "/publicdomain/browse/top.atom"},
+          {"title": "Short Stories", "href": "/publicdomain/browse/top.atom?cat=FBFIC029000"},
+          {"title": "Science Fiction", "href": "/publicdomain/browse/top.atom?cat=FBFIC028000"},
+          {"title": "Action & Adventure", "href": "/publicdomain/browse/top.atom?cat=FBFIC002000"},
+          {"title": "Mystery & Detective", "href": "/publicdomain/browse/top.atom?cat=FBFIC022000"},
+          {"title": "Romance", "href": "/publicdomain/browse/top.atom?cat=FBFIC027000"},
+          {"title": "Horror", "href": "/publicdomain/browse/top.atom?cat=FBFIC015000"}
+        ],
+        "entry": [
+          {
+            "title": {"$t": "Romeo and Juliet"},
+            "id": {"$t": "local-romeo-juliet"},
+            "author": {"name": {"$t": "William Shakespeare"}, "uri": {"$t": "/authors/william-shakespeare.atom"}},
+            "summary": {"$t": "Romeo and Juliet is Shakespeare's tragedy of young love caught between two feuding families in Verona."},
+            "category": [{"label": "Drama"}, {"label": "Romance"}],
+            "link": [
+              {"rel": "alternate", "href": "/books/romeo-juliet"},
+              {"rel": "http://opds-spec.org/image", "href": "local-cover:romeo-juliet"},
+              {"rel": "http://opds-spec.org/acquisition/open-access", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"},
+              {"rel": "http://opds-spec.org/acquisition", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}
+            ]
+          },
+          {
+            "title": {"$t": "The Adventures of Sherlock Holmes"},
+            "id": {"$t": "local-sherlock-holmes"},
+            "author": {"name": {"$t": "Arthur Conan Doyle"}, "uri": {"$t": "/authors/arthur-conan-doyle.atom"}},
+            "summary": {"$t": "The Adventures of Sherlock Holmes is a collection of twelve stories featuring the brilliant detective Sherlock Holmes and Dr. Watson."},
+            "category": [{"label": "Mystery & Detective"}, {"label": "Short Stories"}],
+            "link": [
+              {"rel": "alternate", "href": "/books/sherlock-holmes"},
+              {"rel": "http://opds-spec.org/image", "href": "local-cover:sherlock-holmes"},
+              {"rel": "http://opds-spec.org/acquisition/open-access", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"},
+              {"rel": "http://opds-spec.org/acquisition", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}
+            ]
+          },
+          {
+            "title": {"$t": "Alice's Adventures in Wonderland"},
+            "id": {"$t": "local-alice"},
+            "author": {"name": {"$t": "Lewis Carroll"}, "uri": {"$t": "/authors/lewis-carroll.atom"}},
+            "summary": {"$t": "Alice's Adventures in Wonderland tells the story of a girl named Alice who falls down a rabbit-hole into a fantasy world populated by peculiar creatures."},
+            "category": [{"label": "Fiction"}, {"label": "Fantasy"}],
+            "link": [
+              {"rel": "alternate", "href": "/books/alice"},
+              {"rel": "http://opds-spec.org/image", "href": "local-cover:alice"},
+              {"rel": "http://opds-spec.org/acquisition/open-access", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"},
+              {"rel": "http://opds-spec.org/acquisition", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}
+            ]
+          },
+          {
+            "title": {"$t": "The Most Dangerous Game"},
+            "id": {"$t": "local-most-dangerous-game"},
+            "author": {"name": {"$t": "Richard Connell"}, "uri": {"$t": "/authors/richard-connell.atom"}},
+            "summary": {"$t": "The Most Dangerous Game features a big-game hunter from New York who becomes the quarry on a remote Caribbean island."},
+            "category": [{"label": "Fiction"}, {"label": "Action & Adventure"}, {"label": "Short Stories"}],
+            "link": [
+              {"rel": "alternate", "href": "/books/most-dangerous-game"},
+              {"rel": "http://opds-spec.org/image", "href": "local-cover:most-dangerous-game"},
+              {"rel": "http://opds-spec.org/acquisition/open-access", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"},
+              {"rel": "http://opds-spec.org/acquisition", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}
+            ]
+          },
+          {
+            "title": {"$t": "The Count of Monte Cristo"},
+            "id": {"$t": "local-monte-cristo"},
+            "author": {"name": {"$t": "Alexandre Dumas"}, "uri": {"$t": "/authors/alexandre-dumas.atom"}},
+            "summary": {"$t": "A sweeping adventure of betrayal, imprisonment, treasure, and revenge, following Edmond Dantes from despair to reinvention."},
+            "category": [{"label": "Action & Adventure"}, {"label": "Historical"}],
+            "link": [
+              {"rel": "alternate", "href": "/books/monte-cristo"},
+              {"rel": "http://opds-spec.org/image", "href": "local-cover:monte-cristo"},
+              {"rel": "http://opds-spec.org/acquisition/open-access", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"},
+              {"rel": "http://opds-spec.org/acquisition", "href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}
+            ]
+          }
+        ]
+      }
+    },
+    "/publicdomain/browse/recent.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Recently Added"}, "entry": [
+      {"title": {"$t": "The Double"}, "id": {"$t": "local-double"}, "author": {"name": {"$t": "Fyodor Mikhailovich Dostoyevsky"}, "uri": {"$t": "/authors/fyodor-dostoyevsky.atom"}}, "summary": {"$t": "The Double centers on a government clerk whose life unravels when he encounters a man who appears to be his exact double."}, "category": [{"label": "Fiction"}], "link": [{"href": "/books/double"}, {"href": "local-cover:the-double"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "The Blazing World"}, "id": {"$t": "local-blazing-world"}, "author": {"name": {"$t": "Margaret Cavendish"}, "uri": {"$t": "/authors/margaret-cavendish.atom"}}, "summary": {"$t": "A bold early work of speculative fiction describing a fantastic new world reached through the North Pole."}, "category": [{"label": "Science Fiction"}], "link": [{"href": "/books/blazing-world"}, {"href": "local-cover:blazing-world"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "Tales of Space and Time"}, "id": {"$t": "local-space-time"}, "author": {"name": {"$t": "H. G. Wells"}, "uri": {"$t": "/authors/h-g-wells.atom"}}, "summary": {"$t": "A collection of short science fiction stories including The Crystal Egg, The Star, and A Story of the Stone Age."}, "category": [{"label": "Science Fiction"}, {"label": "Short Stories"}], "link": [{"href": "/books/space-time"}, {"href": "local-cover:space-time"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "First Love"}, "id": {"$t": "local-first-love"}, "author": {"name": {"$t": "Ivan Sergeyevich Turgenev"}, "uri": {"$t": "/authors/ivan-turgenev.atom"}}, "summary": {"$t": "A tender novella about memory, youth, and a young man's first experience of love and disillusionment."}, "category": [{"label": "Romance"}], "link": [{"href": "/books/first-love"}, {"href": "local-cover:first-love"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]}
+    ]}},
+    "/publicdomain/browse/top.atom?cat=FBFIC029000": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Short Stories"}, "entry": [
+      {"title": {"$t": "The Adventures of Sherlock Holmes"}, "id": {"$t": "local-sherlock-holmes"}, "author": {"name": {"$t": "Arthur Conan Doyle"}, "uri": {"$t": "/authors/arthur-conan-doyle.atom"}}, "summary": {"$t": "The Adventures of Sherlock Holmes is a collection of twelve stories by Sir Arthur Conan Doyle."}, "category": [{"label": "Mystery & Detective"}, {"label": "Short Stories"}], "link": [{"href": "/books/sherlock-holmes"}, {"href": "local-cover:sherlock-holmes"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "First Love"}, "id": {"$t": "local-first-love"}, "author": {"name": {"$t": "Ivan Sergeyevich Turgenev"}, "uri": {"$t": "/authors/ivan-turgenev.atom"}}, "summary": {"$t": "Vladimir Petrovich Voldemar is staying in the country with his family and meets Zinaida."}, "category": [{"label": "Romance"}, {"label": "Short Stories"}], "link": [{"href": "/books/first-love"}, {"href": "local-cover:first-love"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "The Most Dangerous Game"}, "id": {"$t": "local-most-dangerous-game"}, "author": {"name": {"$t": "Richard Connell"}, "uri": {"$t": "/authors/richard-connell.atom"}}, "summary": {"$t": "A big-game hunter from New York becomes the prey in a ruthless contest of survival."}, "category": [{"label": "Action & Adventure"}, {"label": "Short Stories"}], "link": [{"href": "/books/most-dangerous-game"}, {"href": "local-cover:most-dangerous-game"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "Tales of Space and Time"}, "id": {"$t": "local-space-time"}, "author": {"name": {"$t": "H. G. Wells"}, "uri": {"$t": "/authors/h-g-wells.atom"}}, "summary": {"$t": "A collection of short stories spanning speculative futures and prehistoric imagination."}, "category": [{"label": "Science Fiction"}, {"label": "Short Stories"}], "link": [{"href": "/books/space-time"}, {"href": "local-cover:space-time"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]}
+    ]}},
+    "/publicdomain/browse/top.atom?cat=FBFIC028000": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Science Fiction"}, "entry": [
+      {"title": {"$t": "Tales of Space and Time"}, "id": {"$t": "local-space-time"}, "author": {"name": {"$t": "H. G. Wells"}, "uri": {"$t": "/authors/h-g-wells.atom"}}, "summary": {"$t": "A collection of short science fiction stories by H. G. Wells."}, "category": [{"label": "Science Fiction"}], "link": [{"href": "/books/space-time"}, {"href": "local-cover:space-time"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "The Blazing World"}, "id": {"$t": "local-blazing-world"}, "author": {"name": {"$t": "Margaret Cavendish"}, "uri": {"$t": "/authors/margaret-cavendish.atom"}}, "summary": {"$t": "A visionary voyage into a strange world and one of the earliest works of science fiction."}, "category": [{"label": "Science Fiction"}], "link": [{"href": "/books/blazing-world"}, {"href": "local-cover:blazing-world"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "All in the Mind"}, "id": {"$t": "local-all-in-the-mind"}, "author": {"name": {"$t": "Gene L. Henderson"}, "uri": {"$t": "/authors/gene-henderson.atom"}}, "summary": {"$t": "A compact speculative tale about perception, intelligence, and the strangeness of the human mind."}, "category": [{"label": "Science Fiction"}], "link": [{"href": "/books/all-in-the-mind"}, {"href": "local-cover:all-in-the-mind"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]}
+    ]}},
+    "/publicdomain/browse/top.atom?cat=FBFIC002000": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Action & Adventure"}, "entry": [
+      {"title": {"$t": "The Most Dangerous Game"}, "id": {"$t": "local-most-dangerous-game"}, "author": {"name": {"$t": "Richard Connell"}, "uri": {"$t": "/authors/richard-connell.atom"}}, "summary": {"$t": "An inversion of the big-game hunting safari, tense and fast from first page to last."}, "category": [{"label": "Action & Adventure"}], "link": [{"href": "/books/most-dangerous-game"}, {"href": "local-cover:most-dangerous-game"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "Cleopatra"}, "id": {"$t": "local-cleopatra"}, "author": {"name": {"$t": "H. Rider Haggard"}, "uri": {"$t": "/authors/h-rider-haggard.atom"}}, "summary": {"$t": "Historical adventure, political intrigue, and romance in ancient Egypt."}, "category": [{"label": "Action & Adventure"}], "link": [{"href": "/books/cleopatra"}, {"href": "local-cover:cleopatra"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "The Count of Monte Cristo"}, "id": {"$t": "local-monte-cristo"}, "author": {"name": {"$t": "Alexandre Dumas"}, "uri": {"$t": "/authors/alexandre-dumas.atom"}}, "summary": {"$t": "A classic adventure of escape, hidden treasure, and carefully planned revenge."}, "category": [{"label": "Action & Adventure"}], "link": [{"href": "/books/monte-cristo"}, {"href": "local-cover:monte-cristo"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]}
+    ]}},
+    "/publicdomain/browse/top.atom?cat=FBFIC022000": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Mystery & Detective"}, "entry": []}},
+    "/publicdomain/browse/top.atom?cat=FBFIC027000": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Romance"}, "entry": []}},
+    "/publicdomain/browse/top.atom?cat=FBFIC015000": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Horror"}, "entry": []}},
+    "/authors/lewis-carroll.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Lewis Carroll"}, "entry": [
+      {"title": {"$t": "Alice's Adventures in Wonderland"}, "id": {"$t": "local-alice"}, "author": {"name": {"$t": "Lewis Carroll"}, "uri": {"$t": "/authors/lewis-carroll.atom"}}, "summary": {"$t": "Alice falls into a strange world of curious creatures and impossible logic."}, "category": [{"label": "Fantasy"}], "link": [{"href": "/books/alice"}, {"href": "local-cover:alice"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]},
+      {"title": {"$t": "Sylvie and Bruno"}, "id": {"$t": "local-sylvie-bruno"}, "author": {"name": {"$t": "Lewis Carroll"}, "uri": {"$t": "/authors/lewis-carroll.atom"}}, "summary": {"$t": "A playful fantasy novel moving between fairyland, Victorian society, and philosophical whimsy."}, "category": [{"label": "Fantasy"}], "link": [{"href": "/books/sylvie-bruno"}, {"href": "local-cover:sylvie-bruno"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}, {"href": "asset://packages/iridium/reader_widget/example/assets/books/accessible_epub_3.epub"}]}
+    ]}},
+    "/authors/arthur-conan-doyle.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Arthur Conan Doyle"}, "entry": []}},
+    "/authors/richard-connell.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Richard Connell"}, "entry": []}},
+    "/authors/h-g-wells.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "H. G. Wells"}, "entry": []}},
+    "/authors/margaret-cavendish.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Margaret Cavendish"}, "entry": []}},
+    "/authors/william-shakespeare.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "William Shakespeare"}, "entry": []}},
+    "/authors/fyodor-dostoyevsky.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Fyodor Mikhailovich Dostoyevsky"}, "entry": []}},
+    "/authors/ivan-turgenev.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Ivan Sergeyevich Turgenev"}, "entry": []}},
+    "/authors/alexandre-dumas.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Alexandre Dumas"}, "entry": []}},
+    "/authors/h-rider-haggard.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "H. Rider Haggard"}, "entry": []}},
+    "/authors/gene-henderson.atom": {"version": "1.0", "encoding": "utf-8", "feed": {"title": {"$t": "Gene L. Henderson"}, "entry": []}}
+  }
+}

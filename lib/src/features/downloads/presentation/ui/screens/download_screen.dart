@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_icons/flutter_icons.dart';
@@ -71,20 +70,9 @@ class DownloadsScreen extends ConsumerWidget {
                         ),
                         child: Row(
                           children: <Widget>[
-                            CachedNetworkImage(
-                              imageUrl: book['image'] as String,
-                              placeholder: (context, url) => const SizedBox(
-                                height: 70.0,
-                                width: 70.0,
-                                child: LoadingWidget(),
-                              ),
-                              errorWidget: (context, url, error) => Image.asset(
-                                'assets/images/place.png',
-                                fit: BoxFit.cover,
-                                height: 70.0,
-                                width: 70.0,
-                              ),
-                              fit: BoxFit.cover,
+                            BookCover(
+                              source: book['image'] as String,
+                              title: book['name'] as String,
                               height: 70.0,
                               width: 70.0,
                             ),

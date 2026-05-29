@@ -36,7 +36,7 @@ abstract class BookRepository {
   }
 }
 
-class LocalCatalog {
+mixin LocalCatalog {
   static Map<String, dynamic>? _feeds;
 
   static Future<CategoryFeed?> feedFor(String url) async {

@@ -83,7 +83,7 @@ class _GeneratedCover extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: bg,
-        border: Border.all(color: accent.withOpacity(0.35), width: 1),
+        border: Border.all(color: accent.withValues(alpha: 0.35)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(10),
@@ -97,7 +97,7 @@ class _GeneratedCover extends StatelessWidget {
                 height: 18,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: accent.withOpacity(0.18),
+                  color: accent.withValues(alpha: 0.18),
                 ),
               ),
             ),

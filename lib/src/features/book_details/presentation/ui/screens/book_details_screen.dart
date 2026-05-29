@@ -112,8 +112,12 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
   }
 
   void _share() {
-    Share.share('${widget.entry.title!.t} by ${widget.entry.author!.name!.t}'
-        'Read/Download ${widget.entry.title!.t} from ${widget.entry.link![3].href}.');
+    SharePlus.instance.share(
+      ShareParams(
+        text: '${widget.entry.title!.t} by ${widget.entry.author!.name!.t}'
+            'Read/Download ${widget.entry.title!.t} from ${widget.entry.link![3].href}.',
+      ),
+    );
   }
 }
 

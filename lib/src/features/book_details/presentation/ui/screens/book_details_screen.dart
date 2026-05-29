@@ -94,10 +94,7 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
           const _Divider(),
           const SizedBox(height: 10.0),
           DescriptionTextWidget(text: '${widget.entry.summary!.t}'),
-          const SizedBox(height: 30.0),
-          const _SectionTitle(title: 'Units / Chapters'),
-          const _Divider(),
-          const SizedBox(height: 10.0),
+          const SizedBox(height: 22.0),
           _ChapterDownloadsSection(entry: widget.entry),
           const SizedBox(height: 30.0),
         ],
@@ -269,6 +266,8 @@ class _ChapterDownloadsSectionState extends State<_ChapterDownloadsSection> {
 
         final tabs = snapshot.data ?? _fallbackTabs(widget.entry);
         final selectedTab = tabs[_selectedIndex.clamp(0, tabs.length - 1)];
+        final accentColor = context.theme.colorScheme.secondary;
+        final textColor = context.theme.textTheme.bodyMedium?.color;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,8 +280,32 @@ class _ChapterDownloadsSectionState extends State<_ChapterDownloadsSection> {
                     Padding(
                       padding: const EdgeInsets.only(right: 8.0),
                       child: ChoiceChip(
-                        label: Text(tabs[index].title),
+                        label: Text(
+                          tabs[index].title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         selected: _selectedIndex == index,
+                        showCheckmark: false,
+                        labelStyle: TextStyle(
+                          color: _selectedIndex == index
+                              ? Colors.white
+                              : accentColor,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.0,
+                        ),
+                        backgroundColor: Colors.transparent,
+                        selectedColor: accentColor,
+                        disabledColor: Colors.transparent,
+                        side: BorderSide(color: accentColor),
+                        shape: const StadiumBorder(),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 8,
+                        ),
+                        elevation: _selectedIndex == index ? 2 : 0,
+                        shadowColor: accentColor.withValues(alpha: 0.35),
                         onSelected: (_) {
                           setState(() => _selectedIndex = index);
                         },
@@ -296,6 +319,7 @@ class _ChapterDownloadsSectionState extends State<_ChapterDownloadsSection> {
               _ChapterMaterialSection(
                 entry: widget.entry,
                 material: material,
+                defaultColor: textColor,
               ),
           ],
         );
@@ -307,10 +331,12 @@ class _ChapterDownloadsSectionState extends State<_ChapterDownloadsSection> {
 class _ChapterMaterialSection extends StatelessWidget {
   final Entry entry;
   final _ChapterMaterial material;
+  final Color? defaultColor;
 
   const _ChapterMaterialSection({
     required this.entry,
     required this.material,
+    required this.defaultColor,
   });
 
   @override
@@ -324,7 +350,10 @@ class _ChapterMaterialSection extends StatelessWidget {
             padding: const EdgeInsets.only(top: 8.0, bottom: 2.0),
             child: Text(
               material.title,
-              style: const TextStyle(fontWeight: FontWeight.w800),
+              style: TextStyle(
+                color: defaultColor,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
         for (final chapter in material.chapters)

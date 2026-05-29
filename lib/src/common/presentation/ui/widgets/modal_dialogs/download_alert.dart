@@ -178,7 +178,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       }
       if (!mounted) return;
       Navigator.pop(context);
-      context.showSnackBarUsingText('Could not download this PDF.');
+      context.showSnackBarUsingText('Could not download this book.');
     }
   }
 
@@ -211,7 +211,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       if (!mounted) return;
       Navigator.pop(context);
       context.showSnackBarUsingText(
-        error.message ?? 'Could not download this PDF.',
+        error.message ?? 'Could not download this book.',
       );
     }
   }

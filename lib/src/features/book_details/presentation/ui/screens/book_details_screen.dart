@@ -90,7 +90,7 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
             titleTag: widget.titleTag,
           ),
           const SizedBox(height: 30.0),
-          const _SectionTitle(title: 'PDF Description'),
+          const _SectionTitle(title: 'Description'),
           const _Divider(),
           const SizedBox(height: 10.0),
           DescriptionTextWidget(text: '${widget.entry.summary!.t}'),
@@ -207,7 +207,9 @@ class _CategoryChips extends StatelessWidget {
     } else {
       return Wrap(
         children: [
-          ...entry.category!.map((category) {
+          ...entry.category!.where((category) => category.label != 'PDF').map((
+            category,
+          ) {
             return Padding(
               padding: const EdgeInsets.fromLTRB(0.0, 5.0, 5.0, 5.0),
               child: Container(
@@ -540,7 +542,7 @@ Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
     final tab = tabJson as Map<String, dynamic>;
     final materialsJson = tab['materials'] as List<dynamic>? ?? [];
     return _ChapterTab(
-      title: tab['title'] as String? ?? 'PDF',
+      title: tab['title'] as String? ?? 'Book',
       materials: materialsJson.map((materialJson) {
         final material = materialJson as Map<String, dynamic>;
         return _ChapterMaterial(
@@ -573,7 +575,7 @@ List<_BookChapter> _chaptersFromJson(
     return _BookChapter(
       id: chapter['id'] as String? ?? materialId,
       title: chapter['title'] as String? ?? 'Chapter',
-      subtitle: chapter['subtitle'] as String? ?? '$materialTitle PDF',
+      subtitle: chapter['subtitle'] as String? ?? materialTitle,
       url: chapter['url'] as String? ?? materialUrl,
     );
   }).toList();
@@ -592,7 +594,7 @@ List<_BookChapter> _fallbackChapters(
       return _BookChapter(
         id: '$materialId-chapter-$number',
         title: 'Chapter $number',
-        subtitle: '$materialTitle chapter $number PDF',
+        subtitle: '$materialTitle chapter $number',
         url: url,
       );
     },
@@ -600,10 +602,10 @@ List<_BookChapter> _fallbackChapters(
 }
 
 List<_ChapterTab> _fallbackTabs(Entry entry) {
-  final title = entry.title!.t ?? 'PDF';
+  final title = entry.title!.t ?? 'Book';
   return [
     _ChapterTab(
-      title: 'PDF',
+      title: 'Book',
       materials: [
         _ChapterMaterial(
           id: entry.id!.t!,

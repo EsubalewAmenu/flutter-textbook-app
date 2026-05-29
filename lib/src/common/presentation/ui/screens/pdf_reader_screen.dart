@@ -40,7 +40,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
         },
       );
       if (bytes == null) {
-        throw StateError('Could not render PDF page.');
+        throw StateError('Could not render this page.');
       }
       return bytes;
     });
@@ -63,7 +63,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  'Could not open this PDF file.',
+                  'Could not open this book.',
                   textAlign: TextAlign.center,
                 ),
               ),

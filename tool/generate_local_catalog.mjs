@@ -154,7 +154,7 @@ for (const config of parentConfigs) {
       title: config.title,
       code: config.code,
       subtitle: config.subtitle,
-      summary: `${config.title} section with ${config.subtitle.toLowerCase()} PDF materials.`,
+      summary: `${config.title} section with ${config.subtitle.toLowerCase()} materials.`,
       cover: config.code,
     }),
   );
@@ -179,7 +179,7 @@ const collectionEntry = (node) => ({
   title: {'$t': node.title},
   id: {'$t': `collection-${node.code}`},
   author: author(node.subtitle || 'Digital Library'),
-  summary: {'$t': node.summary || `${node.title} PDF materials.`},
+  summary: {'$t': node.summary || `${node.title} materials.`},
   category: [{label: 'Collection'}],
   link: [
     {href: `/collections/${node.code}`},
@@ -251,7 +251,7 @@ const chapterListFor = ({materialId, materialTitle, subject, url}) => {
     return {
       id: `${materialId}-chapter-${number}`,
       title: `Chapter ${number}`,
-      subtitle: `${materialTitle} chapter ${number} PDF`,
+      subtitle: `${materialTitle} chapter ${number}`,
       url,
     };
   });
@@ -279,8 +279,8 @@ const addGroupedBook = ({
       owner,
       cover: subject.raw,
       defaultUrl: url,
-      summary: `${title} PDF materials from ${owner}. Choose the curriculum and book type, then download only the chapter you need.`,
-      categories: ['PDF', gradeTitle, subject.subject],
+      summary: `${title} materials from ${owner}. Choose the curriculum and book type, then download only the chapter you need.`,
+      categories: [gradeTitle, subject.subject],
       tabs: new Map(),
     });
   }
@@ -327,13 +327,13 @@ const addFlatBook = ({node, owner, url, pathParts, title, categories, cover}) =>
     owner,
     cover,
     defaultUrl: url,
-    summary: `${title} PDF from ${owner}. Download only the chapter you need.`,
-    categories: ['PDF', ...categories],
+    summary: `${title} from ${owner}. Download only the chapter you need.`,
+    categories,
     tabs: new Map([
       [
-        'PDF',
+        'Book',
         {
-          title: 'PDF',
+          title: 'Book',
           materials: [
             {
               id,
@@ -341,7 +341,7 @@ const addFlatBook = ({node, owner, url, pathParts, title, categories, cover}) =>
               subtitle: categories.join(' - '),
               url,
               cover,
-              type: 'PDF',
+              type: 'Book',
               curriculum: '',
               chapters: chapterListFor({
                 materialId: id,
@@ -365,14 +365,14 @@ const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) 
       title: 'Kindergarten',
       code: `${parent.code}-kindergarten`,
       subtitle: 'KG Books',
-      summary: 'Kindergarten PDF books.',
+      summary: 'Kindergarten books.',
       cover: 'kindergarten',
     });
     const levelNode = kgNode.child({
       title: kgTitle,
       code: `${parent.code}-${clean(gradeSegment)}`,
       subtitle: 'KG',
-      summary: `${kgTitle} PDF subjects.`,
+      summary: `${kgTitle} subjects.`,
       cover: gradeSegment,
     });
     const subject = subjectTitle(fileName);
@@ -435,7 +435,7 @@ const routeBook = (url) => {
       title: groupTitle,
       code: groupCode,
       subtitle: 'EUEE',
-      summary: `${groupTitle} PDF collection.`,
+      summary: `${groupTitle} collection.`,
       cover: groupCode,
     });
     const yearMatch = fileName.match(/(?:^|_)(20\d{2}|1\d{3})(?:_|$)/);
@@ -444,7 +444,7 @@ const routeBook = (url) => {
       title: year,
       code: `${groupCode}-${clean(year)}`,
       subtitle: 'Exam Year',
-      summary: `${year} entrance exam PDFs.`,
+      summary: `${year} entrance exams.`,
       cover: `exam-${year}`,
     });
     addFlatBook({
@@ -466,14 +466,14 @@ const routeBook = (url) => {
       title: areaTitle,
       code: `ministry-${clean(area)}`,
       subtitle: 'Ministry Exams',
-      summary: `${areaTitle} ministry exam PDFs.`,
+      summary: `${areaTitle} ministry exams.`,
       cover: `ministry-${clean(area)}`,
     });
     const yearNode = areaNode.child({
       title: year,
       code: `ministry-${clean(area)}-${clean(year)}`,
       subtitle: 'Exam Year',
-      summary: `${year} ${areaTitle} exam PDFs.`,
+      summary: `${year} ${areaTitle} exams.`,
       cover: `exam-${year}`,
     });
     const subject = subjectTitle(fileName);
@@ -497,7 +497,7 @@ const routeBook = (url) => {
       title: streamTitle,
       code: `university-${clean(stream)}`,
       subtitle: 'University',
-      summary: `${streamTitle} PDF course modules.`,
+      summary: `${streamTitle} course modules.`,
       cover: `university-${clean(stream)}`,
     });
     const subject = subjectTitle(fileName);
@@ -592,7 +592,7 @@ const hiddenLinks = [
   ['Recent', '/publicdomain/browse/recent.atom'],
   ['Popular', base],
   ['Featured', '/publicdomain/browse/homepage_selection.atom'],
-  ['PDF Books', base],
+  ['Books', base],
   ['Textbooks', `${base}?cat=library-textbooks`],
   ['Reference', `${base}?cat=library-reference`],
   ['Courses', base],
@@ -615,7 +615,7 @@ const feeds = {
 
 feeds['/publicdomain/browse/homepage_selection.atom'] = feeds[base];
 feeds['/publicdomain/browse/recent.atom'] = feed(
-  'Recently Added PDFs',
+  'Recently Added',
   [...urls].slice(-20).map((url) => {
     const rawPath = decodeURI(url.slice(remoteRoot.length));
     const parts = rawPath.split('/').filter(Boolean);
@@ -628,8 +628,8 @@ feeds['/publicdomain/browse/recent.atom'] = feed(
       owner: 'Ethio Digital Library',
       defaultUrl: url,
       cover: subject.raw,
-      summary: `${subject.subject} PDF from the latest catalog import.`,
-      categories: ['PDF', 'Recently Added', subject.subject],
+      summary: `${subject.subject} from the latest catalog import.`,
+      categories: ['Recently Added', subject.subject],
     });
   }),
 );

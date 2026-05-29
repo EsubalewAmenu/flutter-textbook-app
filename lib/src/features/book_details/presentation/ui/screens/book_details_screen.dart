@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
-import 'package:flutter_ebook_app/src/features/features.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -94,16 +93,10 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
           const SizedBox(height: 10.0),
           DescriptionTextWidget(text: '${widget.entry.summary!.t}'),
           const SizedBox(height: 30.0),
-          const _SectionTitle(
-            title: 'More from Author',
-          ),
+          const _SectionTitle(title: 'Units / Chapters'),
           const _Divider(),
           const SizedBox(height: 10.0),
-          _MoreBooksFromAuthor(
-            authorUrl:
-                widget.entry.author!.uri!.t!.replaceAll(r'\&lang=en', ''),
-            entry: widget.entry,
-          ),
+          _ChapterDownloadsSection(entry: widget.entry),
           const SizedBox(height: 30.0),
         ],
       ),
@@ -195,7 +188,6 @@ class _BookDescriptionSection extends StatelessWidget {
               ),
               const SizedBox(height: 5.0),
               _CategoryChips(entry: entry),
-              _DownloadButton(entry: entry),
             ],
           ),
         ),
@@ -250,16 +242,36 @@ class _CategoryChips extends StatelessWidget {
   }
 }
 
-class _DownloadButton extends ConsumerWidget {
+class _ChapterDownloadsSection extends StatelessWidget {
   final Entry entry;
 
-  const _DownloadButton({required this.entry});
+  const _ChapterDownloadsSection({required this.entry});
 
-  String get id => entry.id!.t.toString();
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final chapter in _chaptersFor(entry))
+          _ChapterDownloadTile(entry: entry, chapter: chapter),
+      ],
+    );
+  }
+}
+
+class _ChapterDownloadTile extends ConsumerWidget {
+  final Entry entry;
+  final _BookChapter chapter;
+
+  const _ChapterDownloadTile({
+    required this.entry,
+    required this.chapter,
+  });
+
+  String get id => '${entry.id!.t}-chapter-${chapter.number}';
+  String get title => '${entry.title!.t} - ${chapter.title}';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final id = entry.id!.t.toString();
     return ref.watch(downloadsNotifierProvider).maybeWhen(
       orElse: () {
         return _downloadButton(context);
@@ -271,48 +283,63 @@ class _DownloadButton extends ConsumerWidget {
           return _downloadButton(context);
         }
         final book = books.firstWhere((element) => element['id'] == id);
-        return TextButton(
+        return _chapterTile(
+          context: context,
+          label: 'Read',
+          icon: Icons.menu_book_rounded,
           onPressed: () => openBook(book['path'] as String, context, ref),
-          style: TextButton.styleFrom(
-            padding: EdgeInsets.zero,
-          ),
-          child: Text(
-            'Read PDF'.toUpperCase(),
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              color: context.theme.textTheme.titleLarge?.color ?? Colors.black,
-              decoration: TextDecoration.underline,
-            ),
-          ),
         );
       },
     );
   }
 
-  Widget _downloadButton(BuildContext context) => TextButton(
-        style: TextButton.styleFrom(
-          padding: EdgeInsets.zero,
-        ),
+  Widget _downloadButton(BuildContext context) => _chapterTile(
+        context: context,
+        label: 'Download',
+        icon: Icons.file_download_outlined,
         onPressed: () {
           DownloadAlert.show(
             context: context,
             url: entry.link![3].href!,
-            name: entry.title!.t ?? '',
+            name: title,
             image: '${entry.link![1].href}',
-            id: entry.id!.t.toString(),
+            id: id,
           );
         },
-        child: Text(
-          'Download PDF'.toUpperCase(),
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-            color: context.theme.textTheme.titleLarge?.color ?? Colors.black,
-            decoration: TextDecoration.underline,
+      );
+
+  Widget _chapterTile({
+    required BuildContext context,
+    required String label,
+    required IconData icon,
+    required VoidCallback onPressed,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6.0),
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: context.theme.textTheme.bodySmall!.color!
+                .withValues(alpha: 0.25),
+          ),
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
+        ),
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+          title: Text(
+            chapter.title,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          subtitle: Text(chapter.subtitle),
+          trailing: TextButton.icon(
+            onPressed: onPressed,
+            icon: Icon(icon, size: 18),
+            label: Text(label.toUpperCase()),
           ),
         ),
-      );
+      ),
+    );
+  }
 
   Future<void> openBook(
     String path,
@@ -327,7 +354,7 @@ class _DownloadButton extends ConsumerWidget {
           builder: (_) {
             return PdfReaderScreen(
               filePath: path,
-              title: entry.title?.t ?? 'PDF Reader',
+              title: title,
             );
           },
         ),
@@ -359,95 +386,48 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _MoreBooksFromAuthor extends ConsumerStatefulWidget {
-  final String authorUrl;
-  final Entry entry;
+class _BookChapter {
+  final int number;
+  final String title;
+  final String subtitle;
 
-  const _MoreBooksFromAuthor({
-    required this.authorUrl,
-    required this.entry,
+  const _BookChapter({
+    required this.number,
+    required this.title,
+    required this.subtitle,
   });
-
-  @override
-  ConsumerState<_MoreBooksFromAuthor> createState() =>
-      _MoreBooksFromAuthorState();
 }
 
-class _MoreBooksFromAuthorState extends ConsumerState<_MoreBooksFromAuthor> {
-  @override
-  void initState() {
-    super.initState();
-    _fetch();
-  }
+List<_BookChapter> _chaptersFor(Entry entry) {
+  final subject = _subjectFor(entry);
+  final count = subject == 'Civics' ? 8 : 6;
+  return List.generate(
+    count,
+    (index) {
+      final number = index + 1;
+      return _BookChapter(
+        number: number,
+        title: 'Chapter $number',
+        subtitle: '$subject chapter $number PDF',
+      );
+    },
+  );
+}
 
-  void _fetch() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(bookDetailsNotifierProvider(widget.authorUrl).notifier).fetch();
-    });
-  }
-
-  @override
-  void didUpdateWidget(covariant _MoreBooksFromAuthor oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.authorUrl != widget.authorUrl) {
-      _fetch();
+String _subjectFor(Entry entry) {
+  final labels =
+      entry.category?.map((category) => category.label).toList() ?? [];
+  for (final label in labels) {
+    if (label == null) continue;
+    if (label == 'PDF' ||
+        label == 'Textbook' ||
+        label == 'Guidebook' ||
+        label == 'Old Curriculum' ||
+        label == 'New Curriculum' ||
+        label.startsWith('Grade ')) {
+      continue;
     }
+    return label;
   }
-
-  @override
-  Widget build(BuildContext context) {
-    return ref.watch(bookDetailsNotifierProvider(widget.authorUrl)).maybeWhen(
-          orElse: () => const SizedBox.shrink(),
-          loading: () => const LoadingWidget(),
-          data: (related) {
-            if (related.feed!.entry == null || related.feed!.entry!.isEmpty) {
-              return const Center(
-                child: Padding(
-                  padding: EdgeInsets.only(top: 50.0),
-                  child: Text(
-                    'Empty',
-                  ),
-                ),
-              );
-            }
-            final entries = related.feed!.entry!;
-            return ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: related.feed!.entry!.length,
-              itemBuilder: (BuildContext context, int index) {
-                final entry = entries[index];
-                final isSingleEntry = entries.length == 1;
-                if (entry.id!.t == widget.entry.id!.t && isSingleEntry) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.only(top: 40.0),
-                      child: Text(
-                        "oops, there's no other book from this author available",
-                        style: TextStyle(
-                          fontSize: 16,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  );
-                } else if (entry.id!.t == widget.entry.id!.t) {
-                  return const SizedBox
-                      .shrink(); // Skip rendering the current entry
-                } else {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 5.0),
-                    child: BookListItem(entry: entry),
-                  );
-                }
-              },
-            );
-          },
-          error: (_, __) {
-            return MyErrorWidget(
-              refreshCallBack: () => _fetch(),
-            );
-          },
-        );
-  }
+  return 'Book';
 }

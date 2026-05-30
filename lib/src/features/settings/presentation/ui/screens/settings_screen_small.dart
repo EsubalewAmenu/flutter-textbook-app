@@ -65,9 +65,6 @@ class _SettingsScreenSmallState extends State<SettingsScreenSmall> {
             itemCount: items.length,
             itemBuilder: (BuildContext context, int index) {
               if (items[index]['title'] == 'Dark Mode') {
-                if (context.isPlatformDarkThemed) {
-                  return const SizedBox.shrink();
-                }
                 return _ThemeSwitch(
                   icon: items[index]['icon'] as IconData,
                   title: items[index]['title'] as String,
@@ -81,10 +78,6 @@ class _SettingsScreenSmallState extends State<SettingsScreenSmall> {
               );
             },
             separatorBuilder: (BuildContext context, int index) {
-              if (items[index]['title'] == 'Dark Mode' &&
-                  context.isPlatformDarkThemed) {
-                return const SizedBox.shrink();
-              }
               return const Divider();
             },
           ),

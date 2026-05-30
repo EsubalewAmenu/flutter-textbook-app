@@ -230,7 +230,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
     final ref = value.trim();
     if (ref.isEmpty) return '';
     if (ref.contains('/') || ref.endsWith('.pdf')) return '';
-    return 'https://drive.usercontent.google.com/u/0/uc?id=$ref&export=download';
+    return 'https://drive.usercontent.google.com/download?id=$ref&export=download&confirm=t';
   }
 
   @override

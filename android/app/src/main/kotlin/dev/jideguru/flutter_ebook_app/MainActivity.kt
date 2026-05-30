@@ -2,7 +2,9 @@ package dev.jideguru.flutter_ebook_app
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.pdf.LoadParams
 import android.graphics.pdf.PdfRenderer
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -18,6 +20,7 @@ import java.net.UnknownHostException
 
 class MainActivity : FlutterActivity() {
     private val channel = "ethio_digital_library/pdf_renderer"
+    private val pdfPassword = "ZXCF!@#$1234"
     private lateinit var methodChannel: MethodChannel
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -144,7 +147,7 @@ class MainActivity : FlutterActivity() {
         if (ref.contains("/") || ref.endsWith(".pdf")) {
             throw IllegalArgumentException("Drive file ID is not configured for this book.")
         }
-        return "https://drive.usercontent.google.com/u/0/uc?id=$ref&export=download"
+        return "https://drive.usercontent.google.com/download?id=$ref&export=download&confirm=t"
     }
 
     private fun openDownloadConnection(initialUrl: URL): HttpURLConnection {
@@ -297,6 +300,13 @@ class MainActivity : FlutterActivity() {
 
     private fun openRenderer(path: String): PdfRenderer {
         val descriptor = ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY)
-        return PdfRenderer(descriptor)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            val params = LoadParams.Builder()
+                .setPassword(pdfPassword)
+                .build()
+            PdfRenderer(descriptor, params)
+        } else {
+            PdfRenderer(descriptor)
+        }
     }
 }

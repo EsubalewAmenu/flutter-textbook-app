@@ -398,7 +398,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
           context: context,
           label: 'Read',
           icon: Icons.menu_book_rounded,
-          onPressed: () => openBook(book['path'] as String, context, ref),
+          onPressed: () => openBook(book, context, ref),
         );
       },
     );
@@ -415,6 +415,8 @@ class _ChapterDownloadTile extends ConsumerWidget {
             name: title,
             image: libraryEntryCover(entry),
             id: id,
+            originalFileName: chapter.fileName,
+            encrypted: chapter.encrypted,
           );
         },
       );
@@ -453,23 +455,27 @@ class _ChapterDownloadTile extends ConsumerWidget {
   }
 
   Future<void> openBook(
-    String path,
+    Map<String, dynamic> book,
     BuildContext context,
     WidgetRef ref,
   ) async {
+    final path = book['path'] as String;
     final bookFile = File(path);
     if (bookFile.existsSync()) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) {
-            return PdfReaderScreen(
-              filePath: path,
-              title: title,
-            );
-          },
-        ),
-      );
+      try {
+        await openPdfForReading(
+          context: context,
+          path: path,
+          title: title,
+          encrypted: book['encrypted'] as bool? ?? false,
+          originalFileName: book['originalFileName'] as String? ?? '',
+        );
+      } catch (error) {
+        if (!context.mounted) return;
+        context.showSnackBarUsingText(
+          error.toString(),
+        );
+      }
     } else {
       context.showSnackBarUsingText(
         'Could not find the book file. Please download it again.',
@@ -502,12 +508,16 @@ class _BookChapter {
   final String title;
   final String subtitle;
   final String url;
+  final String fileName;
+  final bool encrypted;
 
   const _BookChapter({
     required this.id,
     required this.title,
     required this.subtitle,
     required this.url,
+    this.fileName = '',
+    this.encrypted = false,
   });
 }
 
@@ -576,6 +586,8 @@ List<_BookChapter> _chaptersFromJson(
       title: chapter['title'] as String? ?? 'Chapter',
       subtitle: chapter['subtitle'] as String? ?? materialTitle,
       url: chapter['url'] as String? ?? '',
+      fileName: chapter['fileName'] as String? ?? '',
+      encrypted: chapter['encrypted'] as bool? ?? false,
     );
   }).toList();
 }

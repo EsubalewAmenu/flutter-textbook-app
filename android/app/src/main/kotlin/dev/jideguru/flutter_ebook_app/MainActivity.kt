@@ -17,10 +17,17 @@ import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
 import java.net.UnknownHostException
+import javax.crypto.Cipher
+import javax.crypto.CipherInputStream
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.PBEKeySpec
+import javax.crypto.spec.SecretKeySpec
 
 class MainActivity : FlutterActivity() {
     private val channel = "ethio_digital_library/pdf_renderer"
     private val pdfPassword = "ZXCF!@#$1234"
+    private val encryptedContentPassword = "vzf9+U3ka9<m1C<W"
     private lateinit var methodChannel: MethodChannel
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -58,12 +65,100 @@ class MainActivity : FlutterActivity() {
                         val width = call.argument<Int>("width") ?: 1080
                         result.success(renderPage(path, page, width))
                     }
+                    "decryptPdf" -> {
+                        val path = call.argument<String>("path")
+                        val originalFileName = call.argument<String>("originalFileName")
+                        if (path.isNullOrBlank() || originalFileName.isNullOrBlank()) {
+                            result.error(
+                                "missing_args",
+                                "Encrypted PDF path and original filename are required.",
+                                null,
+                            )
+                            return@setMethodCallHandler
+                        }
+                        decryptPdf(path, originalFileName, result)
+                    }
                     else -> result.notImplemented()
                 }
             } catch (error: Exception) {
                 result.error("pdf_error", error.message, null)
             }
         }
+    }
+
+    private fun decryptPdf(
+        encryptedPath: String,
+        originalFileName: String,
+        result: MethodChannel.Result,
+    ) {
+        Thread {
+            try {
+                val encryptedFile = File(encryptedPath)
+                if (!encryptedFile.exists()) {
+                    throw IllegalArgumentException("Downloaded book file was not found.")
+                }
+
+                val tempDir = File(cacheDir, "reader_pdf")
+                tempDir.mkdirs()
+                val outputFile = File(tempDir, "temp.pdf")
+
+                decryptPdfFile(
+                    inputFile = encryptedFile,
+                    outputFile = outputFile,
+                    originalFileName = originalFileName,
+                )
+
+                runOnUiThread {
+                    result.success(outputFile.absolutePath)
+                }
+            } catch (error: Exception) {
+                runOnUiThread {
+                    result.error("decrypt_error", error.message ?: "Could not decrypt PDF.", null)
+                }
+            }
+        }.start()
+    }
+
+    private fun decryptPdfFile(
+        inputFile: File,
+        outputFile: File,
+        originalFileName: String,
+    ) {
+        val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
+        val key = deriveAesKey(encryptedContentPassword, originalFileName)
+        val iv = ByteArray(16)
+        cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(iv))
+
+        if (outputFile.exists()) outputFile.delete()
+        CipherInputStream(inputFile.inputStream().buffered(), cipher).use { input ->
+            FileOutputStream(outputFile).use { output ->
+                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                while (true) {
+                    val bytes = input.read(buffer)
+                    if (bytes == -1) break
+                    output.write(buffer, 0, bytes)
+                }
+                output.fd.sync()
+            }
+        }
+
+        if (outputFile.length() <= 0L) {
+            outputFile.delete()
+            throw IllegalStateException("Decrypted PDF was empty.")
+        }
+    }
+
+    private fun deriveAesKey(password: String, originalFileName: String): ByteArray {
+        val salt = byteArrayOf(
+            69, 121, 101, 45, 62, 118, 101, 114,
+            69, 121, 101, 45, 62, 118, 101, 114,
+        )
+        val fullPassword = "$password$originalFileName"
+        val spec = PBEKeySpec(fullPassword.toCharArray(), salt, 65_536, 256)
+        return SecretKeyFactory
+            .getInstance("PBKDF2WithHmacSHA1")
+            .generateSecret(spec)
+            .encoded
     }
 
     private fun downloadPdf(url: String, path: String, downloadId: String, result: MethodChannel.Result) {

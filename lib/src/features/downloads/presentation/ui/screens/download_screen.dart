@@ -45,17 +45,19 @@ class DownloadsScreen extends ConsumerWidget {
                         final path = book['path'] as String;
                         final bookFile = File(path);
                         if (bookFile.existsSync()) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) {
-                                return PdfReaderScreen(
-                                  filePath: path,
-                                  title: book['name'] as String,
-                                );
-                              },
-                            ),
-                          );
+                          try {
+                            await openPdfForReading(
+                              context: context,
+                              path: path,
+                              title: book['name'] as String,
+                              encrypted: book['encrypted'] as bool? ?? false,
+                              originalFileName:
+                                  book['originalFileName'] as String? ?? '',
+                            );
+                          } catch (error) {
+                            if (!context.mounted) return;
+                            context.showSnackBarUsingText(error.toString());
+                          }
                         } else {
                           context.showSnackBarUsingText(
                             'Could not find the book file. Please download it again.',

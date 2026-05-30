@@ -15,6 +15,8 @@ class DownloadAlert extends ConsumerStatefulWidget {
   final String name;
   final String image;
   final String id;
+  final String originalFileName;
+  final bool encrypted;
 
   const DownloadAlert({
     super.key,
@@ -22,6 +24,8 @@ class DownloadAlert extends ConsumerStatefulWidget {
     required this.name,
     required this.image,
     required this.id,
+    this.originalFileName = '',
+    this.encrypted = false,
   });
 
   static Future show({
@@ -30,6 +34,8 @@ class DownloadAlert extends ConsumerStatefulWidget {
     required String name,
     required String image,
     required String id,
+    String originalFileName = '',
+    bool encrypted = false,
   }) async {
     return showDialog(
       barrierDismissible: false,
@@ -39,6 +45,8 @@ class DownloadAlert extends ConsumerStatefulWidget {
         name: name,
         image: image,
         id: id,
+        originalFileName: originalFileName,
+        encrypted: encrypted,
       ),
     );
   }
@@ -173,6 +181,8 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
             'image': widget.image,
             'size': size,
             'name': widget.name,
+            'originalFileName': widget.originalFileName,
+            'encrypted': widget.encrypted,
           };
 
           ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
@@ -209,6 +219,8 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         'image': widget.image,
         'size': size,
         'name': widget.name,
+        'originalFileName': widget.originalFileName,
+        'encrypted': widget.encrypted,
       };
 
       ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);

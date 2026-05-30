@@ -35,7 +35,7 @@ class MainActivity : FlutterActivity() {
                             return@setMethodCallHandler
                         }
                         val downloadId = call.argument<String>("downloadId") ?: path
-                        downloadPdf(url, path, downloadId, result)
+                        downloadPdf(normalizeDownloadUrl(url), path, downloadId, result)
                     }
                     "pageCount" -> {
                         val path = call.argument<String>("path")
@@ -73,26 +73,7 @@ class MainActivity : FlutterActivity() {
                 if (destination.exists()) destination.delete()
                 if (partial.exists()) partial.delete()
 
-                val parsedUrl = URL(url)
-                if (!resolveHostWithRetry(parsedUrl.host)) {
-                    partial.delete()
-                    runOnUiThread {
-                        result.error(
-                            "download_dns_error",
-                            "Could not resolve ${parsedUrl.host}. Please check the device DNS/network or move the PDFs to a stable CDN/domain.",
-                            url,
-                        )
-                    }
-                    return@Thread
-                }
-
-                val connection = parsedUrl.openConnection() as HttpURLConnection
-                connection.instanceFollowRedirects = true
-                connection.connectTimeout = 60_000
-                connection.readTimeout = 10 * 60_000
-                connection.setRequestProperty("Accept", "application/pdf,*/*")
-                connection.setRequestProperty("Accept-Encoding", "identity")
-                connection.setRequestProperty("User-Agent", "Mozilla/5.0 FlutterEbookApp")
+                val connection = openDownloadConnection(URL(url))
 
                 val status = connection.responseCode
                 if (status !in 200..299) {
@@ -155,6 +136,112 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }.start()
+    }
+
+    private fun normalizeDownloadUrl(value: String): String {
+        val ref = value.trim()
+        if (ref.startsWith("http://") || ref.startsWith("https://")) return ref
+        if (ref.contains("/") || ref.endsWith(".pdf")) {
+            throw IllegalArgumentException("Drive file ID is not configured for this book.")
+        }
+        return "https://drive.usercontent.google.com/u/0/uc?id=$ref&export=download"
+    }
+
+    private fun openDownloadConnection(initialUrl: URL): HttpURLConnection {
+        var currentUrl = initialUrl
+        val cookies = mutableMapOf<String, String>()
+
+        repeat(8) {
+            if (!resolveHostWithRetry(currentUrl.host)) {
+                throw UnknownHostException(
+                    "Could not resolve ${currentUrl.host}. Please check the device DNS/network.",
+                )
+            }
+
+            val connection = currentUrl.openConnection() as HttpURLConnection
+            connection.instanceFollowRedirects = false
+            connection.connectTimeout = 60_000
+            connection.readTimeout = 10 * 60_000
+            connection.setRequestProperty("Accept", "application/pdf,application/octet-stream,*/*")
+            connection.setRequestProperty("Accept-Encoding", "identity")
+            connection.setRequestProperty(
+                "User-Agent",
+                "Mozilla/5.0 (Linux; Android) AppleWebKit/537.36 FlutterEbookApp",
+            )
+            if (cookies.isNotEmpty()) {
+                connection.setRequestProperty("Cookie", cookies.values.joinToString("; "))
+            }
+
+            val status = connection.responseCode
+            rememberCookies(connection, cookies)
+
+            if (status in 300..399) {
+                val location = connection.getHeaderField("Location")
+                connection.disconnect()
+                if (location.isNullOrBlank()) {
+                    throw IllegalStateException("Download redirect was missing a destination.")
+                }
+                currentUrl = URL(currentUrl, location)
+                return@repeat
+            }
+
+            if (status in 200..299 && isGoogleDriveHtml(currentUrl, connection)) {
+                val html = readResponseText(connection)
+                connection.disconnect()
+                val confirmedUrl = extractGoogleDriveDownloadUrl(html)
+                if (confirmedUrl.isNullOrBlank()) {
+                    throw IllegalStateException(
+                        "Google Drive did not return a downloadable file. Make sure the file is shared with anyone who has the link.",
+                    )
+                }
+                currentUrl = URL(currentUrl, confirmedUrl)
+                return@repeat
+            }
+
+            return connection
+        }
+
+        throw IllegalStateException("Download redirected too many times.")
+    }
+
+    private fun rememberCookies(
+        connection: HttpURLConnection,
+        cookies: MutableMap<String, String>,
+    ) {
+        val setCookieHeaders = connection.headerFields.entries
+            .firstOrNull { it.key?.equals("Set-Cookie", ignoreCase = true) == true }
+            ?.value
+            ?: return
+
+        for (header in setCookieHeaders) {
+            val cookie = header.substringBefore(";").trim()
+            val name = cookie.substringBefore("=").trim()
+            if (name.isNotBlank() && cookie.contains("=")) cookies[name] = cookie
+        }
+    }
+
+    private fun isGoogleDriveHtml(url: URL, connection: HttpURLConnection): Boolean {
+        val host = url.host.lowercase()
+        val contentType = connection.contentType?.lowercase() ?: ""
+        return (host.contains("google.com") || host.contains("googleusercontent.com")) &&
+            contentType.contains("text/html")
+    }
+
+    private fun readResponseText(connection: HttpURLConnection): String {
+        val stream = try {
+            connection.inputStream
+        } catch (_: Exception) {
+            connection.errorStream
+        } ?: return ""
+
+        return stream.bufferedReader().use { it.readText() }
+    }
+
+    private fun extractGoogleDriveDownloadUrl(html: String): String? {
+        val match = Regex("""href="([^"]*(?:confirm=|export=download)[^"]*)""")
+            .find(html)
+            ?: return null
+        return match.groupValues[1].replace("&amp;", "&")
     }
 
     private fun resolveHostWithRetry(host: String): Boolean {

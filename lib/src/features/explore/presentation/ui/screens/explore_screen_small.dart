@@ -38,11 +38,6 @@ class _ExploreScreenSmallState extends ConsumerState<ExploreScreenSmall>
               if (!context.isSmallScreen && index == 0) {
                 return const SizedBox(height: 30.0);
               }
-              // We don't need the tags from 0-9 because
-              // they are not categories
-              if (index < 10) {
-                return const SizedBox();
-              }
 
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10.0),

@@ -5,9 +5,16 @@ import 'package:flutter_ebook_app/src/features/features.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 bool isLibraryCollection(Entry entry) {
+  final categories = entry.category ?? [];
+  if (categories.any((category) => category.label == 'Collection')) {
+    return true;
+  }
+
   final links = entry.link;
   if (links == null || links.length < 4) return false;
-  return links[3].href?.startsWith('/publicdomain/') ?? false;
+  final href = links[3].href;
+  return href?.startsWith('/catalog/') == true ||
+      href?.startsWith('/publicdomain/') == true;
 }
 
 void openLibraryEntry({

@@ -66,6 +66,8 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   String progress = '0';
   int total = 0;
 
+  String get downloadUrl => _resolveDriveDownloadUrl(widget.url);
+
   String get fileName {
     final safeId = widget.id.replaceAll(RegExp('[^a-zA-Z0-9_-]+'), '_');
     final safeName = widget.name
@@ -120,6 +122,19 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       return;
     }
 
+    if (downloadUrl.isEmpty) {
+      final file = File(filePath);
+      if (await file.exists()) {
+        await file.delete();
+      }
+      if (!mounted) return;
+      Navigator.pop(context);
+      context.showSnackBarUsingText(
+        'Drive file ID is not configured for this book.',
+      );
+      return;
+    }
+
     if (Platform.isAndroid) {
       await _downloadWithAndroidManager(filePath: filePath);
       return;
@@ -128,7 +143,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
     final tempPath = '$filePath.part';
     try {
       await dio.download(
-        widget.url,
+        downloadUrl,
         tempPath,
         options: Options(
           responseType: ResponseType.bytes,
@@ -187,7 +202,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       final sizeBytes = await _channel.invokeMethod<int>(
         'downloadPdf',
         {
-          'url': widget.url,
+          'url': downloadUrl,
           'path': filePath,
           'downloadId': widget.id,
         },
@@ -239,6 +254,21 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
 
     ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
     if (mounted) Navigator.pop(context, size);
+  }
+
+  String _resolveDriveDownloadUrl(String value) {
+    final ref = value.trim();
+    if (ref.isEmpty) return '';
+    if (ref.startsWith('asset://')) return ref;
+    if (ref.startsWith('https://drive.usercontent.google.com') ||
+        ref.startsWith('https://drive.google.com')) {
+      return ref;
+    }
+    if (ref.startsWith('http://') || ref.startsWith('https://')) {
+      return ref;
+    }
+    if (ref.contains('/') || ref.endsWith('.pdf')) return '';
+    return 'https://drive.usercontent.google.com/u/0/uc?id=$ref&export=download';
   }
 
   @override

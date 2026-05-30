@@ -9,11 +9,6 @@ class ExploreRepository extends BookRepository {
     return successOrFailure;
   }
 
-  Future<BookRepositoryData> getRecentExploreFeed() {
-    final successOrFailure = getCategory(recent);
-    return successOrFailure;
-  }
-
   Future<BookRepositoryData> getGenreFeed(
     String url,
   ) {

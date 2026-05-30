@@ -2,8 +2,13 @@ import fs from 'node:fs/promises';
 
 const urlsPath = new URL('./book_urls.txt', import.meta.url);
 const outputPath = new URL('../assets/data/local_catalog.json', import.meta.url);
-const base = '/publicdomain/browse/top.atom';
-const remoteRoot = 'https://educationperry.com/documents/digitalLibrary/';
+const base = '/catalog/root';
+const digitalLibraryMarker = '/documents/digitalLibrary/';
+const knownDriveFileIds = new Map(
+  Object.entries({
+    'highSchool/grade10NC/z_biology.pdf': '10qZLwx09iFyr1lKRCAi4LdYviBgz33Od',
+  }),
+);
 
 const clean = (value) =>
   value
@@ -11,7 +16,7 @@ const clean = (value) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
 
-const urlFor = (code) => `${base}?cat=${code}`;
+const urlFor = (code) => `/catalog/${code}`;
 const titleCase = (value) =>
   value
     .replace(/[_-]+/g, ' ')
@@ -204,13 +209,20 @@ const bookEntry = (book) => ({
 });
 
 const normalizeUrl = (line) => {
-  const start = line.indexOf(remoteRoot);
+  const start = line.indexOf(digitalLibraryMarker);
   if (start === -1) return null;
-  let url = line.slice(start).trim();
+  let url = line.slice(start + digitalLibraryMarker.length).trim();
   const pdfIndex = url.toLowerCase().lastIndexOf('.pdf');
   if (pdfIndex === -1) return null;
   url = url.slice(0, pdfIndex + 4);
   return encodeURI(url);
+};
+
+const catalogPathForUrl = (url) => decodeURI(url);
+
+const downloadRefFor = (sourceUrl) => {
+  const catalogPath = catalogPathForUrl(sourceUrl);
+  return knownDriveFileIds.get(catalogPath) ?? catalogPath;
 };
 
 const gradeInfo = (segment) => {
@@ -417,8 +429,8 @@ const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) 
 const examTitle = (fileName) =>
   titleCase(fileName.replace(/\.pdf$/i, '').replace(/_Compressed$/i, ''));
 
-const routeBook = (url) => {
-  const rawPath = decodeURI(url.slice(remoteRoot.length));
+const routeBook = (sourceUrl, downloadUrl = sourceUrl) => {
+  const rawPath = catalogPathForUrl(sourceUrl);
   const parts = rawPath.split('/').filter(Boolean);
   const [section] = parts;
   const parentCode = parentAliases.get(section);
@@ -451,7 +463,7 @@ const routeBook = (url) => {
     addFlatBook({
       node: yearNode,
       owner: groupTitle,
-      url,
+      url: downloadUrl,
       pathParts: parts,
       title: examTitle(fileName),
       categories: ['Entrance', year],
@@ -481,7 +493,7 @@ const routeBook = (url) => {
     addFlatBook({
       node: yearNode,
       owner: 'Ministry of Education',
-      url,
+      url: downloadUrl,
       pathParts: parts,
       title: `${subject.subject} Exam Booklet`,
       categories: ['Ministry', areaTitle, year, subject.subject],
@@ -505,7 +517,7 @@ const routeBook = (url) => {
     addFlatBook({
       node: streamNode,
       owner: 'University Courses',
-      url,
+      url: downloadUrl,
       pathParts: parts,
       title: `${subject.subject} Course Module`,
       categories: ['University', streamTitle, subject.subject],
@@ -518,7 +530,7 @@ const routeBook = (url) => {
     addGradeBook({
       parent,
       owner: 'Addis Ababa Education Bureau',
-      url,
+      url: downloadUrl,
       parts: parts.slice(1),
       includeKindergarten: true,
     });
@@ -528,7 +540,7 @@ const routeBook = (url) => {
   addGradeBook({
     parent,
     owner: parent.title,
-    url,
+    url: downloadUrl,
     parts: parts.slice(1),
   });
   return true;
@@ -599,22 +611,9 @@ const collectFeeds = (node, feeds) => {
 const raw = await fs.readFile(urlsPath, 'utf8');
 const urls = [...new Set(raw.split(/\r?\n/).map(normalizeUrl).filter(Boolean))];
 let routed = 0;
-for (const url of urls) {
-  if (routeBook(url)) routed += 1;
+for (const sourceUrl of urls) {
+  if (routeBook(sourceUrl, downloadRefFor(sourceUrl))) routed += 1;
 }
-
-const hiddenLinks = [
-  ['Self', base],
-  ['Start', base],
-  ['Recent', '/publicdomain/browse/recent.atom'],
-  ['Popular', base],
-  ['Featured', '/publicdomain/browse/homepage_selection.atom'],
-  ['Books', base],
-  ['Textbooks', `${base}?cat=library-textbooks`],
-  ['Reference', `${base}?cat=library-reference`],
-  ['Courses', base],
-  ['Library', base],
-];
 
 const activeParents = parentConfigs
   .map((config) => parents.get(config.code))
@@ -624,46 +623,11 @@ const feeds = {
   [base]: feed(
     'Ethio Digital Library',
     activeParents.map(collectionEntry),
-    hiddenLinks
-      .map(([title, href]) => ({title, href}))
-      .concat(activeParents.map((node) => ({title: node.title, href: urlFor(node.code)}))),
+    activeParents.map((node) => ({title: node.title, href: urlFor(node.code)})),
   ),
 };
 
-feeds['/publicdomain/browse/homepage_selection.atom'] = feeds[base];
-feeds['/publicdomain/browse/recent.atom'] = feed(
-  'Recently Added',
-  [...urls].slice(-20).map((url) => {
-    const rawPath = decodeURI(url.slice(remoteRoot.length));
-    const parts = rawPath.split('/').filter(Boolean);
-    const fileName = parts.at(-1);
-    const subject = subjectTitle(fileName);
-    return bookEntry({
-      id: `pdf-${clean(`recent-${rawPath}`)}`,
-      title: subject.subject,
-      code: clean(`recent-${rawPath}`),
-      owner: 'Ethio Digital Library',
-      defaultUrl: url,
-      cover: subject.raw,
-      summary: `${subject.subject} from the latest catalog import.`,
-      categories: ['Recently Added', subject.subject],
-    });
-  }),
-);
-
 collectFeeds(root, feeds);
-
-for (const name of [
-  'Addis Ababa Education Bureau',
-  'Digital Library',
-  'Ethio Digital Library',
-  'Ministry of Education',
-  'University Courses',
-  ...parentConfigs.map((config) => config.title),
-  ...parentConfigs.map((config) => config.subtitle),
-]) {
-  feeds[`/authors/${clean(name)}.atom`] = feed(name, []);
-}
 
 await fs.writeFile(
   outputPath,

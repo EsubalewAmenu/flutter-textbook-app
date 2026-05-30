@@ -65,7 +65,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         'user-agent': 'Mozilla/5.0 FlutterEbookApp',
       },
     ),
-  )..interceptors.add(LogmanDioInterceptor());
+  );
   int received = 0;
   String progress = '0';
   int total = 0;

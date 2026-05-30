@@ -13,7 +13,6 @@ void main() async {
   if (kIsWeb) usePathUrlStrategy();
   runApp(
     ProviderScope(
-      observers: [RiverpodObserver()],
       child: MyApp(),
     ),
   );

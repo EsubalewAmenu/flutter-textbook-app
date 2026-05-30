@@ -31,17 +31,20 @@ class _ExploreScreenSmallState extends ConsumerState<ExploreScreenSmall>
         loading: () => const LoadingWidget(),
         data: (feeds) {
           final popular = feeds.popularFeed;
+          final sections = popular.feed?.entry ?? [];
           return ListView.builder(
-            itemCount: popular.feed?.link?.length ?? 0,
+            itemCount: sections.length,
             itemBuilder: (BuildContext context, int index) {
-              final Link link = popular.feed!.link![index];
+              final entry = sections[index];
+              final url = libraryEntryRoute(entry);
+              if (url == null) return const SizedBox.shrink();
               if (!context.isSmallScreen && index == 0) {
                 return const SizedBox(height: 30.0);
               }
 
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10.0),
-                child: _SectionBookList(link: link),
+                child: _SectionBookList(title: entry.title?.t ?? '', url: url),
               );
             },
           );
@@ -60,10 +63,15 @@ class _ExploreScreenSmallState extends ConsumerState<ExploreScreenSmall>
 }
 
 class _SectionHeader extends StatelessWidget {
-  final Link link;
+  final String title;
+  final String url;
   final bool hideSeeAll;
 
-  const _SectionHeader({required this.link, this.hideSeeAll = false});
+  const _SectionHeader({
+    required this.title,
+    required this.url,
+    this.hideSeeAll = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +82,7 @@ class _SectionHeader extends StatelessWidget {
         children: <Widget>[
           Flexible(
             child: Text(
-              '${link.title}',
+              title,
               style: const TextStyle(
                 fontSize: 20.0,
                 fontWeight: FontWeight.w500,
@@ -87,7 +95,7 @@ class _SectionHeader extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 context.router.push(
-                  GenreRoute(title: '${link.title}', url: link.href!),
+                  GenreRoute(title: title, url: url),
                 );
               },
               child: Text(
@@ -105,9 +113,10 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _SectionBookList extends ConsumerStatefulWidget {
-  final Link link;
+  final String title;
+  final String url;
 
-  const _SectionBookList({required this.link});
+  const _SectionBookList({required this.title, required this.url});
 
   @override
   ConsumerState<_SectionBookList> createState() => _SectionBookListState();
@@ -118,7 +127,7 @@ class _SectionBookListState extends ConsumerState<_SectionBookList>
   final ValueNotifier<int> _bookCount = ValueNotifier<int>(0);
 
   void _fetch() {
-    ref.read(genreFeedNotifierProvider(widget.link.href!).notifier).fetch();
+    ref.read(genreFeedNotifierProvider(widget.url).notifier).fetch();
   }
 
   @override
@@ -131,7 +140,8 @@ class _SectionBookListState extends ConsumerState<_SectionBookList>
           valueListenable: _bookCount,
           builder: (context, bookCount, _) {
             return _SectionHeader(
-              link: widget.link,
+              title: widget.title,
+              url: widget.url,
               hideSeeAll: bookCount < 10,
             );
           },
@@ -141,9 +151,7 @@ class _SectionBookListState extends ConsumerState<_SectionBookList>
           height: 200,
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 500),
-            child: ref
-                .watch(genreFeedNotifierProvider(widget.link.href!))
-                .maybeWhen(
+            child: ref.watch(genreFeedNotifierProvider(widget.url)).maybeWhen(
                   orElse: () => const SizedBox.shrink(),
                   loading: () => const LoadingWidget(),
                   data: (data) {
@@ -164,8 +172,10 @@ class _SectionBookListState extends ConsumerState<_SectionBookList>
                             horizontal: 5.0,
                             vertical: 10.0,
                           ),
-                          child:
-                              BookCard(img: entry.link![1].href!, entry: entry),
+                          child: BookCard(
+                            img: libraryEntryCover(entry),
+                            entry: entry,
+                          ),
                         );
                       },
                     );

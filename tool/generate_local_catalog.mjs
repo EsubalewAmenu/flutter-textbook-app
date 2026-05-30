@@ -39,22 +39,46 @@ const cleanCatalog = (catalog) => {
   let configuredChapterCount = 0;
 
   for (const feed of Object.values(feeds)) {
+    delete feed.version;
+    delete feed.encoding;
+    delete feed.feed?.link;
+
     const entries = feed?.feed?.entry ?? [];
     for (const entry of entries) {
       const id = entry?.id?.$t ?? '';
-      if (!id.startsWith('pdf-')) continue;
-      bookCount += 1;
+      if (entry.author?.uri) delete entry.author.uri;
 
       const links = entry.link ?? [];
-      if (links[2]) links[2].href = '';
-      if (links[3]) links[3].href = '';
+      const coverHref = links.find((link) =>
+        String(link.href ?? '').startsWith('local-cover:'),
+      )?.href;
+      const routeHref = links.find((link) =>
+        String(link.href ?? '').startsWith('/catalog/'),
+      )?.href;
+      entry.link = [
+        ...(coverHref ? [{href: coverHref}] : []),
+        ...(routeHref ? [{href: routeHref}] : []),
+      ];
+
+      const isCollection = entry.category?.some(
+        (category) => category.label === 'Collection',
+      );
+      if (isCollection) {
+        delete entry.summary;
+        continue;
+      }
+
+      if (id.startsWith('pdf-')) bookCount += 1;
     }
   }
 
   for (const tabs of Object.values(chapterGroups)) {
     for (const tab of tabs) {
       for (const material of tab.materials ?? []) {
-        material.url = '';
+        delete material.id;
+        delete material.subtitle;
+        delete material.url;
+        delete material.cover;
         for (const chapter of material.chapters ?? []) {
           chapterCount += 1;
           chapter.url = extractDriveFileId(chapter.url);
@@ -80,7 +104,7 @@ const {feeds, chapterGroups, bookCount, chapterCount, configuredChapterCount} =
 
 await fs.writeFile(
   catalogPath,
-  `${JSON.stringify({feeds, chapterGroups})}\n`,
+  `${JSON.stringify({feeds, chapterGroups}, null, 2)}\n`,
 );
 
 console.log(

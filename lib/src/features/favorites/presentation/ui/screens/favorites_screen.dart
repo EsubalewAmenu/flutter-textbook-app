@@ -28,7 +28,7 @@ class FavoritesScreen extends ConsumerWidget {
                         vertical: 5.0,
                       ),
                       child: BookItem(
-                        img: entry.link![1].href!,
+                        img: libraryEntryCover(entry),
                         title: entry.title!.t!,
                         entry: entry,
                       ),

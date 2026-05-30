@@ -4,15 +4,33 @@ import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_ebook_app/src/features/features.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+String libraryEntryCover(Entry entry) {
+  final links = entry.link ?? [];
+  for (final link in links) {
+    final href = link.href;
+    if (href != null && href.startsWith('local-cover:')) return href;
+  }
+  final fallback = links.length > 1 ? links[1].href : null;
+  if (fallback != null && fallback.trim().isNotEmpty) return fallback;
+  return 'local-cover:place';
+}
+
+String? libraryEntryRoute(Entry entry) {
+  final links = entry.link ?? [];
+  for (final link in links) {
+    final href = link.href;
+    if (href != null && href.startsWith('/catalog/')) return href;
+  }
+  return links.length > 3 ? links[3].href : null;
+}
+
 bool isLibraryCollection(Entry entry) {
   final categories = entry.category ?? [];
   if (categories.any((category) => category.label == 'Collection')) {
     return true;
   }
 
-  final links = entry.link;
-  if (links == null || links.length < 4) return false;
-  final href = links[3].href;
+  final href = libraryEntryRoute(entry);
   return href?.startsWith('/catalog/') == true ||
       href?.startsWith('/publicdomain/') == true;
 }
@@ -30,7 +48,7 @@ void openLibraryEntry({
   if (isLibraryCollection(entry)) {
     final route = GenreRoute(
       title: entry.title?.t ?? 'Digital Library',
-      url: entry.link![3].href!,
+      url: libraryEntryRoute(entry)!,
     );
     if (context.isLargeScreen && isLibraryTab) {
       context.router.replace(route);

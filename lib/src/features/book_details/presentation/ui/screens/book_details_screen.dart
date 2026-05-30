@@ -106,7 +106,7 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
     SharePlus.instance.share(
       ShareParams(
         text: '${widget.entry.title!.t} by ${widget.entry.author!.name!.t}'
-            'Read/Download ${widget.entry.title!.t} from ${widget.entry.link![3].href}.',
+            '\n\nRead/Download ${widget.entry.title!.t}.',
       ),
     );
   }
@@ -142,7 +142,7 @@ class _BookDescriptionSection extends StatelessWidget {
         Hero(
           tag: imgTag,
           child: BookCover(
-            source: '${entry.link![1].href}',
+            source: libraryEntryCover(entry),
             title: entry.title?.t ?? '',
             author: entry.author?.name?.t,
             height: 200.0,
@@ -413,7 +413,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
             context: context,
             url: chapter.url,
             name: title,
-            image: '${entry.link![1].href}',
+            image: libraryEntryCover(entry),
             id: id,
           );
         },
@@ -522,12 +522,10 @@ class _ChapterTab {
 }
 
 class _ChapterMaterial {
-  final String id;
   final String title;
   final List<_BookChapter> chapters;
 
   const _ChapterMaterial({
-    required this.id,
     required this.title,
     required this.chapters,
   });
@@ -550,11 +548,10 @@ Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
       materials: materialsJson.map((materialJson) {
         final material = materialJson as Map<String, dynamic>;
         return _ChapterMaterial(
-          id: material['id'] as String? ?? entry.id!.t!,
           title: material['title'] as String? ?? entry.title!.t!,
           chapters: _chaptersFromJson(
             material['chapters'] as List<dynamic>?,
-            material['id'] as String? ?? entry.id!.t!,
+            entry.id!.t!,
             material['title'] as String? ?? entry.title!.t!,
           ),
         );

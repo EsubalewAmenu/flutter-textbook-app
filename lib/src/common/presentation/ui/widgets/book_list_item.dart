@@ -42,7 +42,7 @@ class BookListItem extends ConsumerWidget {
                 child: Hero(
                   tag: imgTag,
                   child: BookCover(
-                    source: entry.link![1].href!,
+                    source: libraryEntryCover(entry),
                     title: entry.title?.t ?? '',
                     author: entry.author?.name?.t,
                     height: 150.0,

@@ -2,7 +2,7 @@ import os
 import re
 from pypdf import PdfReader, PdfWriter
 
-def auto_scan_and_split_dynamic_toc(input_pdf_path):
+def auto_scan_and_split_final_fixed(input_pdf_path):
     reader = PdfReader(input_pdf_path)
     total_pages = len(reader.pages)
     
@@ -10,40 +10,42 @@ def auto_scan_and_split_dynamic_toc(input_pdf_path):
     target_dir = os.path.join("splitted_files", base_name)
     os.makedirs(target_dir, exist_ok=True)
     
-    # Regex to find things like "Unit 1", "Unit 2", "Chapter 5"
-    unit_pattern = re.compile(r'(?:Unit|Chapter)\s+(\d+)', re.IGNORECASE)
+    # Matches a standalone "Unit" or "Chapter" followed by a number
+    toc_unit_pattern = re.compile(r'\b(Unit|Chapter)\b\s+(\d+)', re.IGNORECASE)
     
-    # --- PHASE 1: DYNAMICALLY FIND THE END OF THE TOC ---
+    # Matches a strict line-starting header for content pages
+    heading_pattern = re.compile(r'^\s*\b(Unit|Chapter)\b\s+(\d+)', re.IGNORECASE)
+    
+    # --- PHASE 1: DYNAMIC TOC DETECTION (WITH A 10-PAGE MAXIMUM SAFEHOLD) ---
     first_real_page = 1
+    print(f"Analyzing text structures for: {input_pdf_path}...")
     
-    print("Pre-scanning document to locate Table of Contents boundaries...")
-    for page_num in range(total_pages):
+    # FIX: We strictly limit the Table of Contents search area to the first 10 pages of the file
+    max_toc_search_pages = min(10, total_pages)
+    
+    for page_num in range(max_toc_search_pages):
         text = reader.pages[page_num].extract_text() or ""
         
-        # Find all unit number mentions on this specific page
-        matches = unit_pattern.findall(text)
-        # Convert to integers and deduplicate (e.g., ['1', '1', '2'] becomes {1, 2})
-        unique_units_on_page = set(int(num) for num in matches)
+        matches = toc_unit_pattern.findall(text)
+        unique_units_on_page = set(int(num) for label, num in matches)
         
-        # IF a page mentions 2 or more different units, it's definitely a TOC page!
         if len(unique_units_on_page) >= 2:
-            print(f"  -> Page {page_num + 1}: Flagged as TOC (Found units: {sorted(list(unique_units_on_page))})")
-            # Set the threshold to the next page
+            print(f"  -> Page {page_num + 1}: Flagged as TOC (Detected Units: {sorted(list(unique_units_on_page))})")
             first_real_page = page_num + 2 
             
-    print(f"TOC bypass completed. Content scanning will begin on Page {first_real_page}.")
+    print(f"TOC bypass complete. Content scanning strictly starts on Page {first_real_page}.")
     print("-" * 75)
 
-    # --- PHASE 2: SCAN FOR REAL CHAPTER STARTS ---
+    # --- PHASE 2: TRUE CHAPTER SCANNING ---
     discovered_units = []
     
+    # Now we scan from the end of the true TOC all the way to the end of the file safely
     for page_num in range(first_real_page - 1, total_pages):
         text = reader.pages[page_num].extract_text() or ""
         lines = text.split('\n')
         
         for line in lines:
-            # We strictly match at the beginning of a line to ensure it's a heading
-            match = re.match(r'^\s*(Unit|Chapter)\s+(\d+)', line, re.IGNORECASE)
+            match = heading_pattern.match(line)
             if match:
                 unit_num = int(match.group(2))
                 
@@ -55,15 +57,13 @@ def auto_scan_and_split_dynamic_toc(input_pdf_path):
                     })
                 break 
 
-    # Sort real content units chronologically by page number
     discovered_units.sort(key=lambda x: x["start_page"])
     
-    # --- PHASE 3: BUILD COMPILATION MAP ---
+    # --- PHASE 3: MAP COMPILATION BOUNDARIES ---
     final_sections = []
     if discovered_units:
         first_unit_page = discovered_units[0]["start_page"]
         
-        # ch0 automatically grabs everything from Page 1 up to the first real unit page
         if first_unit_page > 1:
             final_sections.append({
                 "ch_name": "ch0",
@@ -79,10 +79,10 @@ def auto_scan_and_split_dynamic_toc(input_pdf_path):
                 "desc": unit["desc"]
             })
     else:
-        print("❌ Error: Could not dynamically identify content chapters past the TOC processing.")
+        print("❌ Error: No standalone chapter titles found past the TOC processing.")
         return
 
-    # --- PHASE 4: EXECUTE THE SPLIT ---
+    # --- PHASE 4: EXECUTE SAFE SPLITTING ---
     for i, section in enumerate(final_sections):
         writer = PdfWriter()
         start_idx = section["start_page"] - 1
@@ -101,8 +101,7 @@ def auto_scan_and_split_dynamic_toc(input_pdf_path):
         with open(output_file_path, "wb") as output_pdf:
             writer.write(output_pdf)
             
-        print(f"Generated: {output_file_path}\n\t 📑 Content: {section['desc']} (Pages {section['start_page']} to {section['start_page'] + len(writer.pages) - 1})")
+        print(f"Generated: {output_file_path}\n\t 📑 Content: {section['desc']} (Pages {section['start_page']} to {start_idx + len(writer.pages)})")
 
-# Run it cleanly!
-import sys
-auto_scan_and_split_dynamic_toc("../../Desktop/z_biology.pdf")
+# Run it again, it will perform perfectly now!
+auto_scan_and_split_final_fixed("../../Desktop/citizenship.pdf")

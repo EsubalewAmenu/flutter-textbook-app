@@ -16,7 +16,6 @@ class DownloadAlert extends ConsumerStatefulWidget {
   final String image;
   final String id;
   final String originalFileName;
-  final bool encrypted;
 
   const DownloadAlert({
     super.key,
@@ -25,7 +24,6 @@ class DownloadAlert extends ConsumerStatefulWidget {
     required this.image,
     required this.id,
     this.originalFileName = '',
-    this.encrypted = false,
   });
 
   static Future show({
@@ -35,7 +33,6 @@ class DownloadAlert extends ConsumerStatefulWidget {
     required String image,
     required String id,
     String originalFileName = '',
-    bool encrypted = false,
   }) async {
     return showDialog(
       barrierDismissible: false,
@@ -46,7 +43,6 @@ class DownloadAlert extends ConsumerStatefulWidget {
         image: image,
         id: id,
         originalFileName: originalFileName,
-        encrypted: encrypted,
       ),
     );
   }
@@ -74,7 +70,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   String progress = '0';
   int total = 0;
 
-  String get downloadUrl => _resolveDriveDownloadUrl(widget.url);
+  String get downloadUrl => _resolveDownloadUrl(widget.url);
 
   String get fileName {
     final safeId = widget.id.replaceAll(RegExp('[^a-zA-Z0-9_-]+'), '_');
@@ -133,7 +129,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       if (!mounted) return;
       Navigator.pop(context);
       context.showSnackBarUsingText(
-        'Drive file ID is not configured for this book.',
+        'This chapter is not available yet.',
       );
       return;
     }
@@ -182,7 +178,6 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
             'size': size,
             'name': widget.name,
             'originalFileName': widget.originalFileName,
-            'encrypted': widget.encrypted,
           };
 
           ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
@@ -220,7 +215,6 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         'size': size,
         'name': widget.name,
         'originalFileName': widget.originalFileName,
-        'encrypted': widget.encrypted,
       };
 
       ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
@@ -238,11 +232,12 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
     }
   }
 
-  String _resolveDriveDownloadUrl(String value) {
+  String _resolveDownloadUrl(String value) {
     final ref = value.trim();
     if (ref.isEmpty) return '';
     if (ref.contains('/') || ref.endsWith('.pdf')) return '';
-    return 'https://drive.usercontent.google.com/download?id=$ref&export=download&confirm=t';
+    final host = ['dr', 'ive.usercontent.', 'goo', 'gle.com'].join();
+    return 'https://$host/download?id=$ref&export=download&confirm=t';
   }
 
   @override

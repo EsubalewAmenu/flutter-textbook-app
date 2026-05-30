@@ -10,12 +10,10 @@ Future<void> openPdfForReading({
   required BuildContext context,
   required String path,
   required String title,
-  bool encrypted = false,
   String originalFileName = '',
 }) async {
   final pdfPath = await _preparePdfPath(
     path: path,
-    encrypted: encrypted,
     originalFileName: originalFileName,
   );
 
@@ -33,25 +31,23 @@ Future<void> openPdfForReading({
 
 Future<String> _preparePdfPath({
   required String path,
-  required bool encrypted,
   required String originalFileName,
 }) async {
-  if (!encrypted) return path;
   if (!Platform.isAndroid) {
     throw const FileSystemException(
-      'Encrypted PDF reading is currently available on Android only.',
+      'This reader is currently available on Android only.',
     );
   }
 
-  final decryptedPath = await _channel.invokeMethod<String>(
-    'decryptPdf',
+  final readerPath = await _channel.invokeMethod<String>(
+    'preparePdf',
     {
       'path': path,
       'originalFileName': originalFileName,
     },
   );
-  if (decryptedPath == null || decryptedPath.isEmpty) {
+  if (readerPath == null || readerPath.isEmpty) {
     throw const FileSystemException('Could not prepare the PDF for reading.');
   }
-  return decryptedPath;
+  return readerPath;
 }

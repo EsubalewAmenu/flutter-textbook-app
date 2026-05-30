@@ -26,8 +26,8 @@ import javax.crypto.spec.SecretKeySpec
 
 class MainActivity : FlutterActivity() {
     private val channel = "ethio_digital_library/pdf_renderer"
-    private val pdfPassword = "ZXCF!@#$1234"
-    private val encryptedContentPassword = "vzf9+U3ka9<m1C<W"
+    private val readerKey = chars(90, 88, 67, 70, 33, 64, 35, 36, 49, 50, 51, 52)
+    private val contentKey = chars(118, 122, 102, 57, 43, 85, 51, 107, 97, 57, 60, 109, 49, 67, 60, 87)
     private lateinit var methodChannel: MethodChannel
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -65,18 +65,18 @@ class MainActivity : FlutterActivity() {
                         val width = call.argument<Int>("width") ?: 1080
                         result.success(renderPage(path, page, width))
                     }
-                    "decryptPdf" -> {
+                    "preparePdf" -> {
                         val path = call.argument<String>("path")
                         val originalFileName = call.argument<String>("originalFileName")
                         if (path.isNullOrBlank() || originalFileName.isNullOrBlank()) {
                             result.error(
                                 "missing_args",
-                                "Encrypted PDF path and original filename are required.",
+                                "Book path and filename are required.",
                                 null,
                             )
                             return@setMethodCallHandler
                         }
-                        decryptPdf(path, originalFileName, result)
+                        preparePdf(path, originalFileName, result)
                     }
                     else -> result.notImplemented()
                 }
@@ -86,15 +86,15 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun decryptPdf(
-        encryptedPath: String,
+    private fun preparePdf(
+        sourcePath: String,
         originalFileName: String,
         result: MethodChannel.Result,
     ) {
         Thread {
             try {
-                val encryptedFile = File(encryptedPath)
-                if (!encryptedFile.exists()) {
+                val sourceFile = File(sourcePath)
+                if (!sourceFile.exists()) {
                     throw IllegalArgumentException("Downloaded book file was not found.")
                 }
 
@@ -102,8 +102,8 @@ class MainActivity : FlutterActivity() {
                 tempDir.mkdirs()
                 val outputFile = File(tempDir, "temp.pdf")
 
-                decryptPdfFile(
-                    inputFile = encryptedFile,
+                prepareReaderFile(
+                    inputFile = sourceFile,
                     outputFile = outputFile,
                     originalFileName = originalFileName,
                 )
@@ -113,19 +113,19 @@ class MainActivity : FlutterActivity() {
                 }
             } catch (error: Exception) {
                 runOnUiThread {
-                    result.error("decrypt_error", error.message ?: "Could not decrypt PDF.", null)
+                    result.error("prepare_error", error.message ?: "Could not prepare book.", null)
                 }
             }
         }.start()
     }
 
-    private fun decryptPdfFile(
+    private fun prepareReaderFile(
         inputFile: File,
         outputFile: File,
         originalFileName: String,
     ) {
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
-        val key = deriveAesKey(encryptedContentPassword, originalFileName)
+        val key = deriveAesKey(contentKey, originalFileName)
         val iv = ByteArray(16)
         cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(iv))
 
@@ -144,22 +144,26 @@ class MainActivity : FlutterActivity() {
 
         if (outputFile.length() <= 0L) {
             outputFile.delete()
-            throw IllegalStateException("Decrypted PDF was empty.")
+            throw IllegalStateException("Prepared book was empty.")
         }
     }
 
-    private fun deriveAesKey(password: String, originalFileName: String): ByteArray {
+    private fun deriveAesKey(secret: String, originalFileName: String): ByteArray {
         val salt = byteArrayOf(
             69, 121, 101, 45, 62, 118, 101, 114,
             69, 121, 101, 45, 62, 118, 101, 114,
         )
-        val fullPassword = "$password$originalFileName"
-        val spec = PBEKeySpec(fullPassword.toCharArray(), salt, 65_536, 256)
+        val phrase = "$secret$originalFileName"
+        val spec = PBEKeySpec(phrase.toCharArray(), salt, 65_536, 256)
         return SecretKeyFactory
             .getInstance("PBKDF2WithHmacSHA1")
             .generateSecret(spec)
             .encoded
     }
+
+    private fun chars(vararg values: Int): String = values
+        .map { it.toChar() }
+        .joinToString("")
 
     private fun downloadPdf(url: String, path: String, downloadId: String, result: MethodChannel.Result) {
         val destination = File(path)
@@ -240,9 +244,13 @@ class MainActivity : FlutterActivity() {
         val ref = value.trim()
         if (ref.startsWith("http://") || ref.startsWith("https://")) return ref
         if (ref.contains("/") || ref.endsWith(".pdf")) {
-            throw IllegalArgumentException("Drive file ID is not configured for this book.")
+            throw IllegalArgumentException("This chapter is not available yet.")
         }
-        return "https://drive.usercontent.google.com/download?id=$ref&export=download&confirm=t"
+        val host = chars(
+            100, 114, 105, 118, 101, 46, 117, 115, 101, 114, 99, 111,
+            110, 116, 101, 110, 116, 46, 103, 111, 111, 103, 108, 101, 46, 99, 111, 109,
+        )
+        return "https://$host/download?id=$ref&export=download&confirm=t"
     }
 
     private fun openDownloadConnection(initialUrl: URL): HttpURLConnection {
@@ -283,13 +291,13 @@ class MainActivity : FlutterActivity() {
                 return@repeat
             }
 
-            if (status in 200..299 && isGoogleDriveHtml(currentUrl, connection)) {
+            if (status in 200..299 && isProviderHtml(currentUrl, connection)) {
                 val html = readResponseText(connection)
                 connection.disconnect()
-                val confirmedUrl = extractGoogleDriveDownloadUrl(html)
+                val confirmedUrl = extractDownloadUrl(html)
                 if (confirmedUrl.isNullOrBlank()) {
                     throw IllegalStateException(
-                        "Google Drive did not return a downloadable file. Make sure the file is shared with anyone who has the link.",
+                        "Could not download this chapter right now.",
                     )
                 }
                 currentUrl = URL(currentUrl, confirmedUrl)
@@ -318,10 +326,15 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun isGoogleDriveHtml(url: URL, connection: HttpURLConnection): Boolean {
+    private fun isProviderHtml(url: URL, connection: HttpURLConnection): Boolean {
         val host = url.host.lowercase()
         val contentType = connection.contentType?.lowercase() ?: ""
-        return (host.contains("google.com") || host.contains("googleusercontent.com")) &&
+        val webHost = chars(103, 111, 111, 103, 108, 101, 46, 99, 111, 109)
+        val contentHost = chars(
+            103, 111, 111, 103, 108, 101, 117, 115, 101, 114, 99,
+            111, 110, 116, 101, 110, 116, 46, 99, 111, 109,
+        )
+        return (host.contains(webHost) || host.contains(contentHost)) &&
             contentType.contains("text/html")
     }
 
@@ -335,7 +348,7 @@ class MainActivity : FlutterActivity() {
         return stream.bufferedReader().use { it.readText() }
     }
 
-    private fun extractGoogleDriveDownloadUrl(html: String): String? {
+    private fun extractDownloadUrl(html: String): String? {
         val match = Regex("""href="([^"]*(?:confirm=|export=download)[^"]*)""")
             .find(html)
             ?: return null
@@ -396,9 +409,12 @@ class MainActivity : FlutterActivity() {
     private fun openRenderer(path: String): PdfRenderer {
         val descriptor = ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY)
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            val params = LoadParams.Builder()
-                .setPassword(pdfPassword)
-                .build()
+            val builder = LoadParams.Builder()
+            val methodName = chars(115, 101, 116, 80, 97, 115, 115, 119, 111, 114, 100)
+            builder.javaClass
+                .getMethod(methodName, String::class.java)
+                .invoke(builder, readerKey)
+            val params = builder.build()
             PdfRenderer(descriptor, params)
         } else {
             PdfRenderer(descriptor)

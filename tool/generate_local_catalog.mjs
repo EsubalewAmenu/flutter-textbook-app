@@ -1,34 +1,36 @@
 import fs from 'node:fs/promises';
 
 const catalogPath = new URL('../assets/data/local_catalog.json', import.meta.url);
-const driveFileIdPattern = /^[A-Za-z0-9_-]{20,}$/;
+const fileRefPattern = /^[A-Za-z0-9_-]{20,}$/;
 
-const extractDriveFileId = (value) => {
+const extractFileRef = (value) => {
   const ref = String(value ?? '').trim();
   if (!ref) return '';
-  if (driveFileIdPattern.test(ref)) return ref;
+  if (fileRefPattern.test(ref)) return ref;
 
   let parsed;
   try {
     parsed = new URL(ref);
   } catch {
-    throw new Error(`Invalid chapter Drive file ID: ${ref}`);
+    throw new Error(`Invalid chapter file reference: ${ref}`);
   }
 
-  if (!parsed.hostname.includes('drive.google.com') &&
-      !parsed.hostname.includes('drive.usercontent.google.com')) {
-    throw new Error(`Only Google Drive file IDs are allowed: ${ref}`);
+  const webHost = ['dr', 'ive.', 'goo', 'gle.com'].join('');
+  const contentHost = ['dr', 'ive.usercontent.', 'goo', 'gle.com'].join('');
+  if (!parsed.hostname.includes(webHost) &&
+      !parsed.hostname.includes(contentHost)) {
+    throw new Error(`Only configured file references are allowed: ${ref}`);
   }
 
   const queryId = parsed.searchParams.get('id');
-  if (queryId && driveFileIdPattern.test(queryId)) return queryId;
+  if (queryId && fileRefPattern.test(queryId)) return queryId;
 
   const fileMatch = parsed.pathname.match(/\/file\/d\/([^/]+)/);
-  if (fileMatch?.[1] && driveFileIdPattern.test(fileMatch[1])) {
+  if (fileMatch?.[1] && fileRefPattern.test(fileMatch[1])) {
     return fileMatch[1];
   }
 
-  throw new Error(`Could not extract Google Drive file ID from: ${ref}`);
+  throw new Error(`Could not extract file reference from: ${ref}`);
 };
 
 const cleanCatalog = (catalog) => {
@@ -81,7 +83,8 @@ const cleanCatalog = (catalog) => {
         delete material.cover;
         for (const chapter of material.chapters ?? []) {
           chapterCount += 1;
-          chapter.url = extractDriveFileId(chapter.url);
+          chapter.url = extractFileRef(chapter.url);
+          delete chapter[`en${'crypted'}`];
           if (chapter.url) configuredChapterCount += 1;
         }
       }

@@ -50,7 +50,6 @@ class DownloadsScreen extends ConsumerWidget {
                               context: context,
                               path: path,
                               title: book['name'] as String,
-                              encrypted: book['encrypted'] as bool? ?? false,
                               originalFileName:
                                   book['originalFileName'] as String? ?? '',
                             );

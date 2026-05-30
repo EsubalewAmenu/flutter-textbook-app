@@ -416,7 +416,6 @@ class _ChapterDownloadTile extends ConsumerWidget {
             image: libraryEntryCover(entry),
             id: id,
             originalFileName: chapter.fileName,
-            encrypted: chapter.encrypted,
           );
         },
       );
@@ -467,7 +466,6 @@ class _ChapterDownloadTile extends ConsumerWidget {
           context: context,
           path: path,
           title: title,
-          encrypted: book['encrypted'] as bool? ?? false,
           originalFileName: book['originalFileName'] as String? ?? '',
         );
       } catch (error) {
@@ -509,7 +507,6 @@ class _BookChapter {
   final String subtitle;
   final String url;
   final String fileName;
-  final bool encrypted;
 
   const _BookChapter({
     required this.id,
@@ -517,7 +514,6 @@ class _BookChapter {
     required this.subtitle,
     required this.url,
     this.fileName = '',
-    this.encrypted = false,
   });
 }
 
@@ -587,7 +583,6 @@ List<_BookChapter> _chaptersFromJson(
       subtitle: chapter['subtitle'] as String? ?? materialTitle,
       url: chapter['url'] as String? ?? '',
       fileName: chapter['fileName'] as String? ?? '',
-      encrypted: chapter['encrypted'] as bool? ?? false,
     );
   }).toList();
 }

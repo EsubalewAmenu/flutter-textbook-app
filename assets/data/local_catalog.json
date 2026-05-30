@@ -21388,40 +21388,81 @@
             "title": "Biology Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-biology-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Biology Course Module chapter 0",
+                "url": "1FA2VMuvJmbiZwNwyf-Bq-LO7IO7Y4CPH",
+                "fileName": "biology_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-biology-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Biology Course Module chapter 1",
-                "url": ""
+                "url": "1LmPrGgQvmgkRJhQRXFSID22XrMJm2kVX",
+                "fileName": "biology_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-biology-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Biology Course Module chapter 2",
-                "url": ""
+                "url": "1tnL1nLrDvFTueZsW8_6qe84z8CYSyn3Q",
+                "fileName": "biology_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-biology-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Biology Course Module chapter 3",
-                "url": ""
+                "url": "1xG3reUDZPxlvcluMaeKvxUM12yh9deFi",
+                "fileName": "biology_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-biology-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Biology Course Module chapter 4",
-                "url": ""
+                "url": "16JYwdFwxBys8gb6U5vc_EIjlluVUELNH",
+                "fileName": "biology_ch4.pdf"
               },
               {
                 "id": "pdf-university-remedial-biology-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Biology Course Module chapter 5",
-                "url": ""
+                "url": "1JK8gK2Fa9c_AZVJZINRZXpsdufgYHX1T",
+                "fileName": "biology_ch5.pdf"
               },
               {
                 "id": "pdf-university-remedial-biology-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Biology Course Module chapter 6",
-                "url": ""
+                "url": "1k6B86ZRjH9IVzSDofI5_NsLdYhPz-Iph",
+                "fileName": "biology_ch6.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-biology-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Biology Course Module chapter 7",
+                "url": "1TskmF-ao_GiihxcK_QYGMXLO1bJ-DIBh",
+                "fileName": "biology_ch7.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-biology-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Biology Course Module chapter 8",
+                "url": "10-4pk9tXFNeWeDAOjrOSQjI5fDodp01V",
+                "fileName": "biology_ch8.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-biology-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Biology Course Module chapter 9",
+                "url": "1SxV3K3ws7rpnPWzf94b6Nl1zZ3qE_59V",
+                "fileName": "biology_ch9.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-biology-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Biology Course Module chapter 10",
+                "url": "1C5Y-WY5Sd4BlAIvhfxzewqdm7ATzidz7",
+                "fileName": "biology_ch10.pdf"
               }
             ]
           }
@@ -21483,40 +21524,53 @@
             "title": "English Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-english-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "English Course Module chapter 0",
+                "url": "1urxjjQUSBtETxjvRCYnVwWKRjBlGoBm6",
+                "fileName": "english_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-english-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "English Course Module chapter 1",
-                "url": ""
+                "url": "1lovzmLWbMQBCwdniWjlkDqXAyJLuWEd3",
+                "fileName": "english_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-english-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "English Course Module chapter 2",
-                "url": ""
+                "url": "1LPKfWRZGkz5kdiX-IvUHcEXA4rEopaXA",
+                "fileName": "english_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-english-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "English Course Module chapter 3",
-                "url": ""
+                "url": "1jtHqg_MIFa1noS-EfTtLWmXiIRaYHZWE",
+                "fileName": "english_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-english-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "English Course Module chapter 4",
-                "url": ""
+                "url": "1IqO0WEG2L_nJYpyx1YNYpSL5CnNcwqmj",
+                "fileName": "english_ch4.pdf"
               },
               {
                 "id": "pdf-university-remedial-english-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "English Course Module chapter 5",
-                "url": ""
+                "url": "13E19WRbDUJ81gA_F2uMurIXSGYks9Pp5",
+                "fileName": "english_ch5.pdf"
               },
               {
                 "id": "pdf-university-remedial-english-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "English Course Module chapter 6",
-                "url": ""
+                "url": "1EBjw-MmBq4kg-bvdAROsD1O1TZ6HiO-2",
+                "fileName": "english_ch6.pdf"
               }
             ]
           }
@@ -21531,40 +21585,39 @@
             "title": "Geography Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-geography-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Geography Course Module chapter 0",
+                "url": "1ZuRvcjYim6yont_-Z0Y_Xs8KIQAXVhq-",
+                "fileName": "geography_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-geography-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Geography Course Module chapter 1",
-                "url": ""
+                "url": "1tgqUZ_h5flQ-RLLThCQ7jWu4JQvrkNzh",
+                "fileName": "geography_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-geography-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Geography Course Module chapter 2",
-                "url": ""
+                "url": "1C3e-ga0AOXDaED0feDABrNleOgoAgmC1",
+                "fileName": "geography_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-geography-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Geography Course Module chapter 3",
-                "url": ""
+                "url": "1ypKobSJbMQCkJluH1j4SwYbuR3eV7kYy",
+                "fileName": "geography_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-geography-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Geography Course Module chapter 4",
-                "url": ""
-              },
-              {
-                "id": "pdf-university-remedial-geography-pdf-chapter-5",
-                "title": "Chapter 5",
-                "subtitle": "Geography Course Module chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-university-remedial-geography-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Geography Course Module chapter 6",
-                "url": ""
+                "url": "1zdTXcmgQbVrRPnllpnx1zkau0weiM3KA",
+                "fileName": "geography_ch4.pdf"
               }
             ]
           }
@@ -21579,40 +21632,67 @@
             "title": "History Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-history-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "History Course Module chapter 0",
+                "url": "1qeonaUK_Tdz19rfhpn3-WIzKM2JAqtQA",
+                "fileName": "history_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-history-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "History Course Module chapter 1",
-                "url": ""
+                "url": "1mdXLFOtxhRqjg_lCHPl8783mjuzlDzx6",
+                "fileName": "history_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-history-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "History Course Module chapter 2",
-                "url": ""
+                "url": "1yQ5e0qr7AKoRpm6rJwNUUA_AKTHs3ccZ",
+                "fileName": "history_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-history-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "History Course Module chapter 3",
-                "url": ""
+                "url": "1M0zORtM8shvhpDoOZRmibnUH3irfK-Kg",
+                "fileName": "history_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-history-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "History Course Module chapter 4",
-                "url": ""
+                "url": "1qQlntrhL-IkA-t1M7M0lXDiZm7pU4Urs",
+                "fileName": "history_ch4.pdf"
               },
               {
                 "id": "pdf-university-remedial-history-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "History Course Module chapter 5",
-                "url": ""
+                "url": "1xhMI2qJVR_BXSV5unex-bEv4uXx87Nhp",
+                "fileName": "history_ch5.pdf"
               },
               {
                 "id": "pdf-university-remedial-history-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "History Course Module chapter 6",
-                "url": ""
+                "url": "1_9fT5PiCE3EUaafr-Pgwr2b4Fh9Rp34W",
+                "fileName": "history_ch6.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-history-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "History Course Module chapter 7",
+                "url": "1lFUD7qTrq5hdZG4Bb_yLDXf-lLMnXlj_",
+                "fileName": "history_ch7.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-history-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "History Course Module chapter 8",
+                "url": "1xR3MBrbMJCcmPgry8nIGCynUT186g32x",
+                "fileName": "history_ch8.pdf"
               }
             ]
           }
@@ -26563,40 +26643,53 @@
             "title": "Biology Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-z-biology-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Biology Guidebook chapter 0",
+                "url": "13CxtCePSl46VaPK8tsW1AX5LFIeqblJd",
+                "fileName": "z_biology_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-z-biology-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Biology Guidebook chapter 1",
-                "url": ""
+                "url": "16yDXBwDh1x-mcGHgc0eRlBwHiPutJ10i",
+                "fileName": "z_biology_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-biology-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Biology Guidebook chapter 2",
-                "url": ""
+                "url": "1zHYSBKGIk2wzysBDnkjNmCxjPoWf9fpW",
+                "fileName": "z_biology_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-biology-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Biology Guidebook chapter 3",
-                "url": ""
+                "url": "1Hitlgkql6xE9w3uJh-DOBvKaHnY-hCrf",
+                "fileName": "z_biology_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-biology-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Biology Guidebook chapter 4",
-                "url": ""
+                "url": "165qVLQX0rI0rdWdO83xdzNoETygDfALK",
+                "fileName": "z_biology_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-biology-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Biology Guidebook chapter 5",
-                "url": ""
+                "url": "1w7-vSfouf7b12_y5aybg4FCQmpF08_ce",
+                "fileName": "z_biology_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-biology-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Biology Guidebook chapter 6",
-                "url": ""
+                "url": "1eyoG5ArEoVYD-_nHga0KWiktw0U49qX9",
+                "fileName": "z_biology_ch6.pdf"
               }
             ]
           }
@@ -27055,40 +27148,67 @@
             "title": "Economics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-economics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Economics Textbook chapter 0",
+                "url": "1ybMzMN02m9bNrm-hk-biKLd0QVWXkEUV",
+                "fileName": "economics_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-economics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Economics Textbook chapter 1",
-                "url": ""
+                "url": "1fuRuo1ZY1mB0OspkszZw3twg3NQfjqFO",
+                "fileName": "economics_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-economics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Economics Textbook chapter 2",
-                "url": ""
+                "url": "1hzT9y5EzaDjlFPFHkL4Px6_k8NNJmmlY",
+                "fileName": "economics_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-economics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Economics Textbook chapter 3",
-                "url": ""
+                "url": "1retRNOic2bGbDvkxQLYbQYOwpc0YJFT8",
+                "fileName": "economics_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-economics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Economics Textbook chapter 4",
-                "url": ""
+                "url": "15Nn_377fmpeOrPg5IBYZmhGrQaeLMamf",
+                "fileName": "economics_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-economics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Economics Textbook chapter 5",
-                "url": ""
+                "url": "1T31MwqD3HmBTK0O-PEuFCNOJQ4O1Y0rq",
+                "fileName": "economics_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-economics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Economics Textbook chapter 6",
-                "url": ""
+                "url": "13m2FtzvW2s3aVjflFKIamt-6eZj6G8eu",
+                "fileName": "economics_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-economics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Economics Textbook chapter 7",
+                "url": "1McLILNnL_uNxbzIulvq-PHRuff7y_Tzw",
+                "fileName": "economics_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-economics-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Economics Textbook chapter 8",
+                "url": "1vpfPEJCYehf_IaIJH_xq8MwWfzwDaSPl",
+                "fileName": "economics_ch8.pdf"
               }
             ]
           }
@@ -27195,40 +27315,81 @@
             "title": "English Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-english-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "English Textbook chapter 0",
+                "url": "1kyt7R7RhguRvz-3_JVveVHVXjmcC31LC",
+                "fileName": "english_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-english-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "English Textbook chapter 1",
-                "url": ""
+                "url": "1nUqfnDRHa1SD65oZhrvcgi0sHnJe1gzH",
+                "fileName": "english_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-english-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "English Textbook chapter 2",
-                "url": ""
+                "url": "1s56ZZfH_j255ORKGyxEXgG6rstbcNWJZ",
+                "fileName": "english_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-english-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "English Textbook chapter 3",
-                "url": ""
+                "url": "13jGwP2yNg6UQDp8IzJKGwDeLM4A2AWAc",
+                "fileName": "english_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-english-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "English Textbook chapter 4",
-                "url": ""
+                "url": "14mNBhIT9ca4Vd7yoOqjaoXkWVkaaglHM",
+                "fileName": "english_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-english-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "English Textbook chapter 5",
-                "url": ""
+                "url": "1ftTrhrGHf4kZNDa8fbCtyrRB5oeYltpS",
+                "fileName": "english_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-english-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "English Textbook chapter 6",
-                "url": ""
+                "url": "1j5ZOPMg2bAfaKUoXHtDh0C4dlMpaLNlv",
+                "fileName": "english_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-english-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "English Textbook chapter 7",
+                "url": "1lspFu5DKs_-hiH-69nD-NOl9KwyvfKvi",
+                "fileName": "english_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-english-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "English Textbook chapter 8",
+                "url": "1sJamUI03Ba3J7jeEuSWdh9fp2qnUIthy",
+                "fileName": "english_ch8.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-english-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "English Textbook chapter 9",
+                "url": "1OYFC--TOKa9-9CfkxHNZRUHrrzybBWRg",
+                "fileName": "english_ch9.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-english-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "English Textbook chapter 10",
+                "url": "1vg5iC3tGuP3_KUX-D06mpevauRbgPenC",
+                "fileName": "english_ch10.pdf"
               }
             ]
           }
@@ -27241,40 +27402,81 @@
             "title": "English Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "English Guidebook chapter 0",
+                "url": "1n7bplC2FAvVuDFWaeFzkHDyiuKkiASl6",
+                "fileName": "z_english_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "English Guidebook chapter 1",
-                "url": ""
+                "url": "1yvtC-6EEeqSS906runB_g6aFv3zziRNV",
+                "fileName": "z_english_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "English Guidebook chapter 2",
-                "url": ""
+                "url": "1asKEGD7S2AdRHxf-kMbhLcBkRV86rD8U",
+                "fileName": "z_english_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "English Guidebook chapter 3",
-                "url": ""
+                "url": "13wS-o7nwjM0TxD8OklGVreejyJj29k8F",
+                "fileName": "z_english_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "English Guidebook chapter 4",
-                "url": ""
+                "url": "1gGSxjn_og6cF59a5MM21ndzaT2j0Fcv4",
+                "fileName": "z_english_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "English Guidebook chapter 5",
-                "url": ""
+                "url": "1Z2E-AHL5b0j6_TW0PHJ8MudeWijG-qMc",
+                "fileName": "z_english_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "English Guidebook chapter 6",
-                "url": ""
+                "url": "1AgDPc8XIvelnoQc7L-pQbu0K13zLj122",
+                "fileName": "z_english_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "English Guidebook chapter 7",
+                "url": "1HVh58vL-bxKTEMRRBpLKGp3MG7faaOY_",
+                "fileName": "z_english_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "English Guidebook chapter 8",
+                "url": "1CVBKgl-OGkFe8QVHzyKRo-QsU62BIKtR",
+                "fileName": "z_english_ch8.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "English Guidebook chapter 9",
+                "url": "1oRwpUqHzU_P43OtnyXZaJofOyfX0INZv",
+                "fileName": "z_english_ch9.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-english-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "English Guidebook chapter 10",
+                "url": "1o_LUjpP0gvplBg8D_Zy0WXKHzh3r5uXZ",
+                "fileName": "z_english_ch10.pdf"
               }
             ]
           }
@@ -27381,40 +27583,67 @@
             "title": "Geography Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-geography-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Geography Textbook chapter 0",
+                "url": "17IvH7ggf0BCGVgp7fyb9dj8NRmCIVgWT",
+                "fileName": "geography_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-geography-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Geography Textbook chapter 1",
-                "url": ""
+                "url": "1JPFMlYCbliwyvXA-WbkmzMMbUHP59ic3",
+                "fileName": "geography_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-geography-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Geography Textbook chapter 2",
-                "url": ""
+                "url": "1amjdCqTPxX55jK4qYUN6zqkBoWjQbFw1",
+                "fileName": "geography_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-geography-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Geography Textbook chapter 3",
-                "url": ""
+                "url": "19QPn4YJrH0bbUPwNXGA4sgMTklkcM13U",
+                "fileName": "geography_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-geography-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Geography Textbook chapter 4",
-                "url": ""
+                "url": "1PGgScL1q9tOouTUQ1tAJCzUmp96LJSF_",
+                "fileName": "geography_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-geography-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Geography Textbook chapter 5",
-                "url": ""
+                "url": "1rYUfniMtf5IUYikXgYjz4RgNqofLl50D",
+                "fileName": "geography_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-geography-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Geography Textbook chapter 6",
-                "url": ""
+                "url": "1zVoFy51F6FA6Ps4tDUhrMAJ22fOjCZi2",
+                "fileName": "geography_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-geography-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Geography Textbook chapter 7",
+                "url": "11ydjgcFy1SmcakIlhLZvJbTbun12MDR_",
+                "fileName": "geography_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-geography-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Geography Textbook chapter 8",
+                "url": "1O7cCPagq_SRw05ArqzPCIiy_s8mewDlF",
+                "fileName": "geography_ch8.pdf"
               }
             ]
           }
@@ -27521,40 +27750,74 @@
             "title": "History Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-history-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "History Textbook chapter 0",
+                "url": "1mvp6fVjhgbmPEBA7Fd5hHn9ZbIQAoLA6",
+                "fileName": "history_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-history-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "History Textbook chapter 1",
-                "url": ""
+                "url": "1cO-SJPlQeBSFI4yfstU0Y-3Nb8Vk6EEs",
+                "fileName": "history_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-history-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "History Textbook chapter 2",
-                "url": ""
+                "url": "10us4gu3siW9jON9CAth2DwGL8XgDXzLn",
+                "fileName": "history_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-history-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "History Textbook chapter 3",
-                "url": ""
+                "url": "1W5c7Xi6biJIw5G9da1gNBjnx_XoDYpJg",
+                "fileName": "history_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-history-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "History Textbook chapter 4",
-                "url": ""
+                "url": "11Zk7GSCXec-c8pkH2VWYN0Mw-k56UKY2",
+                "fileName": "history_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-history-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "History Textbook chapter 5",
-                "url": ""
+                "url": "1MODoAeRxl0GkbVnvhWw7LgK2TJeTaSRV",
+                "fileName": "history_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-history-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "History Textbook chapter 6",
-                "url": ""
+                "url": "1GcsePTCb92BhwsOzF5LF7qJUFV3h4meF",
+                "fileName": "history_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-history-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "History Textbook chapter 7",
+                "url": "1EOM62XqHWlGspYV-dLNUHW4__Y27LTVe",
+                "fileName": "history_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-history-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "History Textbook chapter 8",
+                "url": "1kS365Enrk_2P3bB2i1axOLqqAOKS6u5A",
+                "fileName": "history_ch8.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-history-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "History Textbook chapter 9",
+                "url": "1xpiEZa8fx_tUIVMCfw-KPhTUr7jmNvU2",
+                "fileName": "history_ch9.pdf"
               }
             ]
           }
@@ -27943,40 +28206,39 @@
             "title": "Physics Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-z-physics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Guidebook chapter 0",
+                "url": "1Y_Y-f9tg8oKrph4grUxzPt7KAzFRUSGu",
+                "fileName": "z_physics_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-z-physics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Guidebook chapter 1",
-                "url": ""
+                "url": "1xkTf1IBPjfYfwEdm_woTnL4wfC-sZ479",
+                "fileName": "z_physics_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-physics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Guidebook chapter 2",
-                "url": ""
+                "url": "18CotY-D7gO9AmzWHZdBlmNErV8Vwl2KH",
+                "fileName": "z_physics_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-physics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Guidebook chapter 3",
-                "url": ""
+                "url": "1col2et1q5GDPQe_WT7dO8ESABU3k8pwJ",
+                "fileName": "z_physics_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-physics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Guidebook chapter 4",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12nc-z-physics-pdf-chapter-5",
-                "title": "Chapter 5",
-                "subtitle": "Physics Guidebook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12nc-z-physics-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Physics Guidebook chapter 6",
-                "url": ""
+                "url": "1f8mtzEeI4Lc9IaTxTLxSAecAZAV1hNzc",
+                "fileName": "z_physics_ch4.pdf"
               }
             ]
           }

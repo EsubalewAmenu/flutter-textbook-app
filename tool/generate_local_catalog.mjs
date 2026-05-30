@@ -4,9 +4,12 @@ const urlsPath = new URL('./book_urls.txt', import.meta.url);
 const outputPath = new URL('../assets/data/local_catalog.json', import.meta.url);
 const base = '/catalog/root';
 const digitalLibraryMarker = '/documents/digitalLibrary/';
-const knownDriveFileIds = new Map(
+const knownChapterDriveFileIds = new Map(
   Object.entries({
-    'highSchool/grade10NC/z_biology.pdf': '10qZLwx09iFyr1lKRCAi4LdYviBgz33Od',
+    'highSchool/grade10NC/z_biology.pdf#ch5':
+      '1afDN_FofNhleTxGy7QFPwyiJUmO01U8P',
+    'highSchool/grade10NC/z_biology.pdf#ch6':
+      '10qZLwx09iFyr1lKRCAi4LdYviBgz33Od',
   }),
 );
 
@@ -209,9 +212,12 @@ const bookEntry = (book) => ({
 });
 
 const normalizeUrl = (line) => {
-  const start = line.indexOf(digitalLibraryMarker);
-  if (start === -1) return null;
-  let url = line.slice(start + digitalLibraryMarker.length).trim();
+  const trimmed = line.trim();
+  const start = trimmed.indexOf(digitalLibraryMarker);
+  let url =
+    start === -1
+      ? trimmed
+      : trimmed.slice(start + digitalLibraryMarker.length).trim();
   const pdfIndex = url.toLowerCase().lastIndexOf('.pdf');
   if (pdfIndex === -1) return null;
   url = url.slice(0, pdfIndex + 4);
@@ -220,10 +226,10 @@ const normalizeUrl = (line) => {
 
 const catalogPathForUrl = (url) => decodeURI(url);
 
-const downloadRefFor = (sourceUrl) => {
-  const catalogPath = catalogPathForUrl(sourceUrl);
-  return knownDriveFileIds.get(catalogPath) ?? catalogPath;
-};
+const chapterDownloadRefFor = (sourceUrl, chapterNumber) =>
+  knownChapterDriveFileIds.get(
+    `${catalogPathForUrl(sourceUrl)}#ch${chapterNumber}`,
+  ) ?? '';
 
 const gradeInfo = (segment) => {
   const match = segment.match(/^grade(\d+)(NC|OC)$/i);
@@ -257,7 +263,7 @@ const tabTitleFor = ({curriculum, type}) => {
   return `${curriculum} Curriculum ${typeLabel}`;
 };
 
-const chapterListFor = ({materialId, materialTitle, subject, url}) => {
+const chapterListFor = ({materialId, materialTitle, subject, sourceUrl}) => {
   const count = subject === 'Civics' ? 8 : 6;
   return Array.from({length: count}, (_, index) => {
     const number = index + 1;
@@ -265,7 +271,7 @@ const chapterListFor = ({materialId, materialTitle, subject, url}) => {
       id: `${materialId}-chapter-${number}`,
       title: `Chapter ${number}`,
       subtitle: `${materialTitle} chapter ${number}`,
-      url,
+      url: chapterDownloadRefFor(sourceUrl, number),
     };
   });
 };
@@ -273,7 +279,7 @@ const chapterListFor = ({materialId, materialTitle, subject, url}) => {
 const addGroupedBook = ({
   node,
   owner,
-  url,
+  sourceUrl,
   pathParts,
   subject,
   gradeTitle,
@@ -291,7 +297,7 @@ const addGroupedBook = ({
       title,
       owner,
       cover: subject.raw,
-      defaultUrl: url,
+      defaultUrl: '',
       summary: `${title} materials from ${owner}. Choose the curriculum and book type, then download only the chapter you need.`,
       categories: [gradeTitle, subject.subject],
       tabs: new Map(),
@@ -299,7 +305,6 @@ const addGroupedBook = ({
   }
 
   const book = node.books.get(id);
-  if (book.defaultUrl == null) book.defaultUrl = url;
 
   const tabTitle = tabTitleFor({curriculum, type});
   if (!book.tabs.has(tabTitle)) {
@@ -312,34 +317,51 @@ const addGroupedBook = ({
   const materialCode = clean(pathParts.join('-'));
   const materialId = `pdf-${materialCode}`;
   const materialTitle = `${subject.subject} ${type}`;
+  const chapters = chapterListFor({
+    materialId,
+    materialTitle,
+    subject: subject.subject,
+    sourceUrl,
+  });
+
   book.tabs.get(tabTitle).materials.push({
     id: materialId,
     title: materialTitle,
     subtitle: `${gradeTitle} ${curriculum} Curriculum`,
-    url,
+    url: '',
     cover,
     type,
     curriculum,
-    chapters: chapterListFor({
-      materialId,
-      materialTitle,
-      subject: subject.subject,
-      url,
-    }),
+    chapters,
   });
 };
 
-const addFlatBook = ({node, owner, url, pathParts, title, categories, cover}) => {
+const addFlatBook = ({
+  node,
+  owner,
+  sourceUrl,
+  pathParts,
+  title,
+  categories,
+  cover,
+}) => {
   const groupCode = clean(pathParts.join('-'));
   const id = `pdf-${groupCode}`;
   const titleIncludesCivics = title.includes('Civics');
+  const chapters = chapterListFor({
+    materialId: id,
+    materialTitle: title,
+    subject: titleIncludesCivics ? 'Civics' : title,
+    sourceUrl,
+  });
+
   node.books.set(id, {
     id,
     code: groupCode,
     title,
     owner,
     cover,
-    defaultUrl: url,
+    defaultUrl: '',
     summary: `${title} from ${owner}. Download only the chapter you need.`,
     categories,
     tabs: new Map([
@@ -352,16 +374,11 @@ const addFlatBook = ({node, owner, url, pathParts, title, categories, cover}) =>
               id,
               title,
               subtitle: categories.join(' - '),
-              url,
+              url: '',
               cover,
               type: 'Book',
               curriculum: '',
-              chapters: chapterListFor({
-                materialId: id,
-                materialTitle: title,
-                subject: titleIncludesCivics ? 'Civics' : title,
-                url,
-              }),
+              chapters,
             },
           ],
         },
@@ -370,7 +387,13 @@ const addFlatBook = ({node, owner, url, pathParts, title, categories, cover}) =>
   });
 };
 
-const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) => {
+const addGradeBook = ({
+  parent,
+  owner,
+  sourceUrl,
+  parts,
+  includeKindergarten = false,
+}) => {
   const [gradeSegment, fileName] = parts;
   if (includeKindergarten) {
     const kgTitle = gradeSegment.toUpperCase().replace('KG', 'KG ');
@@ -392,7 +415,7 @@ const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) 
     addGroupedBook({
       node: levelNode,
       owner,
-      url,
+      sourceUrl,
       pathParts: [parent.code, gradeSegment, fileName],
       subject,
       gradeTitle: kgTitle,
@@ -416,7 +439,7 @@ const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) 
   addGroupedBook({
     node: gradeNode,
     owner,
-    url,
+    sourceUrl,
     pathParts: [parent.code, gradeSegment, fileName],
     subject,
     gradeTitle: info.gradeTitle,
@@ -429,7 +452,7 @@ const addGradeBook = ({parent, owner, url, parts, includeKindergarten = false}) 
 const examTitle = (fileName) =>
   titleCase(fileName.replace(/\.pdf$/i, '').replace(/_Compressed$/i, ''));
 
-const routeBook = (sourceUrl, downloadUrl = sourceUrl) => {
+const routeBook = (sourceUrl) => {
   const rawPath = catalogPathForUrl(sourceUrl);
   const parts = rawPath.split('/').filter(Boolean);
   const [section] = parts;
@@ -463,7 +486,7 @@ const routeBook = (sourceUrl, downloadUrl = sourceUrl) => {
     addFlatBook({
       node: yearNode,
       owner: groupTitle,
-      url: downloadUrl,
+      sourceUrl,
       pathParts: parts,
       title: examTitle(fileName),
       categories: ['Entrance', year],
@@ -493,7 +516,7 @@ const routeBook = (sourceUrl, downloadUrl = sourceUrl) => {
     addFlatBook({
       node: yearNode,
       owner: 'Ministry of Education',
-      url: downloadUrl,
+      sourceUrl,
       pathParts: parts,
       title: `${subject.subject} Exam Booklet`,
       categories: ['Ministry', areaTitle, year, subject.subject],
@@ -517,7 +540,7 @@ const routeBook = (sourceUrl, downloadUrl = sourceUrl) => {
     addFlatBook({
       node: streamNode,
       owner: 'University Courses',
-      url: downloadUrl,
+      sourceUrl,
       pathParts: parts,
       title: `${subject.subject} Course Module`,
       categories: ['University', streamTitle, subject.subject],
@@ -530,7 +553,7 @@ const routeBook = (sourceUrl, downloadUrl = sourceUrl) => {
     addGradeBook({
       parent,
       owner: 'Addis Ababa Education Bureau',
-      url: downloadUrl,
+      sourceUrl,
       parts: parts.slice(1),
       includeKindergarten: true,
     });
@@ -540,7 +563,7 @@ const routeBook = (sourceUrl, downloadUrl = sourceUrl) => {
   addGradeBook({
     parent,
     owner: parent.title,
-    url: downloadUrl,
+    sourceUrl,
     parts: parts.slice(1),
   });
   return true;
@@ -612,7 +635,7 @@ const raw = await fs.readFile(urlsPath, 'utf8');
 const urls = [...new Set(raw.split(/\r?\n/).map(normalizeUrl).filter(Boolean))];
 let routed = 0;
 for (const sourceUrl of urls) {
-  if (routeBook(sourceUrl, downloadRefFor(sourceUrl))) routed += 1;
+  if (routeBook(sourceUrl)) routed += 1;
 }
 
 const activeParents = parentConfigs
@@ -631,7 +654,7 @@ collectFeeds(root, feeds);
 
 await fs.writeFile(
   outputPath,
-  `${JSON.stringify({feeds, chapterGroups}, null, 2)}\n`,
+  `${JSON.stringify({feeds, chapterGroups})}\n`,
 );
 console.log(
   `Read ${urls.length} URLs, routed ${routed}, wrote ${Object.keys(feeds).length} feeds and ${Object.keys(chapterGroups).length} chapter groups.`,

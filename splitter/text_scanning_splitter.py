@@ -7,7 +7,7 @@ def auto_scan_and_split_final_fixed(input_pdf_path):
     total_pages = len(reader.pages)
     
     base_name = os.path.splitext(os.path.basename(input_pdf_path))[0]
-    target_dir = os.path.join("splitted_files", base_name)
+    target_dir = os.path.join("splitter/splitted_files", base_name)
     os.makedirs(target_dir, exist_ok=True)
     
     # Matches a standalone "Unit" or "Chapter" followed by a number
@@ -104,4 +104,4 @@ def auto_scan_and_split_final_fixed(input_pdf_path):
         print(f"Generated: {output_file_path}\n\t 📑 Content: {section['desc']} (Pages {section['start_page']} to {start_idx + len(writer.pages)})")
 
 # Run it again, it will perform perfectly now!
-auto_scan_and_split_final_fixed("../../Desktop/citizenship.pdf")
+auto_scan_and_split_final_fixed("../../Desktop/z_biology.pdf")

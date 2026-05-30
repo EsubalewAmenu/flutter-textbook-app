@@ -21436,40 +21436,39 @@
             "title": "Chemistry Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-chemistry-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Chemistry Course Module chapter 0",
+                "url": "1OznIo4GhRTUnL22EKBjGl63kXueO9HCr",
+                "fileName": "chemistry_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-chemistry-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Chemistry Course Module chapter 1",
-                "url": ""
+                "url": "1Db6q0eUMDnolIXexE7yBaFUgdMtjT3E4",
+                "fileName": "chemistry_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-chemistry-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Chemistry Course Module chapter 2",
-                "url": ""
+                "url": "1UcNJqbfPKzbPKgRwYULKyHhdM59ThvOI",
+                "fileName": "chemistry_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-chemistry-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Chemistry Course Module chapter 3",
-                "url": ""
+                "url": "12a84Tbk9TmmOP5UKBC-hKgvae2b3C0ID",
+                "fileName": "chemistry_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-chemistry-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Chemistry Course Module chapter 4",
-                "url": ""
-              },
-              {
-                "id": "pdf-university-remedial-chemistry-pdf-chapter-5",
-                "title": "Chapter 5",
-                "subtitle": "Chemistry Course Module chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-university-remedial-chemistry-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Chemistry Course Module chapter 6",
-                "url": ""
+                "url": "1cMt0Es2xpITcDZZLoeT1e5ISQ991HCYa",
+                "fileName": "chemistry_ch4.pdf"
               }
             ]
           }
@@ -21628,40 +21627,81 @@
             "title": "Math Wcu Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-math-wcu-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Math Wcu Course Module chapter 0",
+                "url": "1W94fl9keVJxZWK3fvq2x22yHj7WTjHVZ",
+                "fileName": "math_wcu_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-math-wcu-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Math Wcu Course Module chapter 1",
-                "url": ""
+                "url": "1OE1sy-HZgZg3Q_7B588UX0zoqH2nHYtJ",
+                "fileName": "math_wcu_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-math-wcu-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Math Wcu Course Module chapter 2",
-                "url": ""
+                "url": "1WGrlRG_II6nODGraEjggUPDXfR1bCAtr",
+                "fileName": "math_wcu_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-math-wcu-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Math Wcu Course Module chapter 3",
-                "url": ""
+                "url": "1olz7D5zNoiHjR0ozCvjVHBScwb_coP6W",
+                "fileName": "math_wcu_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-math-wcu-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Math Wcu Course Module chapter 4",
-                "url": ""
+                "url": "1w8Gg-owQmkj6jbT0CwKuenBunQYYY4P-",
+                "fileName": "math_wcu_ch4.pdf"
               },
               {
                 "id": "pdf-university-remedial-math-wcu-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Math Wcu Course Module chapter 5",
-                "url": ""
+                "url": "1j97F-qGizVxdPpxTARzrrmfc-mT2GjIP",
+                "fileName": "math_wcu_ch5.pdf"
               },
               {
                 "id": "pdf-university-remedial-math-wcu-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Math Wcu Course Module chapter 6",
-                "url": ""
+                "url": "1-Go2lh_mFErKTCZzl6Zo9O3eQD6UhbCI",
+                "fileName": "math_wcu_ch6.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-math-wcu-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Math Wcu Course Module chapter 7",
+                "url": "1gpPRMQRlIHEDbYRWKguVPjrLY3GTiCoR",
+                "fileName": "math_wcu_ch7.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-math-wcu-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Math Wcu Course Module chapter 8",
+                "url": "1x-Wz8wRp37TyCPjLAIYd3q2C1zJ5HQ6P",
+                "fileName": "math_wcu_ch8.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-math-wcu-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Math Wcu Course Module chapter 9",
+                "url": "13SM5Fk62qM8tAgLPOA5K5L8jTr-IHa2u",
+                "fileName": "math_wcu_ch9.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-math-wcu-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Math Wcu Course Module chapter 10",
+                "url": "1f_xzFjbN83Fg7iyigI_jQyflGw6edwlE",
+                "fileName": "math_wcu_ch10.pdf"
               }
             ]
           }
@@ -21676,40 +21716,67 @@
             "title": "Physics Aau Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-physics-aau-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Aau Course Module chapter 0",
+                "url": "1QEqyQikG3_LS7kV1yrR81Kzf9q4ThI6e",
+                "fileName": "physics_aau_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-physics-aau-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Aau Course Module chapter 1",
-                "url": ""
+                "url": "1--PQBISdOKOGVesPqwWkdSooXxwa0vJJ",
+                "fileName": "physics_aau_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-aau-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Aau Course Module chapter 2",
-                "url": ""
+                "url": "1hLal2RSQskCdFyXBYK4WRss7uvZYknnQ",
+                "fileName": "physics_aau_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-aau-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Aau Course Module chapter 3",
-                "url": ""
+                "url": "1MvqIqnquF7mhywaMf-4z6wHLSTdfdCxD",
+                "fileName": "physics_aau_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-aau-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Aau Course Module chapter 4",
-                "url": ""
+                "url": "196l0JP6W1gKRF37t4Ee56Ko8UbMLclQM",
+                "fileName": "physics_aau_ch4.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-aau-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Physics Aau Course Module chapter 5",
-                "url": ""
+                "url": "1iuGzQMcD4Jz4k5n7_AxUZOxxpbIVAfnF",
+                "fileName": "physics_aau_ch5.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-aau-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Physics Aau Course Module chapter 6",
-                "url": ""
+                "url": "1Gax7X7fApc-6j2zM777TMycDT3yz6Kcm",
+                "fileName": "physics_aau_ch6.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-physics-aau-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Physics Aau Course Module chapter 7",
+                "url": "1Oj5A2H03_TP-0k2D6PiowrwZA-LTkS5j",
+                "fileName": "physics_aau_ch7.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-physics-aau-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Physics Aau Course Module chapter 8",
+                "url": "1mFP5FjBZOLzwlMVyNU_9lDOwgS4vB9YK",
+                "fileName": "physics_aau_ch8.pdf"
               }
             ]
           }
@@ -21724,40 +21791,67 @@
             "title": "Physics Course Module",
             "chapters": [
               {
+                "id": "pdf-university-remedial-physics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Course Module chapter 0",
+                "url": "10ew1RojjN-uBKz1zAxYxsK5ZXF7FKd3L",
+                "fileName": "physics_ch0.pdf"
+              },
+              {
                 "id": "pdf-university-remedial-physics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Course Module chapter 1",
-                "url": ""
+                "url": "1_8iacyzQc0TASVDQpEQXoOO-aes_0VtJ",
+                "fileName": "physics_ch1.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Course Module chapter 2",
-                "url": ""
+                "url": "1uzNO8k4YNedRXvD38PtjAngVCdgdPsiR",
+                "fileName": "physics_ch2.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Course Module chapter 3",
-                "url": ""
+                "url": "1wHegj9p4efUMc_dT3AeAdT9W_Rzjt5bn",
+                "fileName": "physics_ch3.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Course Module chapter 4",
-                "url": ""
+                "url": "1yRell7VvTLHMSMM33NxAL_JCkM0MNKGz",
+                "fileName": "physics_ch4.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Physics Course Module chapter 5",
-                "url": ""
+                "url": "1EsiwOzaqmHHANf73RLRq1sBsb3wQxwfd",
+                "fileName": "physics_ch5.pdf"
               },
               {
                 "id": "pdf-university-remedial-physics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Physics Course Module chapter 6",
-                "url": ""
+                "url": "1fLOCGJqKmM3XGmFPizYdQpV4yIbKeMIE",
+                "fileName": "physics_ch6.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-physics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Physics Course Module chapter 7",
+                "url": "1IHbCstpLs148ySSCNkEFnF28Lg9C73Z9",
+                "fileName": "physics_ch7.pdf"
+              },
+              {
+                "id": "pdf-university-remedial-physics-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Physics Course Module chapter 8",
+                "url": "1ceIwWdnTCSeDcOTMFs8ETXB6SD1-qEld",
+                "fileName": "physics_ch8.pdf"
               }
             ]
           }

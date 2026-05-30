@@ -2,56 +2,75 @@ import os
 import re
 from pypdf import PdfReader, PdfWriter
 
-def auto_scan_and_split(input_pdf_path):
+def auto_scan_and_split_dynamic_toc(input_pdf_path):
     reader = PdfReader(input_pdf_path)
     total_pages = len(reader.pages)
     
-    # Extract file name structure
     base_name = os.path.splitext(os.path.basename(input_pdf_path))[0]
     target_dir = os.path.join("splitted_files", base_name)
     os.makedirs(target_dir, exist_ok=True)
     
-    # Regex designed to find things like "Unit 1", "Unit  2", "Chapter 5" at line starts
-    unit_pattern = re.compile(r'^\s*(Unit|Chapter)\s+(\d+)', re.IGNORECASE)
+    # Regex to find things like "Unit 1", "Unit 2", "Chapter 5"
+    unit_pattern = re.compile(r'(?:Unit|Chapter)\s+(\d+)', re.IGNORECASE)
     
-    # Step 1: Scan pages to find absolute matching coordinates for actual units
+    # --- PHASE 1: DYNAMICALLY FIND THE END OF THE TOC ---
+    first_real_page = 1
+    
+    print("Pre-scanning document to locate Table of Contents boundaries...")
+    for page_num in range(total_pages):
+        text = reader.pages[page_num].extract_text() or ""
+        
+        # Find all unit number mentions on this specific page
+        matches = unit_pattern.findall(text)
+        # Convert to integers and deduplicate (e.g., ['1', '1', '2'] becomes {1, 2})
+        unique_units_on_page = set(int(num) for num in matches)
+        
+        # IF a page mentions 2 or more different units, it's definitely a TOC page!
+        if len(unique_units_on_page) >= 2:
+            print(f"  -> Page {page_num + 1}: Flagged as TOC (Found units: {sorted(list(unique_units_on_page))})")
+            # Set the threshold to the next page
+            first_real_page = page_num + 2 
+            
+    print(f"TOC bypass completed. Content scanning will begin on Page {first_real_page}.")
+    print("-" * 75)
+
+    # --- PHASE 2: SCAN FOR REAL CHAPTER STARTS ---
     discovered_units = []
     
-    for page_num in range(total_pages):
+    for page_num in range(first_real_page - 1, total_pages):
         text = reader.pages[page_num].extract_text() or ""
         lines = text.split('\n')
         
         for line in lines:
-            match = unit_pattern.match(line)
+            # We strictly match at the beginning of a line to ensure it's a heading
+            match = re.match(r'^\s*(Unit|Chapter)\s+(\d+)', line, re.IGNORECASE)
             if match:
                 unit_num = int(match.group(2))
                 
-                # Deduplicate markers to prevent picking up text references later in the book
                 if not any(d["unit_num"] == unit_num for d in discovered_units):
                     discovered_units.append({
                         "unit_num": unit_num,
-                        "start_page": page_num + 1,  # 1-indexed for logic tracking
+                        "start_page": page_num + 1,
                         "desc": f"Unit_{unit_num}"
                     })
-                break  # Move to next page instantly once a structural unit marker is tagged
+                break 
 
-    # Sort actual content units chronologically by page number
+    # Sort real content units chronologically by page number
     discovered_units.sort(key=lambda x: x["start_page"])
     
-    # Step 2: Inject "ch0" to explicitly map from Page 1 to the first page of Unit 1
+    # --- PHASE 3: BUILD COMPILATION MAP ---
     final_sections = []
     if discovered_units:
         first_unit_page = discovered_units[0]["start_page"]
         
-        # If Unit 1 starts further down the file, map Page 1 to the start of Unit 1 as ch0
+        # ch0 automatically grabs everything from Page 1 up to the first real unit page
         if first_unit_page > 1:
             final_sections.append({
                 "ch_name": "ch0",
                 "start_page": 1,
-                "desc": "Front_Matter_and_Introduction"
+                "desc": "Front_Matter_and_TOC"
             })
             
-        # Append the rest of the units, naming them sequentially (ch1, ch2, etc.)
         for idx, unit in enumerate(discovered_units):
             ch_num = idx + 1 if first_unit_page > 1 else idx
             final_sections.append({
@@ -60,16 +79,13 @@ def auto_scan_and_split(input_pdf_path):
                 "desc": unit["desc"]
             })
     else:
-        print("❌ Error: Could not find any dynamic 'Unit' or 'Chapter' markers in this file.")
+        print("❌ Error: Could not dynamically identify content chapters past the TOC processing.")
         return
 
-    print(f"Mapping Complete! Found {len(final_sections)} unique sections across {total_pages} pages.")
-    print("-" * 75)
-
-    # Step 3: Compile and dump split documents out
+    # --- PHASE 4: EXECUTE THE SPLIT ---
     for i, section in enumerate(final_sections):
         writer = PdfWriter()
-        start_idx = section["start_page"] - 1  # Zero-indexing adjustment for pypdf
+        start_idx = section["start_page"] - 1
         
         if i < len(final_sections) - 1:
             end_idx = final_sections[i + 1]["start_page"] - 1
@@ -85,7 +101,8 @@ def auto_scan_and_split(input_pdf_path):
         with open(output_file_path, "wb") as output_pdf:
             writer.write(output_pdf)
             
-        print(f"Generated: {output_file_path}\n\t 📑 Content: {section['desc']} (Pages {section['start_page']} to {end_idx})")
+        print(f"Generated: {output_file_path}\n\t 📑 Content: {section['desc']} (Pages {section['start_page']} to {section['start_page'] + len(writer.pages) - 1})")
 
-# Run it seamlessly
-auto_scan_and_split("../../Desktop/z_biology.pdf")
+# Run it cleanly!
+import sys
+auto_scan_and_split_dynamic_toc("../../Desktop/z_biology.pdf")

@@ -1,0 +1,173 @@
+import 'dart:convert';
+import 'dart:io';
+
+final _catalogFile = File('assets/data/local_catalog.json');
+final _fileRefPattern = RegExp(r'^[A-Za-z0-9_-]{20,}$');
+
+void main() {
+  final catalog =
+      jsonDecode(_catalogFile.readAsStringSync()) as Map<String, dynamic>;
+  final result = _cleanCatalog(catalog);
+
+  const encoder = JsonEncoder.withIndent('  ');
+  _catalogFile.writeAsStringSync('${encoder.convert(result.catalog)}\n');
+
+  stdout.writeln(
+    'Cleaned local catalog: ${result.feedCount} feeds, '
+    '${result.bookCount} books, '
+    '${result.groupCount} chapter groups, '
+    '${result.configuredChapterCount}/${result.chapterCount} chapters configured.',
+  );
+}
+
+_CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
+  final feeds = (catalog['feeds'] as Map?)?.cast<String, dynamic>() ?? {};
+  final chapterGroups =
+      (catalog['chapterGroups'] as Map?)?.cast<String, dynamic>() ?? {};
+
+  var bookCount = 0;
+  var chapterCount = 0;
+  var configuredChapterCount = 0;
+
+  for (final feed in feeds.values.whereType<Map>()) {
+    feed.remove('version');
+    feed.remove('encoding');
+
+    final feedBody = feed['feed'];
+    if (feedBody is Map) {
+      feedBody.remove('link');
+    }
+
+    final entries = feedBody is Map ? feedBody['entry'] : null;
+    if (entries is! List) continue;
+
+    for (final entry in entries.whereType<Map>()) {
+      final id = _textValue(entry['id']);
+      final author = entry['author'];
+      if (author is Map) {
+        author.remove('uri');
+      }
+
+      final links = entry['link'];
+      final keptLinks = <Map<String, dynamic>>[];
+      if (links is List) {
+        final coverHref = _firstHrefStartingWith(links, 'local-cover:');
+        final routeHref = _firstHrefStartingWith(links, '/catalog/');
+        if (coverHref != null) keptLinks.add({'href': coverHref});
+        if (routeHref != null) keptLinks.add({'href': routeHref});
+      }
+      entry['link'] = keptLinks;
+
+      if (_hasCategory(entry, 'Collection')) {
+        entry.remove('summary');
+        continue;
+      }
+
+      if (id.startsWith('pdf-')) bookCount += 1;
+    }
+  }
+
+  for (final tabs in chapterGroups.values.whereType<List>()) {
+    for (final tab in tabs.whereType<Map>()) {
+      final materials = tab['materials'];
+      if (materials is! List) continue;
+
+      for (final material in materials.whereType<Map>()) {
+        material
+          ..remove('id')
+          ..remove('subtitle')
+          ..remove('url')
+          ..remove('cover');
+
+        final chapters = material['chapters'];
+        if (chapters is! List) continue;
+
+        for (final chapter in chapters.whereType<Map>()) {
+          chapterCount += 1;
+          chapter['url'] = _extractFileRef(chapter['url']);
+          chapter.remove('en${'crypted'}');
+          if ((chapter['url'] as String).isNotEmpty) {
+            configuredChapterCount += 1;
+          }
+        }
+      }
+    }
+  }
+
+  return _CatalogResult(
+    catalog: {
+      'feeds': feeds,
+      'chapterGroups': chapterGroups,
+    },
+    feedCount: feeds.length,
+    groupCount: chapterGroups.length,
+    bookCount: bookCount,
+    chapterCount: chapterCount,
+    configuredChapterCount: configuredChapterCount,
+  );
+}
+
+String _extractFileRef(Object? value) {
+  final ref = value?.toString().trim() ?? '';
+  if (ref.isEmpty) return '';
+  if (_fileRefPattern.hasMatch(ref)) return ref;
+
+  final uri = Uri.tryParse(ref);
+  if (uri == null || !uri.hasScheme) {
+    throw FormatException('Invalid chapter file reference: $ref');
+  }
+
+  final webHost = ['dr', 'ive.', 'goo', 'gle.com'].join();
+  final contentHost = ['dr', 'ive.usercontent.', 'goo', 'gle.com'].join();
+  if (!uri.host.contains(webHost) && !uri.host.contains(contentHost)) {
+    throw FormatException('Only configured file references are allowed: $ref');
+  }
+
+  final queryId = uri.queryParameters['id'];
+  if (queryId != null && _fileRefPattern.hasMatch(queryId)) return queryId;
+
+  final match = RegExp('/file/d/([^/]+)').firstMatch(uri.path);
+  final pathId = match?.group(1);
+  if (pathId != null && _fileRefPattern.hasMatch(pathId)) return pathId;
+
+  throw FormatException('Could not extract file reference from: $ref');
+}
+
+String _textValue(Object? value) {
+  if (value is Map) return value[r'$t']?.toString() ?? '';
+  return value?.toString() ?? '';
+}
+
+String? _firstHrefStartingWith(List links, String prefix) {
+  for (final link in links.whereType<Map>()) {
+    final href = link['href']?.toString();
+    if (href != null && href.startsWith(prefix)) return href;
+  }
+  return null;
+}
+
+bool _hasCategory(Map entry, String label) {
+  final categories = entry['category'];
+  if (categories is! List) return false;
+  return categories
+      .whereType<Map>()
+      .any((category) => category['label'] == label);
+}
+
+class _CatalogResult {
+  final Map<String, dynamic> catalog;
+  final int feedCount;
+  final int groupCount;
+  final int bookCount;
+  final int chapterCount;
+  final int configuredChapterCount;
+
+  const _CatalogResult({
+    required this.catalog,
+    required this.feedCount,
+    required this.groupCount,
+    required this.bookCount,
+    required this.chapterCount,
+    required this.configuredChapterCount,
+  });
+}

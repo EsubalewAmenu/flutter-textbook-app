@@ -266,7 +266,11 @@ class _ChapterDownloadsSectionState extends State<_ChapterDownloadsSection> {
           return const LoadingWidget();
         }
 
-        final tabs = snapshot.data ?? _fallbackTabs(widget.entry);
+        final tabs = snapshot.data ?? const <_ChapterTab>[];
+        if (tabs.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
         final selectedTab = tabs[_selectedIndex.clamp(0, tabs.length - 1)];
         final accentColor = context.theme.colorScheme.secondary;
         final textColor = context.theme.textTheme.bodyMedium?.color;
@@ -535,7 +539,7 @@ Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
   final groups = json['chapterGroups'] as Map<String, dynamic>?;
   final group = groups?[entry.id?.t] as List<dynamic>?;
   if (group == null || group.isEmpty) {
-    return _fallbackTabs(entry);
+    return const [];
   }
 
   return group.map((tabJson) {
@@ -552,7 +556,6 @@ Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
             material['chapters'] as List<dynamic>?,
             material['id'] as String? ?? entry.id!.t!,
             material['title'] as String? ?? entry.title!.t!,
-            material['url'] as String? ?? entry.link![3].href!,
           ),
         );
       }).toList(),
@@ -564,10 +567,9 @@ List<_BookChapter> _chaptersFromJson(
   List<dynamic>? chaptersJson,
   String materialId,
   String materialTitle,
-  String materialUrl,
 ) {
   if (chaptersJson == null || chaptersJson.isEmpty) {
-    return _fallbackChapters(materialId, materialTitle, materialUrl);
+    return const [];
   }
 
   return chaptersJson.map((chapterJson) {
@@ -576,47 +578,7 @@ List<_BookChapter> _chaptersFromJson(
       id: chapter['id'] as String? ?? materialId,
       title: chapter['title'] as String? ?? 'Chapter',
       subtitle: chapter['subtitle'] as String? ?? materialTitle,
-      url: chapter['url'] as String? ?? materialUrl,
+      url: chapter['url'] as String? ?? '',
     );
   }).toList();
-}
-
-List<_BookChapter> _fallbackChapters(
-  String materialId,
-  String materialTitle,
-  String url,
-) {
-  final count = materialTitle.contains('Civics') ? 8 : 6;
-  return List.generate(
-    count,
-    (index) {
-      final number = index + 1;
-      return _BookChapter(
-        id: '$materialId-chapter-$number',
-        title: 'Chapter $number',
-        subtitle: '$materialTitle chapter $number',
-        url: url,
-      );
-    },
-  );
-}
-
-List<_ChapterTab> _fallbackTabs(Entry entry) {
-  final title = entry.title!.t ?? 'Book';
-  return [
-    _ChapterTab(
-      title: 'Book',
-      materials: [
-        _ChapterMaterial(
-          id: entry.id!.t!,
-          title: title,
-          chapters: _fallbackChapters(
-            entry.id!.t!,
-            title,
-            entry.link![3].href!,
-          ),
-        ),
-      ],
-    ),
-  ];
 }

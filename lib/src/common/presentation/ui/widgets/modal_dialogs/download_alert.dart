@@ -117,11 +117,6 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   }
 
   Future<void> download({required String filePath}) async {
-    if (widget.url.startsWith('asset://')) {
-      await _copyAsset(filePath: filePath);
-      return;
-    }
-
     if (downloadUrl.isEmpty) {
       final file = File(filePath);
       if (await file.exists()) {
@@ -231,42 +226,9 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
     }
   }
 
-  Future<void> _copyAsset({required String filePath}) async {
-    final assetPath = widget.url.replaceFirst('asset://', '');
-    final data = await rootBundle.load(assetPath);
-    final bytes = data.buffer.asUint8List();
-    await File(filePath).writeAsBytes(bytes, flush: true);
-
-    setState(() {
-      received = bytes.length;
-      total = bytes.length;
-      progress = '100';
-    });
-
-    final size = formatBytes(bytes.length, 1);
-    final book = {
-      'id': widget.id,
-      'path': filePath,
-      'image': widget.image,
-      'size': size,
-      'name': widget.name,
-    };
-
-    ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
-    if (mounted) Navigator.pop(context, size);
-  }
-
   String _resolveDriveDownloadUrl(String value) {
     final ref = value.trim();
     if (ref.isEmpty) return '';
-    if (ref.startsWith('asset://')) return ref;
-    if (ref.startsWith('https://drive.usercontent.google.com') ||
-        ref.startsWith('https://drive.google.com')) {
-      return ref;
-    }
-    if (ref.startsWith('http://') || ref.startsWith('https://')) {
-      return ref;
-    }
     if (ref.contains('/') || ref.endsWith('.pdf')) return '';
     return 'https://drive.usercontent.google.com/u/0/uc?id=$ref&export=download';
   }

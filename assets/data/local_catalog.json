@@ -55357,40 +55357,81 @@
             "title": "Amharic Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Amharic Textbook chapter 0",
+                "fileName": "amharic_ch0.pdf",
+                "url": "1Dp_peIQlquEXccjVRdEdHt078YAwn5r2"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Amharic Textbook chapter 1",
-                "url": ""
+                "fileName": "amharic_ch1.pdf",
+                "url": "1ZmRfpui0ej3NssiKRTYq7RUJzHbIRphc"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Amharic Textbook chapter 2",
-                "url": ""
+                "fileName": "amharic_ch2.pdf",
+                "url": "1985GAplIjzYNXjZ3PZjii1569NfDho6b"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Amharic Textbook chapter 3",
-                "url": ""
+                "fileName": "amharic_ch3.pdf",
+                "url": "1gTDc0qN588TSV7cMGVhtF7YIJlW_Mfaa"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Amharic Textbook chapter 4",
-                "url": ""
+                "fileName": "amharic_ch4.pdf",
+                "url": "1Ortqxd81_HpaOwSfgVxTSPDm9uF_IdCM"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Amharic Textbook chapter 5",
-                "url": ""
+                "fileName": "amharic_ch5.pdf",
+                "url": "1Y1LjGVVUzuioYBbpCUs7FoliqkPWvzdj"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Amharic Textbook chapter 6",
-                "url": ""
+                "fileName": "amharic_ch6.pdf",
+                "url": "1kVvy3RElpNq_bXwupIs6XB48HhYGYWHE"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Amharic Textbook chapter 7",
+                "fileName": "amharic_ch7.pdf",
+                "url": "1Skk7_lwcLa8y4ZTECLtX78pl1DOra_f3"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Amharic Textbook chapter 8",
+                "fileName": "amharic_ch8.pdf",
+                "url": "1qK3V6qYB04u2mQOQ6YJ5a7LmB8iphViT"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Amharic Textbook chapter 9",
+                "fileName": "amharic_ch9.pdf",
+                "url": "1FoXgzjwNeCjsWDRzX0zG61cMjWiOqxQl"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-amharic-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Amharic Textbook chapter 10",
+                "fileName": "amharic_ch10.pdf",
+                "url": "1ZxGXRvEdS_9B7h07PUTLb6ZVhPMnkYIO"
               }
             ]
           }
@@ -55405,40 +55446,60 @@
             "title": "Career and Technical Education Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Career and Technical Education Textbook chapter 0",
+                "fileName": "cte_ch0.pdf",
+                "url": "1gNN3xP9k4hIKEcmTQEGwFL9XLzkx-lt2"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Career and Technical Education Textbook chapter 1",
-                "url": ""
+                "fileName": "cte_ch1.pdf",
+                "url": "1KsF2SY0aNNKZKbfuDSs3pIjAXjVr_poL"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Career and Technical Education Textbook chapter 2",
-                "url": ""
+                "fileName": "cte_ch2.pdf",
+                "url": "1AJTfURRPYN1WPwPoeFO3SBGTrHlDp5Tg"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Career and Technical Education Textbook chapter 3",
-                "url": ""
+                "fileName": "cte_ch3.pdf",
+                "url": "1WOnjAsMcExNB5d1pDt-ZJ9AyICf-Tgbp"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Career and Technical Education Textbook chapter 4",
-                "url": ""
+                "fileName": "cte_ch4.pdf",
+                "url": "1n6E1XoJHimS7UsOlPDO9jxT9mus-o7nj"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Career and Technical Education Textbook chapter 5",
-                "url": ""
+                "fileName": "cte_ch5.pdf",
+                "url": "1zHhhiMp61Gy_OtOp_o3a_6595rRRIRLc"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Career and Technical Education Textbook chapter 6",
-                "url": ""
+                "fileName": "cte_ch6.pdf",
+                "url": "1B0tqsNLjQB1EHekUa9o8CU88lDcj_ss2"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-cte-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Career and Technical Education Textbook chapter 7",
+                "fileName": "cte_ch7.pdf",
+                "url": "12jPOXiv9NeZsvtq69CO7sn_c0U1uT1vd"
               }
             ]
           }
@@ -55453,40 +55514,60 @@
             "title": "Citizenship Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Citizenship Textbook chapter 0",
+                "fileName": "citizenship_ch0.pdf",
+                "url": "1UGU8iqxq3UARpExyQNsCLApjL6Si8KW5"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Citizenship Textbook chapter 1",
-                "url": ""
+                "fileName": "citizenship_ch1.pdf",
+                "url": "1My8ZV-LHWGDCqL4VcC0QZFaAEa792eNL"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Citizenship Textbook chapter 2",
-                "url": ""
+                "fileName": "citizenship_ch2.pdf",
+                "url": "1bxARTs0e1qSoNncSiLL3UoCYM1MGNpKR"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Citizenship Textbook chapter 3",
-                "url": ""
+                "fileName": "citizenship_ch3.pdf",
+                "url": "1Mr5iE-pArB8MTUNpvKCIhLvccEPFN-78"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Citizenship Textbook chapter 4",
-                "url": ""
+                "fileName": "citizenship_ch4.pdf",
+                "url": "15w1sRMFDEv0ryalNWOhAk6l36opt57Ra"
               },
               {
-                "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-5",
-                "title": "Chapter 5",
-                "subtitle": "Citizenship Textbook chapter 5",
-                "url": ""
+                "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Citizenship Textbook chapter 7",
+                "fileName": "citizenship_ch7.pdf",
+                "url": "1l-w1Zkf8S0lkBTbfw8uWlbWMD0YoEAO9"
               },
               {
-                "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Citizenship Textbook chapter 6",
-                "url": ""
+                "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Citizenship Textbook chapter 8",
+                "fileName": "citizenship_ch8.pdf",
+                "url": "1u7m1uOXehN-X62f-9TLcpRovWtRqqmqN"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-citizenship-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Citizenship Textbook chapter 9",
+                "fileName": "citizenship_ch9.pdf",
+                "url": "1Qy29p6fHI3e8yHhnbFoArlQeMITiNk15"
               }
             ]
           }
@@ -55501,40 +55582,81 @@
             "title": "English Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "English Textbook chapter 0",
+                "fileName": "english_ch0.pdf",
+                "url": "12Yjk892k-pltKsKz-uDxWCWlPcFDFnDG"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "English Textbook chapter 1",
-                "url": ""
+                "fileName": "english_ch1.pdf",
+                "url": "1eskkgvId2ER5Xm3XdRw4DsOEbkNjwTqW"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "English Textbook chapter 2",
-                "url": ""
+                "fileName": "english_ch2.pdf",
+                "url": "1ouoF8fgO8Ga3mHatHib80uxuAmZPXYnt"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "English Textbook chapter 3",
-                "url": ""
+                "fileName": "english_ch3.pdf",
+                "url": "143uMIkCZB7NUzSSqL6gZtGk2Be7ByVRj"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "English Textbook chapter 4",
-                "url": ""
+                "fileName": "english_ch4.pdf",
+                "url": "17k8Z5nxxElaHoEBa7LfR8kzTS3spvtGh"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "English Textbook chapter 5",
-                "url": ""
+                "fileName": "english_ch5.pdf",
+                "url": "1nB1rYgQmn6-j2jDgc6GfFmNaQuzRsdq3"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "English Textbook chapter 6",
-                "url": ""
+                "fileName": "english_ch6.pdf",
+                "url": "1iuuCBsqC9tRUJzFOGElSezM5H8aovV_Q"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "English Textbook chapter 7",
+                "fileName": "english_ch7.pdf",
+                "url": "1LBst2DlgEoBaev35uCMBAxUkY7CniJ7v"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "English Textbook chapter 8",
+                "fileName": "english_ch8.pdf",
+                "url": "1Ddj51tMc0iTlXjVlP8CqQDGxzZeC33yE"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "English Textbook chapter 9",
+                "fileName": "english_ch9.pdf",
+                "url": "1ujYXDq_yuSBLS-mLVaOFVHEqDVrUyLY1"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-english-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "English Textbook chapter 10",
+                "fileName": "english_ch10.pdf",
+                "url": "1DUopQzW9r74TCsgHLx4eKZpwwnbGkSaX"
               }
             ]
           }
@@ -55549,40 +55671,60 @@
             "title": "General Science Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "General Science Textbook chapter 0",
+                "fileName": "gs_ch0.pdf",
+                "url": "1eUg3HTDJTGufXLK9-r0_3QdK0IPtjQif"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "General Science Textbook chapter 1",
-                "url": ""
+                "fileName": "gs_ch1.pdf",
+                "url": "1tqC9CCliZGk8rtv1k9rfP0WfZ3PlZ3i6"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "General Science Textbook chapter 2",
-                "url": ""
+                "fileName": "gs_ch2.pdf",
+                "url": "1Yr1m7ujoVNUiFNxx7MJvbzmcsrzrCrZS"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "General Science Textbook chapter 3",
-                "url": ""
+                "fileName": "gs_ch3.pdf",
+                "url": "1luvohO7m8VdgCp-dEWpuKv9OK8UaTvPJ"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "General Science Textbook chapter 4",
-                "url": ""
+                "fileName": "gs_ch4.pdf",
+                "url": "1lPECRUTaAzZg3pAK7OVAoSvU6ruSr9DU"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "General Science Textbook chapter 5",
-                "url": ""
+                "fileName": "gs_ch5.pdf",
+                "url": "1Bdk8PDO5jpH23Ve7NotpQkSfWI01yOhN"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "General Science Textbook chapter 6",
-                "url": ""
+                "fileName": "gs_ch6.pdf",
+                "url": "1MAM__5D0KVPKC2TCZJLFx0wXrOMuKyv3"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-gs-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "General Science Textbook chapter 7",
+                "fileName": "gs_ch7.pdf",
+                "url": "1Tr2Rk3gyoof5O7q06sxkkBswW7uolaCh"
               }
             ]
           }
@@ -55597,40 +55739,60 @@
             "title": "Health and Physical Education Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Health and Physical Education Textbook chapter 0",
+                "fileName": "hpe_ch0.pdf",
+                "url": "10dRP8lWx4m1wB_0rJ5zawaQDtHC1n6uN"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Health and Physical Education Textbook chapter 1",
-                "url": ""
+                "fileName": "hpe_ch1.pdf",
+                "url": "11ceQQHHAAhoDEmLBJDnr6dXnV-8PXJcE"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Health and Physical Education Textbook chapter 2",
-                "url": ""
+                "fileName": "hpe_ch2.pdf",
+                "url": "13WSHeC16d0dNnaVYPjpycwI1e2s1yO1n"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Health and Physical Education Textbook chapter 3",
-                "url": ""
+                "fileName": "hpe_ch3.pdf",
+                "url": "1yAvjfNJR-wZHPHj6KoH6cfhXa45Hyh41"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Health and Physical Education Textbook chapter 4",
-                "url": ""
+                "fileName": "hpe_ch4.pdf",
+                "url": "1kgB5XYqBH8sBLBiqXf3tTvjI1ictPctT"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Health and Physical Education Textbook chapter 5",
-                "url": ""
+                "fileName": "hpe_ch5.pdf",
+                "url": "16rGqfYCbd-4SYGZtkNhlX72TkkdP3ZhW"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Health and Physical Education Textbook chapter 6",
-                "url": ""
+                "fileName": "hpe_ch6.pdf",
+                "url": "11dB3trHnxiK9-1diaJONpoyd9YXJ1vES"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-hpe-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Health and Physical Education Textbook chapter 7",
+                "fileName": "hpe_ch7.pdf",
+                "url": "1iF727f2OBFDxmTYKB6mOjmCM2TTm5QHC"
               }
             ]
           }
@@ -55645,40 +55807,53 @@
             "title": "Information Technology Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-it-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Information Technology Textbook chapter 0",
+                "fileName": "it_ch0.pdf",
+                "url": "1c8gVdiSMeJX88KPLLlkKLwtkMhDpjvHX"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-it-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Information Technology Textbook chapter 1",
-                "url": ""
+                "fileName": "it_ch1.pdf",
+                "url": "1q0RNoRjF0zRt3UDuBwjDoPTVsYqLEBhb"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-it-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Information Technology Textbook chapter 2",
-                "url": ""
+                "fileName": "it_ch2.pdf",
+                "url": "1C7XOaXYqOOZHW07QjQtiueV-8lJKFYUF"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-it-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Information Technology Textbook chapter 3",
-                "url": ""
+                "fileName": "it_ch3.pdf",
+                "url": "19fUpN1NNB_hWjtUheEPyvQTFm3Mr2gl-"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-it-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Information Technology Textbook chapter 4",
-                "url": ""
+                "fileName": "it_ch4.pdf",
+                "url": "1f2cs9QGx19Ydbd5oEMs5aA1BJVm2C7Du"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-it-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Information Technology Textbook chapter 5",
-                "url": ""
+                "fileName": "it_ch5.pdf",
+                "url": "1gXoZQu3of0qJF_GKH_3eTE8SbjXxIKZx"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-it-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Information Technology Textbook chapter 6",
-                "url": ""
+                "fileName": "it_ch6.pdf",
+                "url": "1wrUjlnzgnYZL7nd_BmW_5AsnERize0am"
               }
             ]
           }
@@ -55693,40 +55868,67 @@
             "title": "Mathematics Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Mathematics Textbook chapter 0",
+                "fileName": "math_ch0.pdf",
+                "url": "1PxaodqSAOHrkwlz_pHeigwtqFj-EvC0T"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Mathematics Textbook chapter 1",
-                "url": ""
+                "fileName": "math_ch1.pdf",
+                "url": "1I41lOqaGG1OnNV3hbU2kt0KQtfew_Ik6"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Mathematics Textbook chapter 2",
-                "url": ""
+                "fileName": "math_ch2.pdf",
+                "url": "12I80INMndXPoQFqVx0ZxddLOsOM43vbP"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Mathematics Textbook chapter 3",
-                "url": ""
+                "fileName": "math_ch3.pdf",
+                "url": "1dbYNvOEs8bPGbK0fsxbH1d57BCxKP4YK"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Mathematics Textbook chapter 4",
-                "url": ""
+                "fileName": "math_ch4.pdf",
+                "url": "1paN2JZZ5pOuMzbZzY6GcZ0liuWh3vdG8"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Mathematics Textbook chapter 5",
-                "url": ""
+                "fileName": "math_ch5.pdf",
+                "url": "1YXQbn2INy6vH83IRKlBmzB9Shdce5DTp"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Mathematics Textbook chapter 6",
-                "url": ""
+                "fileName": "math_ch6.pdf",
+                "url": "15us0Kq41ePZMGI5DhLzQfLfvna3RHdiU"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Mathematics Textbook chapter 7",
+                "fileName": "math_ch7.pdf",
+                "url": "1kZNUlN3SxNgFaC9bGV535CPxHP9NxZdv"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-math-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Mathematics Textbook chapter 8",
+                "fileName": "math_ch8.pdf",
+                "url": "18Bfzj45vm8LJ75LjfGWzuh1KByV9r-6e"
               }
             ]
           }
@@ -55741,40 +55943,46 @@
             "title": "Performing and Visual Arts Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-pva-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Performing and Visual Arts Textbook chapter 0",
+                "fileName": "pva_ch0.pdf",
+                "url": "15-6zy-xC7kgBNAtZwTBhT7O3VZSFMH69"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-pva-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Performing and Visual Arts Textbook chapter 1",
-                "url": ""
+                "fileName": "pva_ch1.pdf",
+                "url": "1U86YKl6QnTvstoQp95cnEE7yuTi3Sn-Z"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-pva-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Performing and Visual Arts Textbook chapter 2",
-                "url": ""
+                "fileName": "pva_ch2.pdf",
+                "url": "1rEZUWFEJ02zNZm7wYWNUkcoHUVrASgXQ"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-pva-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Performing and Visual Arts Textbook chapter 3",
-                "url": ""
+                "fileName": "pva_ch3.pdf",
+                "url": "11nWor6GfCWpvor0ycN1LBf2f2rBXQ9VC"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-pva-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Performing and Visual Arts Textbook chapter 4",
-                "url": ""
+                "fileName": "pva_ch4.pdf",
+                "url": "1mrvDvsrdzmmrA5hKp7kvFLERDlHcFW9t"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-pva-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Performing and Visual Arts Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-amhara-region-grade8nc-pva-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Performing and Visual Arts Textbook chapter 6",
-                "url": ""
+                "fileName": "pva_ch5.pdf",
+                "url": "1BRR41V4AFnYWD8_QtuZy2ANOLkiGjHVS"
               }
             ]
           }
@@ -55789,40 +55997,60 @@
             "title": "Social Studies Textbook",
             "chapters": [
               {
+                "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Social Studies Textbook chapter 0",
+                "fileName": "social_ch0.pdf",
+                "url": "1OnhJjFPZCEV-Vw0DKj4lZhxqd1lt19Di"
+              },
+              {
                 "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Social Studies Textbook chapter 1",
-                "url": ""
+                "fileName": "social_ch1.pdf",
+                "url": "1BduTFt4wmhDo05q6fkLcnppX-yw30XN0"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Social Studies Textbook chapter 2",
-                "url": ""
+                "fileName": "social_ch2.pdf",
+                "url": "1UFIxBWa7Y6pL9iKwdQ3euTrTYZ4ADK22"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Social Studies Textbook chapter 3",
-                "url": ""
+                "fileName": "social_ch3.pdf",
+                "url": "1pgRvfpQHa__QWHHq1i6Q3CwYDKtuUf-f"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Social Studies Textbook chapter 4",
-                "url": ""
+                "fileName": "social_ch4.pdf",
+                "url": "1K_XUfU1lLcMAsYgC6jJSDRJQ9cZuF-TJ"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Social Studies Textbook chapter 5",
-                "url": ""
+                "fileName": "social_ch5.pdf",
+                "url": "1QpPwhNs41XW2691ti4Al5WgnGaLGoyqD"
               },
               {
                 "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Social Studies Textbook chapter 6",
-                "url": ""
+                "fileName": "social_ch6.pdf",
+                "url": "19WbmbzC_QFLvxKcVuO-DmxifFTt64e-M"
+              },
+              {
+                "id": "pdf-amhara-region-grade8nc-social-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Social Studies Textbook chapter 7",
+                "fileName": "social_ch7.pdf",
+                "url": "1NwoVVWsoH9soS5lgEqEYCqUdyDiFteuf"
               }
             ]
           }

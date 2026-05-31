@@ -26501,40 +26501,130 @@
             "title": "Agriculture Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Agriculture Guidebook chapter 0",
+                "url": "10UZryDxOnjn8Msq2rTdwd5MAlkctY9L7",
+                "fileName": "z_agriculture_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Agriculture Guidebook chapter 1",
-                "url": ""
+                "url": "1LsOnnhN_tGo6OWxcZiABF-vLiX13Utv4",
+                "fileName": "z_agriculture_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Agriculture Guidebook chapter 2",
-                "url": ""
+                "url": "1TVAHuStFc4x1Ogwyhh7EjBVyEMDT2BmA",
+                "fileName": "z_agriculture_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Agriculture Guidebook chapter 3",
-                "url": ""
+                "url": "1_R3VvR3h73DdA4ockgL2u0R2b5gOL9js",
+                "fileName": "z_agriculture_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Agriculture Guidebook chapter 4",
-                "url": ""
+                "url": "1y8LAFuoYuMalv_h_Tn9EWnGxr3NRj1gr",
+                "fileName": "z_agriculture_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Agriculture Guidebook chapter 5",
-                "url": ""
+                "url": "1nvFenwnZMsR3P4uk8eEVpuGfR7IO0_Zj",
+                "fileName": "z_agriculture_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Agriculture Guidebook chapter 6",
-                "url": ""
+                "url": "1XsWivS01sw1awPCfNSG1vvWjdX-wOPz-",
+                "fileName": "z_agriculture_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Agriculture Guidebook chapter 7",
+                "url": "1_aYOxA95i5slUJmHN5jfNHnC6ygSn1vn",
+                "fileName": "z_agriculture_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Agriculture Guidebook chapter 8",
+                "url": "1T4RGLKtROHd1Sj2OUzGQ62xEs_-zroKy",
+                "fileName": "z_agriculture_ch8.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Agriculture Guidebook chapter 9",
+                "url": "1FhqyWYnClCVyMkxbZ9xucJUyKjufUNfH",
+                "fileName": "z_agriculture_ch9.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Agriculture Guidebook chapter 10",
+                "url": "1PGe-Xbx6li8srAITSPjOnmVIdT5jEjY0",
+                "fileName": "z_agriculture_ch10.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Agriculture Guidebook chapter 11",
+                "url": "1xx7minmUD7RsA5eCBiOmEQwUvB6QCw_S",
+                "fileName": "z_agriculture_ch11.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Agriculture Guidebook chapter 12",
+                "url": "1fU4SOsGyOkBbUInRJcXy7FN5Wn7FV4Wv",
+                "fileName": "z_agriculture_ch12.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Agriculture Guidebook chapter 13",
+                "url": "1ix2ivhwIdtl-WBKneTaH9LdC1Jd6V_Py",
+                "fileName": "z_agriculture_ch13.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Agriculture Guidebook chapter 14",
+                "url": "1DIKnF-wMg7O2bHBLh2Y_jZ1kIHzZmcYd",
+                "fileName": "z_agriculture_ch14.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Agriculture Guidebook chapter 15",
+                "url": "1kpNkQXBKUmLL3viXIlqtTkypXpnjsKUZ",
+                "fileName": "z_agriculture_ch15.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Agriculture Guidebook chapter 16",
+                "url": "1TWX-MhDFgBfPaiRN58ZBNT1DNH_DlDoJ",
+                "fileName": "z_agriculture_ch16.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade12nc-z-agriculture-pdf-chapter-17",
+                "title": "Chapter 17",
+                "subtitle": "Agriculture Guidebook chapter 17",
+                "url": "1jpVw0K01-cb0YRVd-vrTmIhcpVCdrPE9",
+                "fileName": "z_agriculture_ch17.pdf"
               }
             ]
           }
@@ -26844,40 +26934,46 @@
             "title": "Chemistry Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-chemistry-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Chemistry Textbook chapter 0",
+                "url": "1VANi6j4-fDQ48skQbVtXnQUNyft4mzYq",
+                "fileName": "chemistry_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-chemistry-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Chemistry Textbook chapter 1",
-                "url": ""
+                "url": "15CGqwjxb7DInL7dnjcbYgdBWgbLb5Jms",
+                "fileName": "chemistry_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-chemistry-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Chemistry Textbook chapter 2",
-                "url": ""
+                "url": "1jDvJmiV--xb21Ey1E-ZJXyM5OZnmsweQ",
+                "fileName": "chemistry_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-chemistry-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Chemistry Textbook chapter 3",
-                "url": ""
+                "url": "1iuUMIUmtaHJEGq2JVyrAWqkXsFTWkLO9",
+                "fileName": "chemistry_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-chemistry-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Chemistry Textbook chapter 4",
-                "url": ""
+                "url": "1JlE3kmGgQrUxFcrhAlcvrmwP6f9ARCcB",
+                "fileName": "chemistry_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-chemistry-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Chemistry Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12nc-chemistry-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Chemistry Textbook chapter 6",
-                "url": ""
+                "url": "1hSdXKYtVj2W4o8HVCa2vGKigUrDUIg4r",
+                "fileName": "chemistry_ch5.pdf"
               }
             ]
           }
@@ -27880,40 +27976,53 @@
             "title": "Information Technology Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-it-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Information Technology Textbook chapter 0",
+                "url": "1o7_3C0frw8ujZF0C_cn-6yJBIrzNqzrs",
+                "fileName": "it_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-it-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Information Technology Textbook chapter 1",
-                "url": ""
+                "url": "1MNWCY-VO4YkAx4ZnNhsGDQ4Mv4N61OiI",
+                "fileName": "it_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-it-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Information Technology Textbook chapter 2",
-                "url": ""
+                "url": "1HP6yPuRWU7NjEjrtd6vMQCXCF6I_LUFz",
+                "fileName": "it_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-it-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Information Technology Textbook chapter 3",
-                "url": ""
+                "url": "1deSXy0Ao_V-IauWTuvAHJhnNFiP9fVHE",
+                "fileName": "it_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-it-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Information Technology Textbook chapter 4",
-                "url": ""
+                "url": "1jBs2HgGS4wyGo7NigvJGlQ3b9XU8CCrs",
+                "fileName": "it_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-it-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Information Technology Textbook chapter 5",
-                "url": ""
+                "url": "1Rwrl7jESNSsZHOS5ZA_7Ahn7Us9JQGXG",
+                "fileName": "it_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-it-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Information Technology Textbook chapter 6",
-                "url": ""
+                "url": "1YuSbbTbg15ouGuAW2R9B6aPEMzaOIRXB",
+                "fileName": "it_ch6.pdf"
               }
             ]
           }
@@ -27926,40 +28035,53 @@
             "title": "Information Technology Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-z-it-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Information Technology Guidebook chapter 0",
+                "url": "1gKjZnk9MOq_jPgbn7HjWKe08-x3ZH5n-",
+                "fileName": "z_it_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-z-it-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Information Technology Guidebook chapter 1",
-                "url": ""
+                "url": "1lIa9LfP6KehtcVzztAT6cLJlElSJk1dx",
+                "fileName": "z_it_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-it-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Information Technology Guidebook chapter 2",
-                "url": ""
+                "url": "1sR4nJhLmbPa0QkNzYjXGxDo5WD_e6bO7",
+                "fileName": "z_it_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-it-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Information Technology Guidebook chapter 3",
-                "url": ""
+                "url": "1ai1pNf1HYNYJV3zWXBH76onAOB4JgXbN",
+                "fileName": "z_it_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-it-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Information Technology Guidebook chapter 4",
-                "url": ""
+                "url": "10KFK7Ua1669j5nnLy4_hWhnPTov1duUX",
+                "fileName": "z_it_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-it-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Information Technology Guidebook chapter 5",
-                "url": ""
+                "url": "1sopgwADAZLOhbu3BG3dwp1YKw0o5E0gY",
+                "fileName": "z_it_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-it-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Information Technology Guidebook chapter 6",
-                "url": ""
+                "url": "1CA-4b2D3giTqCaWpeUscbmW7cBoirktu",
+                "fileName": "z_it_ch6.pdf"
               }
             ]
           }
@@ -28160,40 +28282,46 @@
             "title": "Physics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-physics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Textbook chapter 0",
+                "url": "1fBp1k8TXfS-YEiQ1J_vkUKArIgnI-p74",
+                "fileName": "physics_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-physics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Textbook chapter 1",
-                "url": ""
+                "url": "1lAjH_DNReECMtuANIxVdnxrZ__s_Sy-n",
+                "fileName": "physics_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-physics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Textbook chapter 2",
-                "url": ""
+                "url": "1Vn3KsyW8iccM5Pnam7gycoe6-kOuQN7W",
+                "fileName": "physics_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-physics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Textbook chapter 3",
-                "url": ""
+                "url": "15KDPENFciDVC-DkPTXxkLwKjJhIz2gBO",
+                "fileName": "physics_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-physics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Textbook chapter 4",
-                "url": ""
+                "url": "1LBqmZu-7Uu7UOIIXAPO1wAv97EDY1acv",
+                "fileName": "physics_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade12nc-physics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Physics Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12nc-physics-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Physics Textbook chapter 6",
-                "url": ""
+                "url": "16aglD9767aoB2dmzU8lILjfuS7H1nnH2",
+                "fileName": "physics_ch5.pdf"
               }
             ]
           }

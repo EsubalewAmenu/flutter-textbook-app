@@ -28677,40 +28677,53 @@
             "title": "Biology Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-biology-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Biology Textbook chapter 0",
+                "url": "1tmSBmXR3MlUsdYiMsvMNUIdGg8_Khihm",
+                "fileName": "biology_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-biology-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Biology Textbook chapter 1",
-                "url": ""
+                "url": "171npBseG9-TEFkAIIk3qXls8OXDxbLXN",
+                "fileName": "biology_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-biology-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Biology Textbook chapter 2",
-                "url": ""
+                "url": "1PUnwFjVFtQy8j8oQXaw-GJLwrxIh3ijJ",
+                "fileName": "biology_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-biology-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Biology Textbook chapter 3",
-                "url": ""
+                "url": "1i0fmlO5addbZSSlZ1HuRdcZfECWIYLmT",
+                "fileName": "biology_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-biology-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Biology Textbook chapter 4",
-                "url": ""
+                "url": "18W4QTOkCksXsPO0TRSLmIDfguxWX2KoW",
+                "fileName": "biology_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-biology-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Biology Textbook chapter 5",
-                "url": ""
+                "url": "1hFQpyLaw1zp1HoABPn33ym7bg1V2eXaq",
+                "fileName": "biology_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-biology-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Biology Textbook chapter 6",
-                "url": ""
+                "url": "1wE_kEKvo0Fsybl97gLO_eitZzFFI3yas",
+                "fileName": "biology_ch6.pdf"
               }
             ]
           }
@@ -28723,40 +28736,53 @@
             "title": "Biology Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-biology-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Biology Guidebook chapter 0",
+                "url": "1qA8lWieE_ugmxg-E19gnPS3w1MFyccOS",
+                "fileName": "z_biology_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-biology-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Biology Guidebook chapter 1",
-                "url": ""
+                "url": "1cFGDGtjoIEtYMZ2gu0OpMOF1VaYbbKJU",
+                "fileName": "z_biology_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-biology-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Biology Guidebook chapter 2",
-                "url": ""
+                "url": "13c6dIEQiXOp2nq0SwOFsv844avy46RAX",
+                "fileName": "z_biology_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-biology-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Biology Guidebook chapter 3",
-                "url": ""
+                "url": "11w82z6KyB1jT8w-E_A86G1hVs1ezqigP",
+                "fileName": "z_biology_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-biology-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Biology Guidebook chapter 4",
-                "url": ""
+                "url": "13cJ-lBFFZQXPDv_SU3oMeO1HKVOUtCXB",
+                "fileName": "z_biology_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-biology-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Biology Guidebook chapter 5",
-                "url": ""
+                "url": "17LC5xDXaZfIXHtzJx_9T5tXtwvb-WOmq",
+                "fileName": "z_biology_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-biology-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Biology Guidebook chapter 6",
-                "url": ""
+                "url": "1XYjg3MJcUN097Y_i3OtW9ztt9mLcHdsx",
+                "fileName": "z_biology_ch6.pdf"
               }
             ]
           }
@@ -28957,40 +28983,25 @@
             "title": "Chemistry Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-chemistry-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Chemistry Guidebook chapter 0",
+                "url": "1DCcf6PxGlu_xbz0WYuLiaARTXGYkCJrR",
+                "fileName": "z_chemistry_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-chemistry-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Chemistry Guidebook chapter 1",
-                "url": ""
+                "url": "1szVyZKDsM3yFC877JVSY2mj9_gY3r7Mi",
+                "fileName": "z_chemistry_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-chemistry-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Chemistry Guidebook chapter 2",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade11nc-z-chemistry-pdf-chapter-3",
-                "title": "Chapter 3",
-                "subtitle": "Chemistry Guidebook chapter 3",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade11nc-z-chemistry-pdf-chapter-4",
-                "title": "Chapter 4",
-                "subtitle": "Chemistry Guidebook chapter 4",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade11nc-z-chemistry-pdf-chapter-5",
-                "title": "Chapter 5",
-                "subtitle": "Chemistry Guidebook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade11nc-z-chemistry-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Chemistry Guidebook chapter 6",
-                "url": ""
+                "url": "1812ClROeaAtwHrqLyfKqkdoXIboyNSAd",
+                "fileName": "z_chemistry_ch2.pdf"
               }
             ]
           }
@@ -29215,40 +29226,60 @@
             "title": "Economics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-economics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Economics Textbook chapter 0",
+                "url": "1S_SML-mLezv1grZTDn_l9z_D37dOEYJm",
+                "fileName": "economics_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Economics Textbook chapter 1",
-                "url": ""
+                "url": "1lD_hsUYyX5Hz_vq-hbBVsqCM36b9MfVd",
+                "fileName": "economics_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Economics Textbook chapter 2",
-                "url": ""
+                "url": "1aLmZ4W7Ded1x4qsfLU4GVIHVF6dEZdto",
+                "fileName": "economics_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Economics Textbook chapter 3",
-                "url": ""
+                "url": "1XzhTXP8y8GYZFGJoA_QL_l_R9GZa91-H",
+                "fileName": "economics_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Economics Textbook chapter 4",
-                "url": ""
+                "url": "1LjHaEZKOtDFbU2MRzWGi5Lrq34cta9yI",
+                "fileName": "economics_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Economics Textbook chapter 5",
-                "url": ""
+                "url": "1KoKXmuthJqOiWcDjfIk55qegzENdFEBR",
+                "fileName": "economics_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Economics Textbook chapter 6",
-                "url": ""
+                "url": "1F70YU9irG-xoKiqX7RiOcd4SAd727oQz",
+                "fileName": "economics_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-economics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Economics Textbook chapter 7",
+                "url": "1EFzkHNXZNOl4YF83bslnHGLKWK54FZ5u",
+                "fileName": "economics_ch7.pdf"
               }
             ]
           }
@@ -29261,40 +29292,60 @@
             "title": "Economics Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Economics Guidebook chapter 0",
+                "url": "1L6j1A9_ClKeWnJfSjMSpgIBn02LdknGD",
+                "fileName": "z_economics_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Economics Guidebook chapter 1",
-                "url": ""
+                "url": "1kYHTyZJT653eKxsJPD8li5M2P72BmWsZ",
+                "fileName": "z_economics_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Economics Guidebook chapter 2",
-                "url": ""
+                "url": "1zAUv2oiZjtocD3BQF4fd0-hRW7NL_-St",
+                "fileName": "z_economics_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Economics Guidebook chapter 3",
-                "url": ""
+                "url": "1uB54GJPTzVTNdgJMGGO4vGpbqUTbe3uG",
+                "fileName": "z_economics_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Economics Guidebook chapter 4",
-                "url": ""
+                "url": "1UwVvzuQm80AaiO8qXqhpNaMfzLDmWyei",
+                "fileName": "z_economics_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Economics Guidebook chapter 5",
-                "url": ""
+                "url": "1kcH0B_PrqviGuNUIvtCglF0peMPmXAGq",
+                "fileName": "z_economics_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Economics Guidebook chapter 6",
-                "url": ""
+                "url": "1-1cnPAn9HB_CSjdPXJIJwVCHJfGzeWfi",
+                "fileName": "z_economics_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-economics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Economics Guidebook chapter 7",
+                "url": "1g7NR6n_x6auKdiOV0YP7Azc6FyRZyvbB",
+                "fileName": "z_economics_ch7.pdf"
               }
             ]
           }
@@ -29447,40 +29498,81 @@
             "title": "English Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "English Guidebook chapter 0",
+                "url": "1nmUjK4EmiAuOrzdgONxpve-U6kKYxziq",
+                "fileName": "z_english_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "English Guidebook chapter 1",
-                "url": ""
+                "url": "1f_4mGV_oqI4bZ2n-J0DYFEGsebxv5P5S",
+                "fileName": "z_english_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "English Guidebook chapter 2",
-                "url": ""
+                "url": "1XdIyANszhrjW3THWVikwTglwn2pB_EYz",
+                "fileName": "z_english_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "English Guidebook chapter 3",
-                "url": ""
+                "url": "1PygLjAp5OR6qg2vqja537dz3WaMv3-eg",
+                "fileName": "z_english_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "English Guidebook chapter 4",
-                "url": ""
+                "url": "14JyMDv1UubLnbu2HzmjQBO0fLrp1iuhk",
+                "fileName": "z_english_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "English Guidebook chapter 5",
-                "url": ""
+                "url": "15Q0hnZX-MqDHeDVF9LFq7a6_hGjb1ndm",
+                "fileName": "z_english_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "English Guidebook chapter 6",
-                "url": ""
+                "url": "1f0HjNI6ZmA-lXlU4XxO2DtwZHkx0CRhm",
+                "fileName": "z_english_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "English Guidebook chapter 7",
+                "url": "1KcbDk1J0dSXDueSK7Ug519PgaJO6i5V7",
+                "fileName": "z_english_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "English Guidebook chapter 8",
+                "url": "1upzDybqFWUwIXqwhC0doFkQvh9B4QDIM",
+                "fileName": "z_english_ch8.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "English Guidebook chapter 9",
+                "url": "1S3Q9J7YfSTy5RXW3bouiW6xqGwb7mro5",
+                "fileName": "z_english_ch9.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-english-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "English Guidebook chapter 10",
+                "url": "10M2P_BzGZtSoX9onqD5h-W0EqCBYd9mR",
+                "fileName": "z_english_ch10.pdf"
               }
             ]
           }
@@ -29587,40 +29679,53 @@
             "title": "Geography Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-geography-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Geography Textbook chapter 0",
+                "url": "1yRGZr39TPWP-B1w4fk80dd7ml5C5D1Ug",
+                "fileName": "geography_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-geography-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Geography Textbook chapter 1",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade11nc-geography-pdf-chapter-2",
-                "title": "Chapter 2",
-                "subtitle": "Geography Textbook chapter 2",
-                "url": ""
+                "url": "1ZdC_FaxLE7cwdyQOp8asEgD3DwrOctB8",
+                "fileName": "geography_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-geography-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Geography Textbook chapter 3",
-                "url": ""
+                "url": "188EwWYOoKg3Qh6UkZ-g2pkpVzl3YWFg_",
+                "fileName": "geography_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-geography-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Geography Textbook chapter 4",
-                "url": ""
+                "url": "1ydPQCTxWsCcXevy5P-AN8g_SdFGgptR0",
+                "fileName": "geography_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-geography-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Geography Textbook chapter 5",
-                "url": ""
+                "url": "1bVvFGwp3mdPK1PYAphd2y1qIv1Vs_6w8",
+                "fileName": "geography_ch5.pdf"
               },
               {
-                "id": "pdf-high-school-grade11nc-geography-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Geography Textbook chapter 6",
-                "url": ""
+                "id": "pdf-high-school-grade11nc-geography-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Geography Textbook chapter 7",
+                "url": "1elHsoOGxc4fLk7Puw2yrL0HqilXu20mQ",
+                "fileName": "geography_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-geography-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Geography Textbook chapter 8",
+                "url": "12Q5zLDnBesz8suR8Gn3x9oefxMq9IvdI",
+                "fileName": "geography_ch8.pdf"
               }
             ]
           }
@@ -29633,40 +29738,67 @@
             "title": "Geography Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Geography Guidebook chapter 0",
+                "url": "1SyHNXf0o4pdZm8RmTgdzcqJm_G3f9YR1",
+                "fileName": "z_geography_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Geography Guidebook chapter 1",
-                "url": ""
+                "url": "1pi6YcR87sZWdt7bbevm5Um6a5_qNX9F3",
+                "fileName": "z_geography_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Geography Guidebook chapter 2",
-                "url": ""
+                "url": "1oh4ngDnx07U6t1-ChgHjHmeezp_FfY22",
+                "fileName": "z_geography_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Geography Guidebook chapter 3",
-                "url": ""
+                "url": "1_vNtgwSjGWRWUDlP_-LfUn1IGS900iU8",
+                "fileName": "z_geography_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Geography Guidebook chapter 4",
-                "url": ""
+                "url": "1Tt8-RVZehBPrMkgP6qeamRetsgD36XSV",
+                "fileName": "z_geography_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Geography Guidebook chapter 5",
-                "url": ""
+                "url": "1_f8K92VM0LX7x27NZ1o0ENdgar3BSWcN",
+                "fileName": "z_geography_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Geography Guidebook chapter 6",
-                "url": ""
+                "url": "1lA0fcftoGRtAG4kie6g-NPz0RFAqiD6e",
+                "fileName": "z_geography_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Geography Guidebook chapter 7",
+                "url": "1H1DfKjSB_HATpldoObGXEPfy5yPjyfxa",
+                "fileName": "z_geography_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-geography-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Geography Guidebook chapter 8",
+                "url": "1mFwUBlmU39mgI3-kXgWCWBN7e5cFrvLI",
+                "fileName": "z_geography_ch8.pdf"
               }
             ]
           }
@@ -29821,40 +29953,74 @@
             "title": "History Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-history-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "History Textbook chapter 0",
+                "url": "1gJxFN3MSNi-NqrlPR19c9hjlofdCvTBV",
+                "fileName": "history_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-history-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "History Textbook chapter 1",
-                "url": ""
+                "url": "1A8Y4w2xg9-0vnWilPHi5HDn9Q8my5mN0",
+                "fileName": "history_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-history-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "History Textbook chapter 2",
-                "url": ""
+                "url": "1rUi8_oK4BhE3kJembSBQdtRUUczpw960",
+                "fileName": "history_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-history-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "History Textbook chapter 3",
-                "url": ""
+                "url": "1JErZlSYZc7v6X9qLJ2mHE9pBszxyi8oU",
+                "fileName": "history_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-history-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "History Textbook chapter 4",
-                "url": ""
+                "url": "1lH4BmNeuz9CbFFpBmU8wLm38bTxpnLxX",
+                "fileName": "history_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-history-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "History Textbook chapter 5",
-                "url": ""
+                "url": "1GabhPmEkRt50l6KCsbS5wP8BdA8BhvdS",
+                "fileName": "history_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-history-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "History Textbook chapter 6",
-                "url": ""
+                "url": "1iV5DYP9GVQIqkivGXg2T-5OE-H67vUzC",
+                "fileName": "history_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-history-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "History Textbook chapter 7",
+                "url": "1JBy5qyBABH7rf9SR3rv1m-ErfhAaDH1s",
+                "fileName": "history_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-history-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "History Textbook chapter 8",
+                "url": "15Cd6XrJosHeFfwO5BDo-l3p921Oe_RpM",
+                "fileName": "history_ch8.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-history-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "History Textbook chapter 9",
+                "url": "1ROJhLp00cP42jmc44fwZBbFD0SIpjXZU",
+                "fileName": "history_ch9.pdf"
               }
             ]
           }
@@ -29867,40 +30033,67 @@
             "title": "History Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "History Guidebook chapter 0",
+                "url": "1ppgEkTE4l9DByKlc0uixNM7B1kSlZQN-",
+                "fileName": "z_history_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "History Guidebook chapter 1",
-                "url": ""
+                "url": "1OTS7jawBxd35u15MNp0-PVXXndsqNF9E",
+                "fileName": "z_history_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "History Guidebook chapter 2",
-                "url": ""
+                "url": "1aubMQF07kb182Esoo3WlSLrj5nKOjuCu",
+                "fileName": "z_history_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "History Guidebook chapter 3",
-                "url": ""
+                "url": "1YQFo2vFjnrOqsQsfThGky9HCmVUJq_sc",
+                "fileName": "z_history_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "History Guidebook chapter 4",
-                "url": ""
+                "url": "18GXw4Wos_5Lx55e0Z15yR3U5DPyEROrS",
+                "fileName": "z_history_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "History Guidebook chapter 5",
-                "url": ""
+                "url": "1cl94w64zksJa92GA9DQNmH39Ldwp1y8V",
+                "fileName": "z_history_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "History Guidebook chapter 6",
-                "url": ""
+                "url": "13pnC6o47YWb3_CAWUBktSUiD-CT9lofW",
+                "fileName": "z_history_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "History Guidebook chapter 7",
+                "url": "1duLlwJfpKvpMKpYGj9r-XOnHcguN1dja",
+                "fileName": "z_history_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-history-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "History Guidebook chapter 8",
+                "url": "1I31vOop5AlUG10UaRVgN3bO8BZ3SfevD",
+                "fileName": "z_history_ch8.pdf"
               }
             ]
           }

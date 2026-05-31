@@ -27563,40 +27563,137 @@
             "title": "Afaan Oromo Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Afaan Oromo Textbook chapter 0",
+                "fileName": "oromo_ch0.pdf",
+                "url": "1V9pmxgHw7ahHrGeJp8DhXALluwJag3Aq"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Afaan Oromo Textbook chapter 1",
-                "url": ""
+                "fileName": "oromo_ch1.pdf",
+                "url": "1RDEGBNwUk7Olum6mP-H8K7CgekshweFA"
               },
               {
                 "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Afaan Oromo Textbook chapter 2",
-                "url": ""
+                "fileName": "oromo_ch2.pdf",
+                "url": "1u43P5PTHvClPbtCjR3yB4uTsrwxzOj5K"
               },
               {
                 "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Afaan Oromo Textbook chapter 3",
-                "url": ""
+                "fileName": "oromo_ch3.pdf",
+                "url": "1AybPrnzLwESasUkCVyd_ecjdD_gvDX3C"
               },
               {
                 "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Afaan Oromo Textbook chapter 4",
-                "url": ""
+                "fileName": "oromo_ch4.pdf",
+                "url": "1wNomF4ZSpldFh-61avw_jObrcqbRMdgP"
               },
               {
                 "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Afaan Oromo Textbook chapter 5",
-                "url": ""
+                "fileName": "oromo_ch5.pdf",
+                "url": "1TNsyxD0HHvC_cootxAwUV-Gb4DZ0egZ8"
               },
               {
                 "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Afaan Oromo Textbook chapter 6",
-                "url": ""
+                "fileName": "oromo_ch6.pdf",
+                "url": "1ETf2QtFyEtl4vcdc7wxngPKO917BRoP3"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Afaan Oromo Textbook chapter 7",
+                "fileName": "oromo_ch7.pdf",
+                "url": "1KnPhezXNyMh9wc11bc7mOYHRBLoxyS8X"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Afaan Oromo Textbook chapter 8",
+                "fileName": "oromo_ch8.pdf",
+                "url": "1azTJCcR9qyK3Fb2pZf23skz8zxE-Uur_"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Afaan Oromo Textbook chapter 9",
+                "fileName": "oromo_ch9.pdf",
+                "url": "1sO9qZZG_4FKCIuLUEhZqRE27GNzVfIxf"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Afaan Oromo Textbook chapter 10",
+                "fileName": "oromo_ch10.pdf",
+                "url": "19EOtYKJQOn0uwtK8jLOQKU0Nw1YVlnZH"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Afaan Oromo Textbook chapter 11",
+                "fileName": "oromo_ch11.pdf",
+                "url": "1kxf-yjFrsp4XNvvvBm1BN878N-DiMDTE"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Afaan Oromo Textbook chapter 12",
+                "fileName": "oromo_ch12.pdf",
+                "url": "1TkTomi1dZLkqUKt4FTC7raD4v6LJLEv9"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Afaan Oromo Textbook chapter 13",
+                "fileName": "oromo_ch13.pdf",
+                "url": "1ptttc_YmJblnvBU29hff1EjEdsL4nbLJ"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Afaan Oromo Textbook chapter 14",
+                "fileName": "oromo_ch14.pdf",
+                "url": "1uHMiNwlAp8BjTclx4cQCvLyAi4_G-cbx"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Afaan Oromo Textbook chapter 15",
+                "fileName": "oromo_ch15.pdf",
+                "url": "1_u1FYZ8Bne0pJftRvaHl0CUb9YegXqRC"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Afaan Oromo Textbook chapter 16",
+                "fileName": "oromo_ch16.pdf",
+                "url": "1HDgL1arrOIyo9dD7ACBWcwc4dPEPhYSU"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-17",
+                "title": "Chapter 17",
+                "subtitle": "Afaan Oromo Textbook chapter 17",
+                "fileName": "oromo_ch17.pdf",
+                "url": "1mGlT7Wngaet7UDjwlSJWhZvdtNUqlPf2"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-oromo-pdf-chapter-18",
+                "title": "Chapter 18",
+                "subtitle": "Afaan Oromo Textbook chapter 18",
+                "fileName": "oromo_ch18.pdf",
+                "url": "1EjqYpt6hNQ3gxi_uJ9oImft8NhVFtZyj"
               }
             ]
           }
@@ -27609,40 +27706,137 @@
             "title": "Afaan Oromo Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Afaan Oromo Guidebook chapter 0",
+                "fileName": "z_oromo_ch0.pdf",
+                "url": "1IQugkJA7D5LMcM6We4qzRejljjc4ZDSs"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Afaan Oromo Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_oromo_ch1.pdf",
+                "url": "1Ia5J_BcTedqczd37J09pH2yenxe-HwWl"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Afaan Oromo Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_oromo_ch2.pdf",
+                "url": "1HgRO_ZzPnTQoTI6bIUUhF_7Q4xbhJ9up"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Afaan Oromo Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_oromo_ch3.pdf",
+                "url": "13FQ7mDGAET-h42xMcpQj33prz4jJljeU"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Afaan Oromo Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_oromo_ch4.pdf",
+                "url": "1nDtDtV0HwbM70uZoCVfGBCjbgkfDZtb9"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Afaan Oromo Guidebook chapter 5",
-                "url": ""
+                "fileName": "z_oromo_ch5.pdf",
+                "url": "1GIumFqAsdkKGG-LPNi8taoPqFS-ZyYyk"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Afaan Oromo Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_oromo_ch6.pdf",
+                "url": "1cULIwQPrf7ZRJzHFGkjhi66bWPND2Kjh"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Afaan Oromo Guidebook chapter 7",
+                "fileName": "z_oromo_ch7.pdf",
+                "url": "1aXlo6Tk223uIaGBL7ZIo1OrOi78Kazq_"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Afaan Oromo Guidebook chapter 8",
+                "fileName": "z_oromo_ch8.pdf",
+                "url": "1izT4MUbnyL0P2VxId2tNyRbnHmYua5qT"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Afaan Oromo Guidebook chapter 9",
+                "fileName": "z_oromo_ch9.pdf",
+                "url": "14Y3TWxYILbc5bXYUy3asBk_ZWjt394cf"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Afaan Oromo Guidebook chapter 10",
+                "fileName": "z_oromo_ch10.pdf",
+                "url": "1_6-GXFlKTxWqc2egdq1Dpr8c8lvOtjZS"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Afaan Oromo Guidebook chapter 11",
+                "fileName": "z_oromo_ch11.pdf",
+                "url": "1liYAPs_YVB-koF3LxZZqkFqU2C6ZGJrm"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Afaan Oromo Guidebook chapter 12",
+                "fileName": "z_oromo_ch12.pdf",
+                "url": "1_cv-Bw5CM_ayYnUCBjGhpdSxlzk_HC5p"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Afaan Oromo Guidebook chapter 13",
+                "fileName": "z_oromo_ch13.pdf",
+                "url": "1I_3PJyXberrYmXJP0ZOlxOOAT95adnMk"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Afaan Oromo Guidebook chapter 14",
+                "fileName": "z_oromo_ch14.pdf",
+                "url": "1mQIC5a0NlXYKV7-dmwcj19kxOpgSC2Dk"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Afaan Oromo Guidebook chapter 15",
+                "fileName": "z_oromo_ch15.pdf",
+                "url": "1A9lPNtu3Cy1Ek259lgha-yLCBXWoe9PL"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Afaan Oromo Guidebook chapter 16",
+                "fileName": "z_oromo_ch16.pdf",
+                "url": "1vGI5QwnKTtAmCgJ2flVC1dUTSAJikPit"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-17",
+                "title": "Chapter 17",
+                "subtitle": "Afaan Oromo Guidebook chapter 17",
+                "fileName": "z_oromo_ch17.pdf",
+                "url": "1jDtrjaBvGZFxJHHmkR3CPRIwZetXbDfp"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-oromo-pdf-chapter-18",
+                "title": "Chapter 18",
+                "subtitle": "Afaan Oromo Guidebook chapter 18",
+                "fileName": "z_oromo_ch18.pdf",
+                "url": "1Lojc2io_sHyWdh1PDbnszWiplGckBmth"
               }
             ]
           }
@@ -27931,40 +28125,74 @@
             "title": "Amharic Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Amharic Textbook chapter 0",
+                "fileName": "amharic_ch0.pdf",
+                "url": "1WqHJ6PTiyYZymNJU2Ol74plWa7wI5cgQ"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Amharic Textbook chapter 1",
-                "url": ""
+                "fileName": "amharic_ch1.pdf",
+                "url": "1ihtGPE1NoiS9AzADBBXwUd561NYjyoiM"
               },
               {
                 "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Amharic Textbook chapter 2",
-                "url": ""
+                "fileName": "amharic_ch2.pdf",
+                "url": "1BaK-fEWfprgXdLizDGoes3V5wG2_4qO4"
               },
               {
                 "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Amharic Textbook chapter 3",
-                "url": ""
+                "fileName": "amharic_ch3.pdf",
+                "url": "11zd2HMfwDneDBRSSadz2NX3Bro0q8lde"
               },
               {
                 "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Amharic Textbook chapter 4",
-                "url": ""
+                "fileName": "amharic_ch4.pdf",
+                "url": "13qjfYvT5t5CVbR7yvPI7JRkVzAuSqo6K"
               },
               {
                 "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Amharic Textbook chapter 5",
-                "url": ""
+                "fileName": "amharic_ch5.pdf",
+                "url": "1tV-n8Areh-GiL5wxMj0PDH3NOODmBmuI"
               },
               {
                 "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Amharic Textbook chapter 6",
-                "url": ""
+                "fileName": "amharic_ch6.pdf",
+                "url": "1HqFL_idGnq1ATPYdNTp6hUxq9N7aV6Uh"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Amharic Textbook chapter 7",
+                "fileName": "amharic_ch7.pdf",
+                "url": "1-qKoUO-VCsOIGG-JV2JivgA1M0m2c75u"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Amharic Textbook chapter 8",
+                "fileName": "amharic_ch8.pdf",
+                "url": "1-fZTNrb6diEnRBBPgrbjZNiv-iq9ZeEz"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-amharic-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Amharic Textbook chapter 9",
+                "fileName": "amharic_ch9.pdf",
+                "url": "1TeetCLE8D900ASXr0qHtqdkGSy2dL_6a"
               }
             ]
           }
@@ -28296,40 +28524,46 @@
             "title": "Chemistry Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-z-chemistry-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Chemistry Guidebook chapter 0",
+                "fileName": "z_chemistry_ch0.pdf",
+                "url": "1kPbxbH4sKVp9uIPe75Qcj6PfcVvwDgFg"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-z-chemistry-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Chemistry Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_chemistry_ch1.pdf",
+                "url": "1vhGuok3po88ezcZVmLthMQuxpJys_D0C"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-chemistry-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Chemistry Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_chemistry_ch2.pdf",
+                "url": "1H4w9RskDwEeINII8HJl07kOBckRxQB9b"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-chemistry-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Chemistry Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_chemistry_ch3.pdf",
+                "url": "1JK5fuVvWoy8grr7xiVaYLNvAWsHI_DIU"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-chemistry-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Chemistry Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_chemistry_ch4.pdf",
+                "url": "1WAnKU7KVW3Tj7YkNcsU5-eeiGp9d5X6M"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-chemistry-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Chemistry Guidebook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12nc-z-chemistry-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Chemistry Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_chemistry_ch5.pdf",
+                "url": "1Iy1OBU815WS3PeY22e8Jh2Ft0pUstQ6n"
               }
             ]
           }
@@ -29672,40 +29906,46 @@
             "title": "Mathematics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-math-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Mathematics Textbook chapter 0",
+                "fileName": "math_ch0.pdf",
+                "url": "1WQYPolWvCAot9DkscDyOFdFTjvnNizIN"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-math-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Mathematics Textbook chapter 1",
-                "url": ""
+                "fileName": "math_ch1.pdf",
+                "url": "1nsN6aRHWpcP1B4-pvt9GeyxJqXRiKaMH"
               },
               {
                 "id": "pdf-high-school-grade12nc-math-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Mathematics Textbook chapter 2",
-                "url": ""
+                "fileName": "math_ch2.pdf",
+                "url": "1t7SKdNPNQJ9WjwGdf7gS5dLTV1LZKxMP"
               },
               {
                 "id": "pdf-high-school-grade12nc-math-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Mathematics Textbook chapter 3",
-                "url": ""
+                "fileName": "math_ch3.pdf",
+                "url": "1nyPZlXukdhszvUSY1snCvv3YOt17Z9Kf"
               },
               {
                 "id": "pdf-high-school-grade12nc-math-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Mathematics Textbook chapter 4",
-                "url": ""
+                "fileName": "math_ch4.pdf",
+                "url": "1qqcdyW-pcvuTpRiytRskyrjUugHCVXun"
               },
               {
                 "id": "pdf-high-school-grade12nc-math-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Mathematics Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12nc-math-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Mathematics Textbook chapter 6",
-                "url": ""
+                "fileName": "math_ch5.pdf",
+                "url": "1ZE7-HhEqljT1IBS7E2fCRjo9_Hgt8Fzv"
               }
             ]
           }
@@ -29718,40 +29958,46 @@
             "title": "Mathematics Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12nc-z-math-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Mathematics Guidebook chapter 0",
+                "fileName": "z_math_ch0.pdf",
+                "url": "1UiA6B6bEUuhUmK1vjQPz3PrCe6V2Hn9_"
+              },
+              {
                 "id": "pdf-high-school-grade12nc-z-math-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Mathematics Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_math_ch1.pdf",
+                "url": "1RwzjevcGMdnr0M59p2neiBFH1r-EppvD"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-math-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Mathematics Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_math_ch2.pdf",
+                "url": "1fYnbwWrqsA9z_Uf88DeTjFrTZXbEbtmc"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-math-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Mathematics Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_math_ch3.pdf",
+                "url": "1kWdvoUU9xMsZhUrnZgTEwQy-ePqHqsEP"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-math-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Mathematics Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_math_ch4.pdf",
+                "url": "1OFg4e00WZOyjl13OeZVjUkHyLFE8TUuY"
               },
               {
                 "id": "pdf-high-school-grade12nc-z-math-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Mathematics Guidebook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12nc-z-math-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Mathematics Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_math_ch5.pdf",
+                "url": "1qdHt_kY4rOa7S92g4UUVrmellaJL-xVm"
               }
             ]
           }
@@ -30171,40 +30417,81 @@
             "title": "Somali Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-somali-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Somali Textbook chapter 0",
+                "fileName": "somali_ch0.pdf",
+                "url": "1GWzdWZrRLPe7cMLrFH_JCqZnj39njhC9"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-somali-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Somali Textbook chapter 1",
-                "url": ""
+                "fileName": "somali_ch1.pdf",
+                "url": "1-5Jeo7htrjgFqrp7BoqtSUm_zBI0W8ZW"
               },
               {
                 "id": "pdf-high-school-grade12oc-somali-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Somali Textbook chapter 2",
-                "url": ""
+                "fileName": "somali_ch2.pdf",
+                "url": "1kEAC_qA_W_h_CWAAEf8wNRMdxiGlUJbt"
               },
               {
                 "id": "pdf-high-school-grade12oc-somali-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Somali Textbook chapter 3",
-                "url": ""
+                "fileName": "somali_ch3.pdf",
+                "url": "1wAe2jMK4ese-PGQirjDvrY_7gFBMKRij"
               },
               {
                 "id": "pdf-high-school-grade12oc-somali-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Somali Textbook chapter 4",
-                "url": ""
+                "fileName": "somali_ch4.pdf",
+                "url": "1tGspBOjuMmBaPEajm4fpKbgoJC4vawzK"
               },
               {
                 "id": "pdf-high-school-grade12oc-somali-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Somali Textbook chapter 5",
-                "url": ""
+                "fileName": "somali_ch5.pdf",
+                "url": "1HLxJ56O9NxwNTKTtssUKkL4K1WiAV7ao"
               },
               {
                 "id": "pdf-high-school-grade12oc-somali-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Somali Textbook chapter 6",
-                "url": ""
+                "fileName": "somali_ch6.pdf",
+                "url": "1g0jJdtk2X-qqGDQLAZO_zbvlqiPu3dDB"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-somali-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Somali Textbook chapter 7",
+                "fileName": "somali_ch7.pdf",
+                "url": "1Z2LgGTwTiCk-4zx4lFLvUX4EqA7mBRu6"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-somali-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Somali Textbook chapter 8",
+                "fileName": "somali_ch8.pdf",
+                "url": "1eE9FPvN8BFa6MgRfq65Snan33O3jyM5t"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-somali-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Somali Textbook chapter 9",
+                "fileName": "somali_ch9.pdf",
+                "url": "1EASnQnyZzLSC26SW8SlPQAX7uDWbnqH0"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-somali-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Somali Textbook chapter 10",
+                "fileName": "somali_ch10.pdf",
+                "url": "15yXQ6VHZMgJ0EfpxpJwsfZHnbYHJV-l4"
               }
             ]
           }
@@ -30223,42 +30510,42 @@
                 "title": "Chapter 0",
                 "subtitle": "Technical Drawing Textbook chapter 0",
                 "fileName": "td_ch0.pdf",
-                "url": "1JHut5cCn-0VLihFDxpxDr36fHMRgn_5U"
+                "url": "1jF119mrG6q2cOqIIEcte7Uh1xRHgd1f-"
               },
               {
                 "id": "pdf-high-school-grade12oc-td-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Technical Drawing Textbook chapter 1",
                 "fileName": "td_ch1.pdf",
-                "url": "1mguPZsqR5LmwDXJXNaF3iOZ8SOT_OBNV"
+                "url": "1IS4ji-0nv2o61RiYX-FgIeKcnBgyZGuC"
               },
               {
                 "id": "pdf-high-school-grade12oc-td-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Technical Drawing Textbook chapter 2",
                 "fileName": "td_ch2.pdf",
-                "url": "1eRD9XTCXuFBn-qj8O_A2YYrSiur8U5vb"
+                "url": "1C4sFBTt_dKjAMIqwM0DKQJGC1_r4J6Ht"
               },
               {
                 "id": "pdf-high-school-grade12oc-td-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Technical Drawing Textbook chapter 3",
                 "fileName": "td_ch3.pdf",
-                "url": "1ywuPfjZu86PJub1VVXUjmOYDdsiI_9wW"
+                "url": "1OUQ7nAR8F16MfkTg6gMXNJrs1PNst280"
               },
               {
                 "id": "pdf-high-school-grade12oc-td-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Technical Drawing Textbook chapter 4",
                 "fileName": "td_ch4.pdf",
-                "url": "1JM9QvxHaabYgbjKokYr-0L74w9mPuqGs"
+                "url": "151PRJ4ypdMo2r468LBHxN1AzQjyAHtMr"
               },
               {
                 "id": "pdf-high-school-grade12oc-td-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Technical Drawing Textbook chapter 5",
                 "fileName": "td_ch5.pdf",
-                "url": "1u1TbzUxXqsEpf4umIv13dngssQ8QyWL_"
+                "url": "1Lri8Xw5IZYZhzVG1UlAMjhP1FvGNrsEo"
               }
             ]
           }

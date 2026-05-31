@@ -21946,40 +21946,137 @@
             "title": "Afaan Oromo Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Afaan Oromo Textbook chapter 0",
+                "fileName": "oromo_ch0.pdf",
+                "url": "1ttjjgyvlVwQVuZXRbne0mq6PsyhBYbAS"
+              },
+              {
                 "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Afaan Oromo Textbook chapter 1",
-                "url": ""
+                "fileName": "oromo_ch1.pdf",
+                "url": "1qW0EHEkz4-tzElOcMfN6Tr5iGkcPjAHT"
               },
               {
                 "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Afaan Oromo Textbook chapter 2",
-                "url": ""
+                "fileName": "oromo_ch2.pdf",
+                "url": "1W4xNlFqGpQTTdMQuYZjfNssYkFI1Li2Q"
               },
               {
                 "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Afaan Oromo Textbook chapter 3",
-                "url": ""
+                "fileName": "oromo_ch3.pdf",
+                "url": "1wDYtcaYCxgpOCIJWzek0bpxwj_Lv42KY"
               },
               {
                 "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Afaan Oromo Textbook chapter 4",
-                "url": ""
+                "fileName": "oromo_ch4.pdf",
+                "url": "1YqV6PfUMx8KbVIwIZfz-uS6Zlja1JUZR"
               },
               {
                 "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Afaan Oromo Textbook chapter 5",
-                "url": ""
+                "fileName": "oromo_ch5.pdf",
+                "url": "1izdLoDVZm5H8rilmsUJYJqq8F08nciNm"
               },
               {
                 "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Afaan Oromo Textbook chapter 6",
-                "url": ""
+                "fileName": "oromo_ch6.pdf",
+                "url": "1MisPnR5-K2vhAgdUkSgebbONng1KrDV1"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Afaan Oromo Textbook chapter 7",
+                "fileName": "oromo_ch7.pdf",
+                "url": "1gImSHgqQhFfhdZpVTtThLcbpqc5waMw1"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Afaan Oromo Textbook chapter 8",
+                "fileName": "oromo_ch8.pdf",
+                "url": "1veYhNNSZZmVs4dbyb7bPtiB7IGSq4IdV"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Afaan Oromo Textbook chapter 9",
+                "fileName": "oromo_ch9.pdf",
+                "url": "1cWr_1vPJjcc_m8zvJ_PV8aab5rCWyen4"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Afaan Oromo Textbook chapter 10",
+                "fileName": "oromo_ch10.pdf",
+                "url": "1M79ISFUIJkRUymMN22ksquoP3x3oEulb"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Afaan Oromo Textbook chapter 11",
+                "fileName": "oromo_ch11.pdf",
+                "url": "1MZLAXXO82Z9hKBIZh1duWxszKiakNKw0"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Afaan Oromo Textbook chapter 12",
+                "fileName": "oromo_ch12.pdf",
+                "url": "1wpNYiOfc4GctAxkKJiDhfNyLZgjGzVOG"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Afaan Oromo Textbook chapter 13",
+                "fileName": "oromo_ch13.pdf",
+                "url": "1h5flaqou76J6qfL3crVbuTwJOUFgA5bU"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Afaan Oromo Textbook chapter 14",
+                "fileName": "oromo_ch14.pdf",
+                "url": "1-u6EQ_oMNLogWiZiW7UAOrRjuRfSE-Bg"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Afaan Oromo Textbook chapter 15",
+                "fileName": "oromo_ch15.pdf",
+                "url": "1GjXqpuAvryFbor_CkqpbloQWv6Nd0tw4"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Afaan Oromo Textbook chapter 16",
+                "fileName": "oromo_ch16.pdf",
+                "url": "1EekB6vubCc56d1IpQ3aLh5zyVRMEiXFO"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-17",
+                "title": "Chapter 17",
+                "subtitle": "Afaan Oromo Textbook chapter 17",
+                "fileName": "oromo_ch17.pdf",
+                "url": "1V3rxoLvXYRNSxyS2dAt_8XLO43IfRTgJ"
+              },
+              {
+                "id": "pdf-high-school-grade9oc-oromo-pdf-chapter-18",
+                "title": "Chapter 18",
+                "subtitle": "Afaan Oromo Textbook chapter 18",
+                "fileName": "oromo_ch18.pdf",
+                "url": "11ak47lhm92rcegOmgey7ANhufU1T4Vma"
               }
             ]
           }

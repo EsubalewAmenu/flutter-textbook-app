@@ -28937,40 +28937,53 @@
             "title": "Chemistry Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-chemistry-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Chemistry Textbook chapter 0",
+                "url": "1lyYTNRYjWr7dHxIQ-kXmvdnZSR65kzhu",
+                "fileName": "chemistry_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-chemistry-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Chemistry Textbook chapter 1",
-                "url": ""
+                "url": "1rgRKIuZCPKefPGC7qFHq7ISb2BYkZNwM",
+                "fileName": "chemistry_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-chemistry-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Chemistry Textbook chapter 2",
-                "url": ""
+                "url": "1pYkyOYgFMr-DLEDXrl0OxkGSYo_zOmPm",
+                "fileName": "chemistry_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-chemistry-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Chemistry Textbook chapter 3",
-                "url": ""
+                "url": "1A5xZCNK1HnJF-_Knn1IUSrIQjupNQ7zV",
+                "fileName": "chemistry_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-chemistry-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Chemistry Textbook chapter 4",
-                "url": ""
+                "url": "1Seld_VZWAsHqrqKGIGSTYdRJOLfNqrFp",
+                "fileName": "chemistry_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-chemistry-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Chemistry Textbook chapter 5",
-                "url": ""
+                "url": "1DM4CyAxOfEadzxyVYYP-6oFvoIewq6sT",
+                "fileName": "chemistry_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-chemistry-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Chemistry Textbook chapter 6",
-                "url": ""
+                "url": "1dCuDofRTJopbh3_QZcdzWPM0lI9OZs4g",
+                "fileName": "chemistry_ch6.pdf"
               }
             ]
           }
@@ -29452,40 +29465,81 @@
             "title": "English Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-english-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "English Textbook chapter 0",
+                "url": "1nQZqqvBcsLlTvAmKWGJ3b1DvsO7_V5Sh",
+                "fileName": "english_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-english-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "English Textbook chapter 1",
-                "url": ""
+                "url": "15EfvVGXstHxssoL-4vyz8Yh6AYmtMQvP",
+                "fileName": "english_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-english-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "English Textbook chapter 2",
-                "url": ""
+                "url": "1wloX6bdBZ_mQ778i6xCtOZzGT9dXXVcM",
+                "fileName": "english_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-english-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "English Textbook chapter 3",
-                "url": ""
+                "url": "16LrZ7qL-8V0YLucTVZ3LbzkxvRWFrBeg",
+                "fileName": "english_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-english-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "English Textbook chapter 4",
-                "url": ""
+                "url": "1NbCU9DqBq77m-UISaVH-zzCT8gUjWexK",
+                "fileName": "english_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-english-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "English Textbook chapter 5",
-                "url": ""
+                "url": "1W6pRWVQwNmIZPz1hd1zsX6iTXjRbrzSA",
+                "fileName": "english_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-english-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "English Textbook chapter 6",
-                "url": ""
+                "url": "1yuGE_IqnzHtqyPcsdZwOc5mf04zK9hV3",
+                "fileName": "english_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-english-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "English Textbook chapter 7",
+                "url": "1m_sAh-AskT7xn0YeQm23L-cBw-Rsvg8z",
+                "fileName": "english_ch7.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-english-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "English Textbook chapter 8",
+                "url": "1wo-ikhOfk7AK-YdQWshuOI70eudM7l-M",
+                "fileName": "english_ch8.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-english-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "English Textbook chapter 9",
+                "url": "1m8bazDCKuGFOCrv355muehvsp9rqpOjh",
+                "fileName": "english_ch9.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-english-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "English Textbook chapter 10",
+                "url": "1u70qXtoGBN6cMOVJfMjSdlfWGTYTxL0f",
+                "fileName": "english_ch10.pdf"
               }
             ]
           }
@@ -30202,40 +30256,53 @@
             "title": "Information Technology Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-it-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Information Technology Textbook chapter 0",
+                "url": "1sbBHwZ1bpy8Xk_Oha1UFC5eW_q0S3lTa",
+                "fileName": "it_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-it-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Information Technology Textbook chapter 1",
-                "url": ""
+                "url": "1Xd399cMP61L8TURN_wSekA9Z7K6xf-h1",
+                "fileName": "it_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-it-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Information Technology Textbook chapter 2",
-                "url": ""
+                "url": "1H0mWNu6ts08gAFdXVFaJESBgExUSaCEi",
+                "fileName": "it_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-it-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Information Technology Textbook chapter 3",
-                "url": ""
+                "url": "1LSoqaY4GzVdcviNuANIpuI6-9js7JNzl",
+                "fileName": "it_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-it-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Information Technology Textbook chapter 4",
-                "url": ""
+                "url": "1GiPFM0ky-spMBdhFcFCoNe3r_WUoUkIG",
+                "fileName": "it_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-it-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Information Technology Textbook chapter 5",
-                "url": ""
+                "url": "1sdUU2eKPMUg_As7u6_qvT9Sj3uFNntX_",
+                "fileName": "it_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-it-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Information Technology Textbook chapter 6",
-                "url": ""
+                "url": "1uaRUkFFuImw5b5bUjl1g9fDetdqjdDeY",
+                "fileName": "it_ch6.pdf"
               }
             ]
           }
@@ -30248,40 +30315,53 @@
             "title": "Information Technology Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-it-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Information Technology Guidebook chapter 0",
+                "url": "119TtMAtvZrBtOzwolXlpkV4-bd34Ms41",
+                "fileName": "z_it_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-it-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Information Technology Guidebook chapter 1",
-                "url": ""
+                "url": "1vwlyiH-43sjnSginKyCPeFxWk4y5Jq3u",
+                "fileName": "z_it_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-it-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Information Technology Guidebook chapter 2",
-                "url": ""
+                "url": "1aUQIJ_YFNuZhQy9vhaRRmOIb3KCNaYgS",
+                "fileName": "z_it_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-it-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Information Technology Guidebook chapter 3",
-                "url": ""
+                "url": "1_svfm8BRQ6IVeTyreOI9YnOnxws84Ks3",
+                "fileName": "z_it_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-it-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Information Technology Guidebook chapter 4",
-                "url": ""
+                "url": "1Zvjq-HNgFi0ZDq2WrkiqpsK9gbKOHnUY",
+                "fileName": "z_it_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-it-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Information Technology Guidebook chapter 5",
-                "url": ""
+                "url": "1fp0diPIagdV4wBYb0EiL-pmg2i7wj5vk",
+                "fileName": "z_it_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-it-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Information Technology Guidebook chapter 6",
-                "url": ""
+                "url": "1lZDz7bSAwKu2sBtepkirDRo67uKrZpd-",
+                "fileName": "z_it_ch6.pdf"
               }
             ]
           }
@@ -30482,40 +30562,60 @@
             "title": "Physics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-physics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Textbook chapter 0",
+                "url": "16nqDCpZToMHcjd9yjUWPwyDtrU6FntP7",
+                "fileName": "physics_ch0.pdf"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-physics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Textbook chapter 1",
-                "url": ""
+                "url": "1YPp9I9UHkPT6qvh7ggDFDm2_jhdtWCk5",
+                "fileName": "physics_ch1.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-physics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Textbook chapter 2",
-                "url": ""
+                "url": "1yrdwnbXKR6Meh0HM5_zHmXPsuGZu0wYB",
+                "fileName": "physics_ch2.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-physics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Textbook chapter 3",
-                "url": ""
+                "url": "1FE2tcciT9sumtcYB2udiYo7UP5HFwpEp",
+                "fileName": "physics_ch3.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-physics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Textbook chapter 4",
-                "url": ""
+                "url": "1qhrbcW8f6HAxEcPNrGg5jky1olv6Yg1F",
+                "fileName": "physics_ch4.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-physics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Physics Textbook chapter 5",
-                "url": ""
+                "url": "11hqWDo69vYazKrozQiy5iQYUMlplm5fp",
+                "fileName": "physics_ch5.pdf"
               },
               {
                 "id": "pdf-high-school-grade11nc-physics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Physics Textbook chapter 6",
-                "url": ""
+                "url": "1IMhSp2hV2dvM5iLEJxxnbDjgv1N2agI5",
+                "fileName": "physics_ch6.pdf"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-physics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Physics Textbook chapter 7",
+                "url": "1m48YrpHZjuSRU6pGwFNJ0vMXEBfl8WrS",
+                "fileName": "physics_ch7.pdf"
               }
             ]
           }

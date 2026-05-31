@@ -33160,40 +33160,60 @@
             "title": "Physics Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Guidebook chapter 0",
+                "fileName": "z_physics_ch0.pdf",
+                "url": "1jabvkJFj_B-zu0fTqvKbeC4XQGlM7oIc"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_physics_ch1.pdf",
+                "url": "1IQcEA-CcarzVjgQ6NQvUq_9p3EoAJhE1"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_physics_ch2.pdf",
+                "url": "17-1kJxio-GM-4969zbbep9JawT5DDhmx"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_physics_ch3.pdf",
+                "url": "1hxSl7oYIBIbpsZroQ1T752jW6cZ3tMkV"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_physics_ch4.pdf",
+                "url": "1iG-UvgUzlBPOR35g-BBFlURCMkiwPTd8"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Physics Guidebook chapter 5",
-                "url": ""
+                "fileName": "z_physics_ch5.pdf",
+                "url": "11JB_AxThsbV_S3jo5bu8DAd6XbcrG9Dy"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Physics Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_physics_ch6.pdf",
+                "url": "17PyPa2ktTC8KvInFUCU5Pfoof82XHq3F"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-physics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Physics Guidebook chapter 7",
+                "fileName": "z_physics_ch7.pdf",
+                "url": "1vCvl16w8JvEkec18HHkLkjoeYVKnhOLi"
               }
             ]
           }

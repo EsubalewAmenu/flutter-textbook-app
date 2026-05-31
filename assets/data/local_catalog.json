@@ -27550,40 +27550,46 @@
             "title": "Biology Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-biology-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Biology Textbook chapter 0",
+                "fileName": "biology_ch0.pdf",
+                "url": "1tCFEJX7DST2x17Co0iT2S1nctyM5Rqrr"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-biology-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Biology Textbook chapter 1",
-                "url": ""
+                "fileName": "biology_ch1.pdf",
+                "url": "1PjsHO0ceZa3XBoJihwHxfgogWA215cBi"
               },
               {
                 "id": "pdf-high-school-grade12oc-biology-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Biology Textbook chapter 2",
-                "url": ""
+                "fileName": "biology_ch2.pdf",
+                "url": "1V0LF8mgifCWnn4AP6AS89MN1j10qbubX"
               },
               {
                 "id": "pdf-high-school-grade12oc-biology-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Biology Textbook chapter 3",
-                "url": ""
+                "fileName": "biology_ch3.pdf",
+                "url": "16zZB9fbDqquXZvDWYq9MXEtSlb0dIi4t"
               },
               {
                 "id": "pdf-high-school-grade12oc-biology-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Biology Textbook chapter 4",
-                "url": ""
+                "fileName": "biology_ch4.pdf",
+                "url": "1x1H7Y3VNtHeSqauQkFeZr4L3O_AEFdu-"
               },
               {
                 "id": "pdf-high-school-grade12oc-biology-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Biology Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12oc-biology-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Biology Textbook chapter 6",
-                "url": ""
+                "fileName": "biology_ch5.pdf",
+                "url": "10Ki1HbjbqiI2sca-oCnMxJDfUKmPyX38"
               }
             ]
           }
@@ -27644,40 +27650,39 @@
             "title": "Business Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-business-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Business Textbook chapter 0",
+                "fileName": "business_ch0.pdf",
+                "url": "1_Wr60wvDI_zZ9DyCvBQ4HD9h8E3vvZgl"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-business-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Business Textbook chapter 1",
-                "url": ""
+                "fileName": "business_ch1.pdf",
+                "url": "1C5N5gjLuiWhmEHzCAKnu8L0DtOzS6L0g"
               },
               {
                 "id": "pdf-high-school-grade12oc-business-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Business Textbook chapter 2",
-                "url": ""
+                "fileName": "business_ch2.pdf",
+                "url": "1ZZuxGHWKlf5ip6jM_69tWK1aa-2J4p1K"
               },
               {
                 "id": "pdf-high-school-grade12oc-business-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Business Textbook chapter 3",
-                "url": ""
+                "fileName": "business_ch3.pdf",
+                "url": "1Jz10yA4St4iU13SjGWdUT5gDOIbzG1Hv"
               },
               {
                 "id": "pdf-high-school-grade12oc-business-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Business Textbook chapter 4",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12oc-business-pdf-chapter-5",
-                "title": "Chapter 5",
-                "subtitle": "Business Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12oc-business-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Business Textbook chapter 6",
-                "url": ""
+                "fileName": "business_ch4.pdf",
+                "url": "178dXrAmNbjAjwvTeXGbaAtzu-juGdmly"
               }
             ]
           }
@@ -27884,52 +27889,88 @@
             "title": "Civics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-civic-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Civics Textbook chapter 0",
+                "fileName": "civic_ch0.pdf",
+                "url": "12HOLZuD0ECOamGxG4shhIMa02F0q4d8N"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Civics Textbook chapter 1",
-                "url": ""
+                "fileName": "civic_ch1.pdf",
+                "url": "1VPN8ITZsdCTcAqREcLVZObOyrBvax47C"
               },
               {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Civics Textbook chapter 2",
-                "url": ""
+                "fileName": "civic_ch2.pdf",
+                "url": "1lfYG6e7SEbl94suNh8PrsEBFdKBjSgF-"
               },
               {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Civics Textbook chapter 3",
-                "url": ""
+                "fileName": "civic_ch3.pdf",
+                "url": "18jdUwbq3KoG1CX3Uyw4jg8k8zKsJ8-Ta"
               },
               {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Civics Textbook chapter 4",
-                "url": ""
+                "fileName": "civic_ch4.pdf",
+                "url": "1L0EI3But4M7cfojm7O2FfDOdAC0CSSVN"
               },
               {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Civics Textbook chapter 5",
-                "url": ""
+                "fileName": "civic_ch5.pdf",
+                "url": "1A8cYMBhHsiJglK9pLmu8JIfJ01JM0Zxh"
               },
               {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Civics Textbook chapter 6",
-                "url": ""
+                "fileName": "civic_ch6.pdf",
+                "url": "1GmCwNHdyWNedZm-nqIasemZMO7ofTz0h"
               },
               {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-7",
                 "title": "Chapter 7",
                 "subtitle": "Civics Textbook chapter 7",
-                "url": ""
+                "fileName": "civic_ch7.pdf",
+                "url": "1bmEVKnXzgBwzo0WFTlSJWoPEwcQfnVue"
               },
               {
                 "id": "pdf-high-school-grade12oc-civic-pdf-chapter-8",
                 "title": "Chapter 8",
                 "subtitle": "Civics Textbook chapter 8",
-                "url": ""
+                "fileName": "civic_ch8.pdf",
+                "url": "1fzv5e-YzvcfbLLHsxyyAgFEsyLo-ksWx"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-civic-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Civics Textbook chapter 9",
+                "fileName": "civic_ch9.pdf",
+                "url": "1z7oES8cDqjVvDVEmUswqPaXbDfNjUhTt"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-civic-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Civics Textbook chapter 10",
+                "fileName": "civic_ch10.pdf",
+                "url": "16EuaYONA_fhQ95f17onkC9xHpq32rZlM"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-civic-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Civics Textbook chapter 11",
+                "fileName": "civic_ch11.pdf",
+                "url": "178F9jjI2bLM8Ze1dfanLwry-dQ6Fd64l"
               }
             ]
           }
@@ -27942,52 +27983,88 @@
             "title": "Civics Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Civics Guidebook chapter 0",
+                "fileName": "z_civic_ch0.pdf",
+                "url": "17kkXIbemcSOjPmIAWYeMpfJXOcUcazdt"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Civics Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_civic_ch1.pdf",
+                "url": "1yWrmITmWOSyrpCNf4Qy-jqpaR4ushMh0"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Civics Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_civic_ch2.pdf",
+                "url": "1AsvXV2r_U5RUEUMVoKlIJCwLYO-G8hQK"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Civics Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_civic_ch3.pdf",
+                "url": "1DG_KnBEKHMdfFoxa1O3gmlkPcXBGWsDC"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Civics Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_civic_ch4.pdf",
+                "url": "1bQITW8hL9CmkQygdQMTfO66D89WPJDss"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Civics Guidebook chapter 5",
-                "url": ""
+                "fileName": "z_civic_ch5.pdf",
+                "url": "17cr7Q1kRB6fTVPjMJbOoU_vMgJK0--y4"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Civics Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_civic_ch6.pdf",
+                "url": "1UV3Lw-rcB9RzA8nLGP_HKnBQAsgvtzfJ"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-7",
                 "title": "Chapter 7",
                 "subtitle": "Civics Guidebook chapter 7",
-                "url": ""
+                "fileName": "z_civic_ch7.pdf",
+                "url": "1wfX2v-JkZVvu5vTn7254FonCXFkn33sD"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-8",
                 "title": "Chapter 8",
                 "subtitle": "Civics Guidebook chapter 8",
-                "url": ""
+                "fileName": "z_civic_ch8.pdf",
+                "url": "1Ua_ZQkM4qJI_S-IHFoZ5QmZQ_0PVNBYF"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Civics Guidebook chapter 9",
+                "fileName": "z_civic_ch9.pdf",
+                "url": "1pT6TsrYYXtpGfYd9vHq0t6HVrC-KT3RB"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Civics Guidebook chapter 10",
+                "fileName": "z_civic_ch10.pdf",
+                "url": "1HtlMTdCwMkQ3uBCjvPIaRYYAcZjED6A8"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-civic-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Civics Guidebook chapter 11",
+                "fileName": "z_civic_ch11.pdf",
+                "url": "1KjlCwr7u0ZMZEEHQ884H6dolsYG_-Q7T"
               }
             ]
           }
@@ -28510,40 +28587,46 @@
             "title": "Geography Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-geography-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Geography Textbook chapter 0",
+                "fileName": "geography_ch0.pdf",
+                "url": "1gjjoDXKHQJxlCTIfkVEX7puoK2CYIZNv"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-geography-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Geography Textbook chapter 1",
-                "url": ""
+                "fileName": "geography_ch1.pdf",
+                "url": "1WnHBDSKTy6OyDq18P4uQaKOuYoffXsWw"
               },
               {
                 "id": "pdf-high-school-grade12oc-geography-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Geography Textbook chapter 2",
-                "url": ""
+                "fileName": "geography_ch2.pdf",
+                "url": "1O8vFdKCTeVbm3FFkjJOdgbJ7hLAuBe-Y"
               },
               {
                 "id": "pdf-high-school-grade12oc-geography-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Geography Textbook chapter 3",
-                "url": ""
+                "fileName": "geography_ch3.pdf",
+                "url": "1Jnxwr_Jn2qzid80rD6AoqSZa7aMPew9d"
               },
               {
                 "id": "pdf-high-school-grade12oc-geography-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Geography Textbook chapter 4",
-                "url": ""
+                "fileName": "geography_ch4.pdf",
+                "url": "1_xqSviIaYdsaC1z51a21nCifBerNKtp_"
               },
               {
                 "id": "pdf-high-school-grade12oc-geography-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Geography Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12oc-geography-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "Geography Textbook chapter 6",
-                "url": ""
+                "fileName": "geography_ch5.pdf",
+                "url": "1DliRV0g503aqep-EBASAYogSjOULVNea"
               }
             ]
           }
@@ -28686,40 +28769,39 @@
             "title": "ICT Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-ict-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "ICT Textbook chapter 0",
+                "fileName": "ict_ch0.pdf",
+                "url": "1uZwgxvur6Z9f8EhjphpWbFlr7p1hO4a6"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-ict-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "ICT Textbook chapter 1",
-                "url": ""
+                "fileName": "ict_ch1.pdf",
+                "url": "1PS8-stggXMBTSdlfJkjIXI84jgJOf2vL"
               },
               {
                 "id": "pdf-high-school-grade12oc-ict-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "ICT Textbook chapter 2",
-                "url": ""
+                "fileName": "ict_ch2.pdf",
+                "url": "1tZoDRgShzhcdki51YNbDWzgDPjcmSc6O"
               },
               {
                 "id": "pdf-high-school-grade12oc-ict-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "ICT Textbook chapter 3",
-                "url": ""
+                "fileName": "ict_ch3.pdf",
+                "url": "1dP6GXw74c9ICp0RfYV4T7UyioOAAxKm5"
               },
               {
                 "id": "pdf-high-school-grade12oc-ict-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "ICT Textbook chapter 4",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12oc-ict-pdf-chapter-5",
-                "title": "Chapter 5",
-                "subtitle": "ICT Textbook chapter 5",
-                "url": ""
-              },
-              {
-                "id": "pdf-high-school-grade12oc-ict-pdf-chapter-6",
-                "title": "Chapter 6",
-                "subtitle": "ICT Textbook chapter 6",
-                "url": ""
+                "fileName": "ict_ch4.pdf",
+                "url": "1FBM1Q21WZ2ZER3AVWDI3J3_0l72NyQgb"
               }
             ]
           }
@@ -29137,40 +29219,67 @@
             "title": "Physics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-physics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Textbook chapter 0",
+                "fileName": "physics_ch0.pdf",
+                "url": "15DGg2vIoLYlHQb9RkSx0Dnyuxvpow3dH"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-physics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Textbook chapter 1",
-                "url": ""
+                "fileName": "physics_ch1.pdf",
+                "url": "1kuEXcKCVg7jABVuRjQW0WsZ3cyeS0gZe"
               },
               {
                 "id": "pdf-high-school-grade12oc-physics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Textbook chapter 2",
-                "url": ""
+                "fileName": "physics_ch2.pdf",
+                "url": "1UEx8EDW2QQcURkIvzHkxNNBzUSieFcij"
               },
               {
                 "id": "pdf-high-school-grade12oc-physics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Textbook chapter 3",
-                "url": ""
+                "fileName": "physics_ch3.pdf",
+                "url": "1T_6tzJzPfYTBy_5JPYSzxDBejocKY-eL"
               },
               {
                 "id": "pdf-high-school-grade12oc-physics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Textbook chapter 4",
-                "url": ""
+                "fileName": "physics_ch4.pdf",
+                "url": "1s8ERmROeSUdW9xBOcAVYb2zSr0JfhC7o"
               },
               {
                 "id": "pdf-high-school-grade12oc-physics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Physics Textbook chapter 5",
-                "url": ""
+                "fileName": "physics_ch5.pdf",
+                "url": "1wGBxDcXko8gP2sBvjjTrZwxkOjS7QNvk"
               },
               {
                 "id": "pdf-high-school-grade12oc-physics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Physics Textbook chapter 6",
-                "url": ""
+                "fileName": "physics_ch6.pdf",
+                "url": "1fy1nPrrmb_EsD5caeOqyBDKhB8iXUGHO"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-physics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Physics Textbook chapter 7",
+                "fileName": "physics_ch7.pdf",
+                "url": "1tAxaBjXEK-urYdI8KssWInT26WtKePcp"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-physics-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Physics Textbook chapter 8",
+                "fileName": "physics_ch8.pdf",
+                "url": "1CJ-ZFmi5_WQVuAWWec3h6sQwD7WlchuD"
               }
             ]
           }
@@ -29183,40 +29292,67 @@
             "title": "Physics Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Physics Guidebook chapter 0",
+                "fileName": "z_physics_ch0.pdf",
+                "url": "1BmXW9CtlI-nM4XJ3FlIBXHp5Y8_L7vmV"
+              },
+              {
                 "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Physics Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_physics_ch1.pdf",
+                "url": "17P_47eY1TBGXE2frp3iZCJitc1oaJ2Ty"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Physics Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_physics_ch2.pdf",
+                "url": "1f4eyP_yLsjHrpC2BaFnSb7-LOEuvmt96"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Physics Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_physics_ch3.pdf",
+                "url": "1BHzIwA6HejJDhC2YCfI-c9CMMUwH2GFx"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Physics Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_physics_ch4.pdf",
+                "url": "1auDowKHtbACn0dZDuogtwwcNc_bpLW38"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Physics Guidebook chapter 5",
-                "url": ""
+                "fileName": "z_physics_ch5.pdf",
+                "url": "1TCZKuHOQu8G-zpN-2lMzQKrDlvnb4dFr"
               },
               {
                 "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Physics Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_physics_ch6.pdf",
+                "url": "1b3qtCHDRaDVP52FhSKEWsoGcFS1hiU5s"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Physics Guidebook chapter 7",
+                "fileName": "z_physics_ch7.pdf",
+                "url": "10Ykv7shj-LyJIhDhz0jyIzcEoilyNCCg"
+              },
+              {
+                "id": "pdf-high-school-grade12oc-z-physics-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Physics Guidebook chapter 8",
+                "fileName": "z_physics_ch8.pdf",
+                "url": "14J9MGNqzvYuxh9X1Ic0rXNXbPK0EhtPZ"
               }
             ]
           }

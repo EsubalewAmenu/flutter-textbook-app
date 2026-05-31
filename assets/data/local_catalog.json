@@ -21994,40 +21994,74 @@
             "title": "Afaan Oromo Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Afaan Oromo Textbook chapter 0",
+                "fileName": "oromifa_ch0.pdf",
+                "url": "1_kfJHaCJ0tINzzaKYQt2prMjS8GM-ie7"
+              },
+              {
                 "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Afaan Oromo Textbook chapter 1",
-                "url": ""
+                "fileName": "oromifa_ch1.pdf",
+                "url": "1J1q3zDBB_HTwDRNzPbbzVpCzCUFZZlZC"
               },
               {
                 "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Afaan Oromo Textbook chapter 2",
-                "url": ""
+                "fileName": "oromifa_ch2.pdf",
+                "url": "1akywSd5YMbEbh8EskiPwf1MZ_kJUCP9K"
               },
               {
                 "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Afaan Oromo Textbook chapter 3",
-                "url": ""
+                "fileName": "oromifa_ch3.pdf",
+                "url": "14oOnxo2cbXLWcRn9W1kVY5KsLbnONPYl"
               },
               {
                 "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Afaan Oromo Textbook chapter 4",
-                "url": ""
+                "fileName": "oromifa_ch4.pdf",
+                "url": "1uqsjF_Z3Uft3OHUOlgVQN3vNUmtDRY9P"
               },
               {
                 "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Afaan Oromo Textbook chapter 5",
-                "url": ""
+                "fileName": "oromifa_ch5.pdf",
+                "url": "1Yz0AtxzmYX7P-YD2N9fizCUegnREwuVa"
               },
               {
                 "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Afaan Oromo Textbook chapter 6",
-                "url": ""
+                "fileName": "oromifa_ch6.pdf",
+                "url": "1mWok_WsmBOe97lqeaTS9jo78dRD9Bihv"
+              },
+              {
+                "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Afaan Oromo Textbook chapter 7",
+                "fileName": "oromifa_ch7.pdf",
+                "url": "1HIa167UwmE5m5O2E36OSGmboe0c7nwr0"
+              },
+              {
+                "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Afaan Oromo Textbook chapter 8",
+                "fileName": "oromifa_ch8.pdf",
+                "url": "1yq3G7pJmARoH5Te0TFh6t9pzkm4oPemG"
+              },
+              {
+                "id": "pdf-high-school-grade9nc-oromifa-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Afaan Oromo Textbook chapter 9",
+                "fileName": "oromifa_ch9.pdf",
+                "url": "1DIhIMgI85TEstZoFIbvY-4517kpH_pSY"
               }
             ]
           }
@@ -22090,40 +22124,74 @@
             "title": "Amharic Oromifa Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Amharic Oromifa Textbook chapter 0",
+                "fileName": "amharic_oromifa_ch0.pdf",
+                "url": "13PmRKPGRfo4_BkPplCY7D49VOWMZ99fs"
+              },
+              {
                 "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Amharic Oromifa Textbook chapter 1",
-                "url": ""
+                "fileName": "amharic_oromifa_ch1.pdf",
+                "url": "1fEvbMZAGUOcvDfmXEdosYTFRCyV7kYEn"
               },
               {
                 "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Amharic Oromifa Textbook chapter 2",
-                "url": ""
+                "fileName": "amharic_oromifa_ch2.pdf",
+                "url": "156ReeOCcybf4cGnVEjB0ekcfGC8hPl5L"
               },
               {
                 "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Amharic Oromifa Textbook chapter 3",
-                "url": ""
+                "fileName": "amharic_oromifa_ch3.pdf",
+                "url": "1ki6wkVnUOURhFYivVXwx4lD5DnNCgI3c"
               },
               {
                 "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Amharic Oromifa Textbook chapter 4",
-                "url": ""
+                "fileName": "amharic_oromifa_ch4.pdf",
+                "url": "1iT6BdbeP-_aHUc2uQmbMrIixFLZCfLew"
               },
               {
                 "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Amharic Oromifa Textbook chapter 5",
-                "url": ""
+                "fileName": "amharic_oromifa_ch5.pdf",
+                "url": "1_lBvSrruXNCcrpxYpQ7Bx2pZOvz_Uo4n"
               },
               {
                 "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Amharic Oromifa Textbook chapter 6",
-                "url": ""
+                "fileName": "amharic_oromifa_ch6.pdf",
+                "url": "1d7odWN6FpN1rkKgFILSLpSa6dJ3qQHcS"
+              },
+              {
+                "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Amharic Oromifa Textbook chapter 7",
+                "fileName": "amharic_oromifa_ch7.pdf",
+                "url": "1IUyrtFaI3JLxrRw8DEu1BAEB2Q1zMccX"
+              },
+              {
+                "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Amharic Oromifa Textbook chapter 8",
+                "fileName": "amharic_oromifa_ch8.pdf",
+                "url": "1mzcA7a3c4rTeNDIQtLPDwbT6fR9npeCb"
+              },
+              {
+                "id": "pdf-high-school-grade9nc-amharic-oromifa-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Amharic Oromifa Textbook chapter 9",
+                "fileName": "amharic_oromifa_ch9.pdf",
+                "url": "1Hgy7JgRCeGmnYSYvlAwsF95jgRcHElJX"
               }
             ]
           }

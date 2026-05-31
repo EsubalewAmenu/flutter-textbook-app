@@ -30560,40 +30560,130 @@
             "title": "Afaan Oromo Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Afaan Oromo Textbook chapter 0",
+                "fileName": "oromo_ch0.pdf",
+                "url": "1GU2ArFsdvmB-7a1X8kWQKJw2KDUeaPlT"
+              },
+              {
                 "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Afaan Oromo Textbook chapter 1",
-                "url": ""
+                "fileName": "oromo_ch1.pdf",
+                "url": "154ga_lDEw2IJ6MZnH-vy3LQgoN7ZCv1o"
               },
               {
                 "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Afaan Oromo Textbook chapter 2",
-                "url": ""
+                "fileName": "oromo_ch2.pdf",
+                "url": "15WqH--IRFs2V1FFdcSR0h9j08oj68V4W"
               },
               {
                 "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Afaan Oromo Textbook chapter 3",
-                "url": ""
+                "fileName": "oromo_ch3.pdf",
+                "url": "1H7EG3goSMD3YwMbFZBWuGNnQp16u9MjG"
               },
               {
                 "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Afaan Oromo Textbook chapter 4",
-                "url": ""
+                "fileName": "oromo_ch4.pdf",
+                "url": "1CY6clr7BZKOpqTWUe-dThbj8hD2gvgPD"
               },
               {
                 "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Afaan Oromo Textbook chapter 5",
-                "url": ""
+                "fileName": "oromo_ch5.pdf",
+                "url": "1YMREMY2z5ISve9hmrGzhJP74TbHnuBL-"
               },
               {
                 "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Afaan Oromo Textbook chapter 6",
-                "url": ""
+                "fileName": "oromo_ch6.pdf",
+                "url": "1tVwQ5cY2o6KRuWWV89jZ9-JfSiv-LFdM"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Afaan Oromo Textbook chapter 7",
+                "fileName": "oromo_ch7.pdf",
+                "url": "1He1kJVZxyiQ551mzy5NyVLMeVHM2HSLf"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Afaan Oromo Textbook chapter 8",
+                "fileName": "oromo_ch8.pdf",
+                "url": "1-YYDscH0eBZo7L4uxzLBvWdNXnzV_U3O"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Afaan Oromo Textbook chapter 9",
+                "fileName": "oromo_ch9.pdf",
+                "url": "1aiNxX3TAadFvKOAy8roEkZBY4WWUbX3f"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Afaan Oromo Textbook chapter 10",
+                "fileName": "oromo_ch10.pdf",
+                "url": "1i414eBbe2hXiZNh58s8uTc2vUC_J--3g"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Afaan Oromo Textbook chapter 11",
+                "fileName": "oromo_ch11.pdf",
+                "url": "1qoRTlCIQAcOOcSnPeD0UHQne5hSOcgiJ"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Afaan Oromo Textbook chapter 12",
+                "fileName": "oromo_ch12.pdf",
+                "url": "1cV1cUwLT74VB_fPECqUMhVuNpH35Qtlp"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Afaan Oromo Textbook chapter 13",
+                "fileName": "oromo_ch13.pdf",
+                "url": "1NGqzlWrMyPFDxKctyRH9kxGlaWfgK4bj"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Afaan Oromo Textbook chapter 14",
+                "fileName": "oromo_ch14.pdf",
+                "url": "1wVVng1ssBhMOlxJ9D7XyMM5HoPE9FFs1"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Afaan Oromo Textbook chapter 15",
+                "fileName": "oromo_ch15.pdf",
+                "url": "1wgd2RVmjlVp1nc3lPPlS9mvv0dSdZvxu"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Afaan Oromo Textbook chapter 16",
+                "fileName": "oromo_ch16.pdf",
+                "url": "1tJBh0IBONizNPvz58XvZgIYKTWGdAQ8d"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-oromo-pdf-chapter-17",
+                "title": "Chapter 17",
+                "subtitle": "Afaan Oromo Textbook chapter 17",
+                "fileName": "oromo_ch17.pdf",
+                "url": "1uR6cLq6KdxVXFm7NoY25J4A1i0BPcllO"
               }
             ]
           }
@@ -30606,40 +30696,130 @@
             "title": "Afaan Oromo Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Afaan Oromo Guidebook chapter 0",
+                "fileName": "z_oromo_ch0.pdf",
+                "url": "1959rB48hoaIZFERaykB0VCVAIFkKiiRC"
+              },
+              {
                 "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Afaan Oromo Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_oromo_ch1.pdf",
+                "url": "1HHKYruvwyAW89xnKRcIwrFIx3PQ-qo5A"
               },
               {
                 "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Afaan Oromo Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_oromo_ch2.pdf",
+                "url": "1u0J_1niEGkUXwsgLoJflIZqRYIaRgGX4"
               },
               {
                 "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Afaan Oromo Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_oromo_ch3.pdf",
+                "url": "1XGAp99tUjbhlXimFo7qHZ_OA2cVjVtPy"
               },
               {
                 "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Afaan Oromo Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_oromo_ch4.pdf",
+                "url": "1gmbqPwkuTceX4TWhDNh8n0eq4nui-DKf"
               },
               {
                 "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Afaan Oromo Guidebook chapter 5",
-                "url": ""
+                "fileName": "z_oromo_ch5.pdf",
+                "url": "1Hoi66qyEmUn7aTlN6nm70an3C0heYYlw"
               },
               {
                 "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Afaan Oromo Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_oromo_ch6.pdf",
+                "url": "1k_aUZLovIZ4GLvTNclsLy7omNuXGuNto"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Afaan Oromo Guidebook chapter 7",
+                "fileName": "z_oromo_ch7.pdf",
+                "url": "1yhswqqAF2J1L764Mrc-sGx-GTgkLB7e1"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Afaan Oromo Guidebook chapter 8",
+                "fileName": "z_oromo_ch8.pdf",
+                "url": "1VPuVE_f1ZsmIxF2ZlIqfSW5yJxgFlLiB"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Afaan Oromo Guidebook chapter 9",
+                "fileName": "z_oromo_ch9.pdf",
+                "url": "1c5b-YDK0wmHfVy7w3HIh11ufVaIhVRws"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Afaan Oromo Guidebook chapter 10",
+                "fileName": "z_oromo_ch10.pdf",
+                "url": "1OxSybcGN7j-Kpp6gfPWnLMpmyjy0bwO_"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Afaan Oromo Guidebook chapter 11",
+                "fileName": "z_oromo_ch11.pdf",
+                "url": "1-0g89tmiyO53wqT64v5Z2IGoTYiMCPzC"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Afaan Oromo Guidebook chapter 12",
+                "fileName": "z_oromo_ch12.pdf",
+                "url": "1vlY9GUB9qyDnYJhizFYePqAF2myECDVO"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Afaan Oromo Guidebook chapter 13",
+                "fileName": "z_oromo_ch13.pdf",
+                "url": "1QQMDGPOl1KpM7MzfigEvH9vCzhsZ18in"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Afaan Oromo Guidebook chapter 14",
+                "fileName": "z_oromo_ch14.pdf",
+                "url": "1uZ8SR3QI1oeOFrLIPPMD5Fwsw_5PYp-x"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Afaan Oromo Guidebook chapter 15",
+                "fileName": "z_oromo_ch15.pdf",
+                "url": "1okkFdV_OBVqlIZpI2QECTvu5MNe_e8TA"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Afaan Oromo Guidebook chapter 16",
+                "fileName": "z_oromo_ch16.pdf",
+                "url": "1qF6eGMiuA8zaGNb5ohPsDoYT0kMRGuhO"
+              },
+              {
+                "id": "pdf-high-school-grade11oc-z-oromo-pdf-chapter-17",
+                "title": "Chapter 17",
+                "subtitle": "Afaan Oromo Guidebook chapter 17",
+                "fileName": "z_oromo_ch17.pdf",
+                "url": "1KK5ht8ftLeT3fUHNderM7KSpQw81adou"
               }
             ]
           }
@@ -30654,40 +30834,123 @@
             "title": "Agriculture Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Agriculture Textbook chapter 0",
+                "fileName": "agriculture_ch0.pdf",
+                "url": "19svQnVC7DrYgOBpF98cH78DS77KL7Bhy"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Agriculture Textbook chapter 1",
-                "url": ""
+                "fileName": "agriculture_ch1.pdf",
+                "url": "1P5oHmVD-K9GTLc1Un8VCIHxyNNRKfHq2"
               },
               {
                 "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Agriculture Textbook chapter 2",
-                "url": ""
+                "fileName": "agriculture_ch2.pdf",
+                "url": "1DaJPNelr3RJhRSK_EtJlSbcvEC06mYlK"
               },
               {
                 "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Agriculture Textbook chapter 3",
-                "url": ""
+                "fileName": "agriculture_ch3.pdf",
+                "url": "1Wd0crzrw5HfN0Fv0uEvJCjIPF3b2fAvj"
               },
               {
                 "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Agriculture Textbook chapter 4",
-                "url": ""
+                "fileName": "agriculture_ch4.pdf",
+                "url": "1_7gkhXkBFZb2jyHzrkfZYvT_XZgC3R7M"
               },
               {
                 "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Agriculture Textbook chapter 5",
-                "url": ""
+                "fileName": "agriculture_ch5.pdf",
+                "url": "1REpO_oq7qqzf8ue41B6ki0zRO6PtXQ2o"
               },
               {
                 "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Agriculture Textbook chapter 6",
-                "url": ""
+                "fileName": "agriculture_ch6.pdf",
+                "url": "1Ffh8ZR0v9xoujs7_-w3Fn6fHwmpefphk"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Agriculture Textbook chapter 7",
+                "fileName": "agriculture_ch7.pdf",
+                "url": "1fIxvK-dy2wkUNKgF45ATNukKtr7iadfJ"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Agriculture Textbook chapter 8",
+                "fileName": "agriculture_ch8.pdf",
+                "url": "1cgwk1HI8XQzBPkIO8eeTv2FACH68d8eo"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Agriculture Textbook chapter 9",
+                "fileName": "agriculture_ch9.pdf",
+                "url": "18t4GFJHDNxgjWJdW-_LSNfu5XFH6Td9w"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Agriculture Textbook chapter 10",
+                "fileName": "agriculture_ch10.pdf",
+                "url": "1hBqooz7k8609fxJSCzFdCdHhNt0psDuW"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Agriculture Textbook chapter 11",
+                "fileName": "agriculture_ch11.pdf",
+                "url": "1JMa3HH_98FlR-Xml5Oyy1HOPYXHU_m0g"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Agriculture Textbook chapter 12",
+                "fileName": "agriculture_ch12.pdf",
+                "url": "1y1Ow-L0L_pmSewbtzrQ5vON5EkCKE0zQ"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Agriculture Textbook chapter 13",
+                "fileName": "agriculture_ch13.pdf",
+                "url": "1H4SaQpmmt5t1QwKaYx5XS5frb_Sy_yYF"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Agriculture Textbook chapter 14",
+                "fileName": "agriculture_ch14.pdf",
+                "url": "1jbspg0mlFXUsh51lcbbbWKpoWT_Tz63N"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Agriculture Textbook chapter 15",
+                "fileName": "agriculture_ch15.pdf",
+                "url": "1jdOxpIH9PvWtuUtCZc7KbYYq4vbw0uRo"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-agriculture-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Agriculture Textbook chapter 16",
+                "fileName": "agriculture_ch16.pdf",
+                "url": "1zqsjM36YKpd1_xPXoClctcBj0l2wn7nO"
               }
             ]
           }
@@ -30700,40 +30963,123 @@
             "title": "Agriculture Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Agriculture Guidebook chapter 0",
+                "fileName": "z_agriculture_ch0.pdf",
+                "url": "1Ul8J8Z0MGhBi0Xpb9sZaclinbJosZF2R"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Agriculture Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_agriculture_ch1.pdf",
+                "url": "1fw2ST3CBpqSKhnWdVgVbt9B9r8dq3BcL"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Agriculture Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_agriculture_ch2.pdf",
+                "url": "17bgAzXyxgKpBaZsjwedyvwqhAqIDVRl1"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Agriculture Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_agriculture_ch3.pdf",
+                "url": "1KViY3eJx0mADilIxqOLMFZyxV9nWhw-y"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Agriculture Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_agriculture_ch4.pdf",
+                "url": "13Eaki27wC1lYae4cQj2mVPKUn1OF_X-k"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Agriculture Guidebook chapter 5",
-                "url": ""
+                "fileName": "z_agriculture_ch5.pdf",
+                "url": "1SpvHMlQWAkhZNJexXRk2FgC5MH6LyOBH"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Agriculture Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_agriculture_ch6.pdf",
+                "url": "1FwQNPPRn2hiUpq2rCxOt2ttMF8Si6wHQ"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Agriculture Guidebook chapter 7",
+                "fileName": "z_agriculture_ch7.pdf",
+                "url": "1dFT683Fxy6BIar0MYUyCbmUXLVlwbw8f"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Agriculture Guidebook chapter 8",
+                "fileName": "z_agriculture_ch8.pdf",
+                "url": "1PjzFzDOJbK0hwuGivwjqlB3ApI9yb4Io"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-9",
+                "title": "Chapter 9",
+                "subtitle": "Agriculture Guidebook chapter 9",
+                "fileName": "z_agriculture_ch9.pdf",
+                "url": "1xAhsbi7PsglWyQHZCCwcQlpqLe_u4sWA"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-10",
+                "title": "Chapter 10",
+                "subtitle": "Agriculture Guidebook chapter 10",
+                "fileName": "z_agriculture_ch10.pdf",
+                "url": "1sY3RJDQNnaKdZNt5bB6deGSRRqYsCSUx"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-11",
+                "title": "Chapter 11",
+                "subtitle": "Agriculture Guidebook chapter 11",
+                "fileName": "z_agriculture_ch11.pdf",
+                "url": "1siiO3CbKkkZ-FdJFxufCAdVSaBiI9Gzv"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-12",
+                "title": "Chapter 12",
+                "subtitle": "Agriculture Guidebook chapter 12",
+                "fileName": "z_agriculture_ch12.pdf",
+                "url": "1mRPVf5Gg11issEpZrsShnuoDirZIHR4E"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-13",
+                "title": "Chapter 13",
+                "subtitle": "Agriculture Guidebook chapter 13",
+                "fileName": "z_agriculture_ch13.pdf",
+                "url": "1EvyKOehr2ISprU6evHaEFhvWr07vInvq"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-14",
+                "title": "Chapter 14",
+                "subtitle": "Agriculture Guidebook chapter 14",
+                "fileName": "z_agriculture_ch14.pdf",
+                "url": "13-Hv_T6CcS21IzpEfbSUpb1p72Lvvpu5"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-15",
+                "title": "Chapter 15",
+                "subtitle": "Agriculture Guidebook chapter 15",
+                "fileName": "z_agriculture_ch15.pdf",
+                "url": "1lK8KwpHJkFssd7lAXP3b7A0CDvtDJRTM"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-agriculture-pdf-chapter-16",
+                "title": "Chapter 16",
+                "subtitle": "Agriculture Guidebook chapter 16",
+                "fileName": "z_agriculture_ch16.pdf",
+                "url": "1vS45pyVZWqVeNSwBfZK4nRWIlffcjJZg"
               }
             ]
           }
@@ -31463,57 +31809,57 @@
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-0",
                 "title": "Chapter 0",
                 "subtitle": "Economics Textbook chapter 0",
-                "url": "1S_SML-mLezv1grZTDn_l9z_D37dOEYJm",
-                "fileName": "economics_ch0.pdf"
+                "fileName": "economics_ch0.pdf",
+                "url": "1eev2ZYFJh4DoM35sbPB2OQScqjuIGl_9"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Economics Textbook chapter 1",
-                "url": "1lD_hsUYyX5Hz_vq-hbBVsqCM36b9MfVd",
-                "fileName": "economics_ch1.pdf"
+                "fileName": "economics_ch1.pdf",
+                "url": "1WkIcwbS_0GgGwMsaF8ExQ16bpmXcOfvv"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Economics Textbook chapter 2",
-                "url": "1aLmZ4W7Ded1x4qsfLU4GVIHVF6dEZdto",
-                "fileName": "economics_ch2.pdf"
+                "fileName": "economics_ch2.pdf",
+                "url": "1cD9cu_F5hNNI_DTJoRvUfsai5s5YiXwh"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Economics Textbook chapter 3",
-                "url": "1XzhTXP8y8GYZFGJoA_QL_l_R9GZa91-H",
-                "fileName": "economics_ch3.pdf"
+                "fileName": "economics_ch3.pdf",
+                "url": "14EHvhv7HlJbmToBuujzkUg7oiqkULneH"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Economics Textbook chapter 4",
-                "url": "1LjHaEZKOtDFbU2MRzWGi5Lrq34cta9yI",
-                "fileName": "economics_ch4.pdf"
+                "fileName": "economics_ch4.pdf",
+                "url": "1FcKcsLURqvBWOv8V7PC9xr8pDc-NLTts"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Economics Textbook chapter 5",
-                "url": "1KoKXmuthJqOiWcDjfIk55qegzENdFEBR",
-                "fileName": "economics_ch5.pdf"
+                "fileName": "economics_ch5.pdf",
+                "url": "1c8CCd1pXipxF3lJz2sqwD8pxSHzWxxTu"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Economics Textbook chapter 6",
-                "url": "1F70YU9irG-xoKiqX7RiOcd4SAd727oQz",
-                "fileName": "economics_ch6.pdf"
+                "fileName": "economics_ch6.pdf",
+                "url": "1qk4lcDXDrzpfchr2o_GaO_mg_oyKVayX"
               },
               {
                 "id": "pdf-high-school-grade11nc-economics-pdf-chapter-7",
                 "title": "Chapter 7",
                 "subtitle": "Economics Textbook chapter 7",
-                "url": "1EFzkHNXZNOl4YF83bslnHGLKWK54FZ5u",
-                "fileName": "economics_ch7.pdf"
+                "fileName": "economics_ch7.pdf",
+                "url": "19uKzZmLOt4Zo_MXCzRo4FFXaTx4xkZz0"
               }
             ]
           }
@@ -32812,40 +33158,67 @@
             "title": "Mathematics Textbook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-math-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Mathematics Textbook chapter 0",
+                "fileName": "math_ch0.pdf",
+                "url": "1nz_-5269vTLbOB3NwnLW9uQ3W1hK238u"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-math-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Mathematics Textbook chapter 1",
-                "url": ""
+                "fileName": "math_ch1.pdf",
+                "url": "1gpNA_mba6pZqdI6POHgqF51q5vl4rzcR"
               },
               {
                 "id": "pdf-high-school-grade11nc-math-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Mathematics Textbook chapter 2",
-                "url": ""
+                "fileName": "math_ch2.pdf",
+                "url": "1VFXWm7nwHzzoWEoZHeZMQsGLBq2F9iCD"
               },
               {
                 "id": "pdf-high-school-grade11nc-math-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Mathematics Textbook chapter 3",
-                "url": ""
+                "fileName": "math_ch3.pdf",
+                "url": "1dnucIwP17CbunM04KdUoU3_f-YUueFty"
               },
               {
                 "id": "pdf-high-school-grade11nc-math-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Mathematics Textbook chapter 4",
-                "url": ""
+                "fileName": "math_ch4.pdf",
+                "url": "1RJsP8V5iRdmkbWT96S4OCWM4jfVNS_NX"
               },
               {
                 "id": "pdf-high-school-grade11nc-math-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Mathematics Textbook chapter 5",
-                "url": ""
+                "fileName": "math_ch5.pdf",
+                "url": "1ul0OEdofxVfSFlU63WoJpDOOPSZTkn79"
               },
               {
                 "id": "pdf-high-school-grade11nc-math-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Mathematics Textbook chapter 6",
-                "url": ""
+                "fileName": "math_ch6.pdf",
+                "url": "1s5N9HRGQxqGTscwa-SWiRIGk4vO2ciMc"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-math-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Mathematics Textbook chapter 7",
+                "fileName": "math_ch7.pdf",
+                "url": "1c9FFeKEKzTXhNJbPHQSktdCS-7XlOiM0"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-math-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Mathematics Textbook chapter 8",
+                "fileName": "math_ch8.pdf",
+                "url": "1LSR7NjlDEKrmXceEZ4My7HsGeheqc7Jc"
               }
             ]
           }
@@ -32858,40 +33231,67 @@
             "title": "Mathematics Guidebook",
             "chapters": [
               {
+                "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-0",
+                "title": "Chapter 0",
+                "subtitle": "Mathematics Guidebook chapter 0",
+                "fileName": "z_math_ch0.pdf",
+                "url": "1KpBvCIgTaFYFST6-ArZWzwwYI2gTmDJJ"
+              },
+              {
                 "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-1",
                 "title": "Chapter 1",
                 "subtitle": "Mathematics Guidebook chapter 1",
-                "url": ""
+                "fileName": "z_math_ch1.pdf",
+                "url": "1hwChx1sWGQhhHn3kFMx29ec6Y4vqciMM"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-2",
                 "title": "Chapter 2",
                 "subtitle": "Mathematics Guidebook chapter 2",
-                "url": ""
+                "fileName": "z_math_ch2.pdf",
+                "url": "1-flqxpSN7YcPAHdoPOIWekKLpWp8GTnh"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-3",
                 "title": "Chapter 3",
                 "subtitle": "Mathematics Guidebook chapter 3",
-                "url": ""
+                "fileName": "z_math_ch3.pdf",
+                "url": "1XnHnDc-c4TQMp03wFJpDjuOakAlD9h7u"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-4",
                 "title": "Chapter 4",
                 "subtitle": "Mathematics Guidebook chapter 4",
-                "url": ""
+                "fileName": "z_math_ch4.pdf",
+                "url": "1mj-CxdLwXjr08VqGJPngkRu2gkQ6bGV3"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-5",
                 "title": "Chapter 5",
                 "subtitle": "Mathematics Guidebook chapter 5",
-                "url": ""
+                "fileName": "z_math_ch5.pdf",
+                "url": "10PWSeFOhUaOWqVMgOcx1NRh_2_xnDsd6"
               },
               {
                 "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-6",
                 "title": "Chapter 6",
                 "subtitle": "Mathematics Guidebook chapter 6",
-                "url": ""
+                "fileName": "z_math_ch6.pdf",
+                "url": "1CgsKCqoUk_AoxIu4IWWMqtTBfIgYKo_J"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-7",
+                "title": "Chapter 7",
+                "subtitle": "Mathematics Guidebook chapter 7",
+                "fileName": "z_math_ch7.pdf",
+                "url": "109eZpjskAIHZqw0QncFqhD6CZwZa4CUT"
+              },
+              {
+                "id": "pdf-high-school-grade11nc-z-math-pdf-chapter-8",
+                "title": "Chapter 8",
+                "subtitle": "Mathematics Guidebook chapter 8",
+                "fileName": "z_math_ch8.pdf",
+                "url": "1t9fu_G9Qsbra4ha96aMMWVhI9fds1pxm"
               }
             ]
           }

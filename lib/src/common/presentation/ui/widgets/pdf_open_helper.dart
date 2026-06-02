@@ -24,6 +24,7 @@ Future<void> openPdfForReading({
       builder: (_) => PdfReaderScreen(
         filePath: pdfPath,
         title: title,
+        storageKey: originalFileName.isNotEmpty ? originalFileName : title,
       ),
     ),
   );

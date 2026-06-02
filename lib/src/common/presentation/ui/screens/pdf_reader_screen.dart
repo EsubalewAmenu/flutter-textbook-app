@@ -35,12 +35,15 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
 
   final Map<String, Future<_RenderedPage>> _pageCache = {};
   final Map<int, List<_HighlightStroke>> _highlights = {};
-  final PageController _pageController = PageController();
+  PageController? _pageController;
 
   late final Future<int> _pageCount;
   late final String _highlightStorageKey;
+  late final String _readingPositionKey;
 
   int _currentPage = 0;
+  int _initialPage = 0;
+  bool _readerReady = false;
   bool _highlightMode = false;
   Color _highlightColor = _highlightColors.first;
   _HighlightStroke? _activeStroke;
@@ -51,17 +54,37 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     _highlightStorageKey = 'reader_marks:${base64Url.encode(
       utf8.encode(widget.storageKey),
     )}';
+    _readingPositionKey = 'reader_position:${base64Url.encode(
+      utf8.encode(widget.storageKey),
+    )}';
     _pageCount = _channel.invokeMethod<int>(
       'pageCount',
       {'path': widget.filePath},
     ).then((count) => count ?? 0);
+    unawaited(_loadReadingPosition());
     unawaited(_loadHighlights());
   }
 
   @override
   void dispose() {
-    _pageController.dispose();
+    _pageController?.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadReadingPosition() async {
+    final prefs = await SharedPreferences.getInstance();
+    final page = prefs.getInt(_readingPositionKey) ?? 0;
+    if (!mounted) return;
+    setState(() {
+      _initialPage = page;
+      _currentPage = page;
+      _readerReady = true;
+    });
+  }
+
+  Future<void> _saveReadingPosition(int page) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_readingPositionKey, page);
   }
 
   Future<_RenderedPage> _renderPage(int index, int width) {
@@ -260,7 +283,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
 
     if (page == null) return;
     final target = page.clamp(0, pageCount - 1);
-    await _pageController.animateToPage(
+    await _pageController?.animateToPage(
       target,
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
@@ -376,6 +399,19 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     }
 
     final pageCount = snapshot.data!;
+    if (!_readerReady) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final initialPage = _initialPage.clamp(0, pageCount - 1);
+    if (_pageController == null) {
+      _currentPage = initialPage;
+      _pageController = PageController(initialPage: initialPage);
+      if (_initialPage != initialPage) {
+        unawaited(_saveReadingPosition(initialPage));
+      }
+    }
+
     return Stack(
       children: [
         PageView.builder(
@@ -388,6 +424,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
               _currentPage = page;
               _activeStroke = null;
             });
+            unawaited(_saveReadingPosition(page));
           },
           itemCount: pageCount,
           itemBuilder: (context, index) {

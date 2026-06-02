@@ -18,6 +18,12 @@ class BookListItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final title = entry.title?.t?.replaceAll(r'\', '') ?? '';
+    final author = entry.author?.name?.t ?? '';
+    final summary = entry.summary?.t ?? '';
+    final shortSummary =
+        summary.length < 100 ? summary : summary.substring(0, 100);
+
     return InkWell(
       onTap: () => openLibraryEntry(
         context: context,
@@ -62,7 +68,7 @@ class BookListItem extends ConsumerWidget {
                     child: Material(
                       type: MaterialType.transparency,
                       child: Text(
-                        entry.title!.t!.replaceAll(r'\', ''),
+                        title,
                         style: TextStyle(
                           fontSize: 17.0,
                           fontWeight: FontWeight.bold,
@@ -79,7 +85,7 @@ class BookListItem extends ConsumerWidget {
                     child: Material(
                       type: MaterialType.transparency,
                       child: Text(
-                        entry.author!.name!.t!,
+                        author,
                         style: TextStyle(
                           fontSize: 14.0,
                           fontWeight: FontWeight.w800,
@@ -89,16 +95,17 @@ class BookListItem extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 10.0),
-                  Text(
-                    '${entry.summary!.t!.length < 100 ? entry.summary!.t! : entry.summary!.t!.substring(0, 100)}...'
-                        .replaceAll(r'\n', '\n')
-                        .replaceAll(r'\r', '')
-                        .replaceAll(r'\"', '"'),
-                    style: TextStyle(
-                      fontSize: 13.0,
-                      color: context.theme.textTheme.bodySmall!.color,
+                  if (shortSummary.isNotEmpty)
+                    Text(
+                      '$shortSummary...'
+                          .replaceAll(r'\n', '\n')
+                          .replaceAll(r'\r', '')
+                          .replaceAll(r'\"', '"'),
+                      style: TextStyle(
+                        fontSize: 13.0,
+                        color: context.theme.textTheme.bodySmall!.color,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

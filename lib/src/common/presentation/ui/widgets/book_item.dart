@@ -1,7 +1,5 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
-import 'package:flutter_ebook_app/src/features/features.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -27,22 +25,14 @@ class BookItem extends ConsumerWidget {
     return SizedBox(
       width: 150,
       child: InkWell(
-        onTap: () {
-          final bool isLibraryTab =
-              ref.read(currentTabNotifierProvider).isLibraryTab;
-          final route = BookDetailsRoute(
-            entry: entry,
-            imgTag: imgTag,
-            titleTag: titleTag,
-            authorTag: authorTag,
-          );
-
-          if (context.isLargeScreen && isLibraryTab) {
-            context.router.replace(route);
-          } else {
-            context.router.push(route);
-          }
-        },
+        onTap: () => openLibraryEntry(
+          context: context,
+          ref: ref,
+          entry: entry,
+          imgTag: imgTag,
+          titleTag: titleTag,
+          authorTag: authorTag,
+        ),
         child: Column(
           children: <Widget>[
             ClipRRect(

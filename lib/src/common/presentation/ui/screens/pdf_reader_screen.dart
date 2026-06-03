@@ -48,8 +48,8 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
   bool _readerReady = false;
   bool _didRestoreScrollPosition = false;
   bool _deferPageRendering = false;
-  bool _zoomMode = false;
   bool _highlightMode = false;
+  double _zoomScale = 1;
   Color _highlightColor = _highlightColors.first;
   _HighlightStroke? _activeStroke;
 
@@ -99,7 +99,8 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
   }
 
   double _estimatedPageExtent(BuildContext context) {
-    final width = math.max(MediaQuery.sizeOf(context).width - 24, 320.0);
+    final width =
+        math.max(MediaQuery.sizeOf(context).width - 24, 320.0) * _zoomScale;
     return (width / (8.5 / 11)) + 16;
   }
 
@@ -396,6 +397,105 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     await _scrollToPage(context, target);
   }
 
+  Future<void> _showZoomControls() async {
+    final scale = await showDialog<double>(
+      context: context,
+      builder: (dialogContext) {
+        var selectedScale = _zoomScale;
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            final percent = (selectedScale * 100).round();
+            return AlertDialog(
+              title: const Text('Zoom'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '$percent%',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      IconButton(
+                        tooltip: 'Zoom out',
+                        onPressed: selectedScale <= 1
+                            ? null
+                            : () {
+                                setDialogState(() {
+                                  selectedScale =
+                                      (selectedScale - 0.25).clamp(1.0, 3.0);
+                                });
+                              },
+                        icon: const Icon(Icons.remove_rounded),
+                      ),
+                      Expanded(
+                        child: Slider(
+                          value: selectedScale,
+                          min: 1,
+                          max: 3,
+                          divisions: 8,
+                          label: '$percent%',
+                          onChanged: (value) {
+                            setDialogState(() {
+                              selectedScale = value;
+                            });
+                          },
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Zoom in',
+                        onPressed: selectedScale >= 3
+                            ? null
+                            : () {
+                                setDialogState(() {
+                                  selectedScale =
+                                      (selectedScale + 0.25).clamp(1.0, 3.0);
+                                });
+                              },
+                        icon: const Icon(Icons.add_rounded),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('Cancel'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext, 1),
+                  child: const Text('Reset'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext, selectedScale),
+                  child: const Text('Apply'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    if (scale == null) return;
+    final targetPage = _currentPage;
+    setState(() {
+      _zoomScale = scale;
+      if (_zoomScale > 1) {
+        _highlightMode = false;
+        _activeStroke = null;
+      }
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(_scrollToPage(context, targetPage, animate: false));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<int>(
@@ -419,21 +519,11 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
                 ),
               if (pageCount > 0)
                 IconButton(
-                  tooltip: _zoomMode ? 'Exit zoom' : 'Zoom',
-                  onPressed: () {
-                    setState(() {
-                      _zoomMode = !_zoomMode;
-                      if (_zoomMode) {
-                        _highlightMode = false;
-                        _activeStroke = null;
-                      }
-                    });
-                  },
+                  tooltip: 'Zoom',
+                  onPressed: _showZoomControls,
                   icon: Icon(
-                    _zoomMode
-                        ? Icons.zoom_in_map_rounded
-                        : Icons.zoom_out_map_rounded,
-                    color: _zoomMode
+                    Icons.zoom_out_map_rounded,
+                    color: _zoomScale > 1
                         ? Theme.of(context).colorScheme.primary
                         : null,
                   ),
@@ -444,7 +534,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
                   setState(() {
                     _highlightColor = color;
                     _highlightMode = true;
-                    _zoomMode = false;
+                    _zoomScale = 1;
                   });
                 },
                 itemBuilder: (context) {
@@ -486,7 +576,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
                   setState(() {
                     _highlightMode = !_highlightMode;
                     if (_highlightMode) {
-                      _zoomMode = false;
+                      _zoomScale = 1;
                     }
                   });
                 },
@@ -585,14 +675,19 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
       ),
     );
 
-    final readerSurface = _zoomMode
-        ? InteractiveViewer(
-            minScale: 1,
-            maxScale: 4,
-            boundaryMargin: const EdgeInsets.all(160),
+    final readerSurface = LayoutBuilder(
+      builder: (context, constraints) {
+        if (_zoomScale <= 1) return readerList;
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(
+            width: constraints.maxWidth * _zoomScale,
+            height: constraints.maxHeight,
             child: readerList,
-          )
-        : readerList;
+          ),
+        );
+      },
+    );
 
     return Stack(
       children: [

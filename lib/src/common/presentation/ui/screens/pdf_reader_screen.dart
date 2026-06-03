@@ -35,7 +35,9 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
 
   final Map<String, Future<_RenderedPage>> _pageCache = {};
   final Map<int, List<_HighlightStroke>> _highlights = {};
-  PageController? _pageController;
+  final ScrollController _scrollController = ScrollController();
+  final Map<int, GlobalKey> _pageKeys = {};
+  Timer? _renderIdleTimer;
 
   late final Future<int> _pageCount;
   late final String _highlightStorageKey;
@@ -44,6 +46,9 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
   int _currentPage = 0;
   int _initialPage = 0;
   bool _readerReady = false;
+  bool _didRestoreScrollPosition = false;
+  bool _deferPageRendering = false;
+  bool _zoomMode = false;
   bool _highlightMode = false;
   Color _highlightColor = _highlightColors.first;
   _HighlightStroke? _activeStroke;
@@ -67,7 +72,8 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
 
   @override
   void dispose() {
-    _pageController?.dispose();
+    _renderIdleTimer?.cancel();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -79,12 +85,115 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
       _initialPage = page;
       _currentPage = page;
       _readerReady = true;
+      _didRestoreScrollPosition = false;
     });
   }
 
   Future<void> _saveReadingPosition(int page) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_readingPositionKey, page);
+  }
+
+  GlobalKey _pageKey(int page) {
+    return _pageKeys.putIfAbsent(page, GlobalKey.new);
+  }
+
+  double _estimatedPageExtent(BuildContext context) {
+    final width = math.max(MediaQuery.sizeOf(context).width - 24, 320.0);
+    return (width / (8.5 / 11)) + 16;
+  }
+
+  void _restoreScrollPosition(BuildContext context, int page) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _didRestoreScrollPosition) return;
+      _scrollToPage(context, page, animate: false);
+      _didRestoreScrollPosition = true;
+    });
+  }
+
+  Future<void> _scrollToPage(
+    BuildContext context,
+    int page, {
+    bool animate = true,
+  }) async {
+    setState(() {
+      _currentPage = page;
+      _activeStroke = null;
+    });
+    unawaited(_saveReadingPosition(page));
+
+    final pageContext = _pageKeys[page]?.currentContext;
+    if (pageContext == null) {
+      final offset = page * _estimatedPageExtent(context);
+      if (!_scrollController.hasClients) return;
+      final clampedOffset = offset.clamp(
+        _scrollController.position.minScrollExtent,
+        _scrollController.position.maxScrollExtent,
+      );
+      if (animate) {
+        await _scrollController.animateTo(
+          clampedOffset,
+          duration: const Duration(milliseconds: 280),
+          curve: Curves.easeOutCubic,
+        );
+      } else {
+        _scrollController.jumpTo(clampedOffset);
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final builtContext = _pageKeys[page]?.currentContext;
+        if (!mounted || builtContext == null) return;
+        Scrollable.ensureVisible(
+          builtContext,
+          alignment: 0.02,
+        );
+      });
+      return;
+    }
+
+    await Scrollable.ensureVisible(
+      pageContext,
+      duration: animate ? const Duration(milliseconds: 280) : Duration.zero,
+      curve: Curves.easeOutCubic,
+      alignment: 0.02,
+    );
+  }
+
+  void _updateCurrentPageFromScroll() {
+    if (!_readerReady || !_scrollController.hasClients) return;
+
+    var nearestPage = _currentPage;
+    var nearestDistance = double.infinity;
+    for (final entry in _pageKeys.entries) {
+      final context = entry.value.currentContext;
+      if (context == null) continue;
+      final renderObject = context.findRenderObject();
+      if (renderObject is! RenderBox || !renderObject.attached) continue;
+
+      final top = renderObject.localToGlobal(Offset.zero).dy;
+      final distance = top.abs();
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestPage = entry.key;
+      }
+    }
+
+    if (nearestPage == _currentPage) return;
+    setState(() {
+      _currentPage = nearestPage;
+      _activeStroke = null;
+    });
+    unawaited(_saveReadingPosition(nearestPage));
+  }
+
+  void _pauseRenderingDuringScroll() {
+    _renderIdleTimer?.cancel();
+    if (!_deferPageRendering) {
+      setState(() => _deferPageRendering = true);
+    }
+    _renderIdleTimer = Timer(const Duration(milliseconds: 180), () {
+      if (!mounted) return;
+      setState(() => _deferPageRendering = false);
+    });
   }
 
   Future<_RenderedPage> _renderPage(int index, int width) {
@@ -283,11 +392,8 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
 
     if (page == null) return;
     final target = page.clamp(0, pageCount - 1);
-    await _pageController?.animateToPage(
-      target,
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOutCubic,
-    );
+    if (!mounted) return;
+    await _scrollToPage(context, target);
   }
 
   @override
@@ -311,12 +417,34 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
                   onPressed: () => _jumpToPage(pageCount),
                   icon: const Icon(Icons.format_list_numbered_rounded),
                 ),
+              if (pageCount > 0)
+                IconButton(
+                  tooltip: _zoomMode ? 'Exit zoom' : 'Zoom',
+                  onPressed: () {
+                    setState(() {
+                      _zoomMode = !_zoomMode;
+                      if (_zoomMode) {
+                        _highlightMode = false;
+                        _activeStroke = null;
+                      }
+                    });
+                  },
+                  icon: Icon(
+                    _zoomMode
+                        ? Icons.zoom_in_map_rounded
+                        : Icons.zoom_out_map_rounded,
+                    color: _zoomMode
+                        ? Theme.of(context).colorScheme.primary
+                        : null,
+                  ),
+                ),
               PopupMenuButton<Color>(
                 tooltip: 'Highlight color',
                 onSelected: (color) {
                   setState(() {
                     _highlightColor = color;
                     _highlightMode = true;
+                    _zoomMode = false;
                   });
                 },
                 itemBuilder: (context) {
@@ -355,7 +483,12 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
               IconButton(
                 tooltip: _highlightMode ? 'Stop highlighting' : 'Highlight',
                 onPressed: () {
-                  setState(() => _highlightMode = !_highlightMode);
+                  setState(() {
+                    _highlightMode = !_highlightMode;
+                    if (_highlightMode) {
+                      _zoomMode = false;
+                    }
+                  });
                 },
                 icon: Icon(
                   _highlightMode ? Icons.brush_rounded : Icons.brush_outlined,
@@ -404,42 +537,66 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     }
 
     final initialPage = _initialPage.clamp(0, pageCount - 1);
-    if (_pageController == null) {
+    if (!_didRestoreScrollPosition) {
       _currentPage = initialPage;
-      _pageController = PageController(initialPage: initialPage);
-      if (_initialPage != initialPage) {
-        unawaited(_saveReadingPosition(initialPage));
-      }
+      _restoreScrollPosition(context, initialPage);
+    }
+    if (_initialPage != initialPage) {
+      unawaited(_saveReadingPosition(initialPage));
     }
 
-    return Stack(
-      children: [
-        PageView.builder(
-          controller: _pageController,
-          physics: _highlightMode
-              ? const NeverScrollableScrollPhysics()
-              : const BouncingScrollPhysics(),
-          onPageChanged: (page) {
-            setState(() {
-              _currentPage = page;
-              _activeStroke = null;
-            });
-            unawaited(_saveReadingPosition(page));
-          },
-          itemCount: pageCount,
-          itemBuilder: (context, index) {
-            return _ReaderPage(
+    final readerList = NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        _updateCurrentPageFromScroll();
+        if (notification is ScrollStartNotification ||
+            notification is ScrollUpdateNotification ||
+            notification is OverscrollNotification) {
+          _pauseRenderingDuringScroll();
+        }
+        return false;
+      },
+      child: ListView.separated(
+        controller: _scrollController,
+        cacheExtent: 120,
+        physics: _highlightMode
+            ? const NeverScrollableScrollPhysics()
+            : const BouncingScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(0, 12, 0, 96),
+        itemCount: pageCount,
+        separatorBuilder: (_, __) => const SizedBox(height: 16),
+        itemBuilder: (context, index) {
+          return KeyedSubtree(
+            key: _pageKey(index),
+            child: _ReaderPage(
               filePath: widget.filePath,
               pageIndex: index,
               renderPage: _renderPage,
               highlights: _highlights[index] ?? const [],
               highlightMode: _highlightMode,
+              darkMode: Theme.of(context).brightness == Brightness.dark,
+              renderEnabled:
+                  !_deferPageRendering || (index - _currentPage).abs() <= 1,
               onHighlightStart: _startHighlight,
               onHighlightUpdate: _appendHighlight,
               onHighlightEnd: _endHighlight,
-            );
-          },
-        ),
+            ),
+          );
+        },
+      ),
+    );
+
+    final readerSurface = _zoomMode
+        ? InteractiveViewer(
+            minScale: 1,
+            maxScale: 4,
+            boundaryMargin: const EdgeInsets.all(160),
+            child: readerList,
+          )
+        : readerList;
+
+    return Stack(
+      children: [
+        readerSurface,
         Positioned(
           left: 0,
           right: 0,
@@ -506,6 +663,8 @@ class _ReaderPage extends StatelessWidget {
   final Future<_RenderedPage> Function(int index, int width) renderPage;
   final List<_HighlightStroke> highlights;
   final bool highlightMode;
+  final bool darkMode;
+  final bool renderEnabled;
   final void Function(int page, Offset localPosition, Size size)
       onHighlightStart;
   final void Function(int page, Offset localPosition, Size size)
@@ -518,6 +677,8 @@ class _ReaderPage extends StatelessWidget {
     required this.renderPage,
     required this.highlights,
     required this.highlightMode,
+    required this.darkMode,
+    required this.renderEnabled,
     required this.onHighlightStart,
     required this.onHighlightUpdate,
     required this.onHighlightEnd,
@@ -530,61 +691,55 @@ class _ReaderPage extends StatelessWidget {
         final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
         final logicalWidth = math.max(constraints.maxWidth - 24, 320.0);
         final renderWidth =
-            (logicalWidth * devicePixelRatio).round().clamp(720, 2600);
+            (logicalWidth * devicePixelRatio).round().clamp(720, 1900);
+        final placeholderHeight = logicalWidth / (8.5 / 11);
+
+        if (!renderEnabled) {
+          return _PageShell(
+            width: logicalWidth,
+            height: placeholderHeight,
+            darkMode: darkMode,
+            child: const SizedBox.shrink(),
+          );
+        }
 
         return FutureBuilder<_RenderedPage>(
           future: renderPage(pageIndex, renderWidth),
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
-              return const Center(child: CircularProgressIndicator());
+              return _PageShell(
+                width: logicalWidth,
+                height: placeholderHeight,
+                darkMode: darkMode,
+                child: const Center(child: CircularProgressIndicator()),
+              );
             }
             if (snapshot.hasError || snapshot.data == null) {
-              return const Center(child: Text('Page failed to render'));
+              return _PageShell(
+                width: logicalWidth,
+                height: placeholderHeight,
+                darkMode: darkMode,
+                child: const Center(child: Text('Page failed to render')),
+              );
             }
 
             final page = snapshot.data!;
             final pageWidth = logicalWidth;
             final pageHeight = pageWidth / page.aspectRatio;
 
-            return InteractiveViewer(
-              minScale: 1,
-              maxScale: 4,
-              panEnabled: !highlightMode,
-              scaleEnabled: !highlightMode,
-              child: Center(
-                child: SingleChildScrollView(
-                  physics: highlightMode
-                      ? const NeverScrollableScrollPhysics()
-                      : const BouncingScrollPhysics(),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.18),
-                            blurRadius: 18,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: SizedBox(
-                        width: pageWidth,
-                        height: pageHeight,
-                        child: _HighlightablePageImage(
-                          page: page,
-                          pageIndex: pageIndex,
-                          highlights: highlights,
-                          highlightMode: highlightMode,
-                          onHighlightStart: onHighlightStart,
-                          onHighlightUpdate: onHighlightUpdate,
-                          onHighlightEnd: onHighlightEnd,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+            return _PageShell(
+              width: pageWidth,
+              height: pageHeight,
+              darkMode: darkMode,
+              child: _HighlightablePageImage(
+                page: page,
+                pageIndex: pageIndex,
+                highlights: highlights,
+                highlightMode: highlightMode,
+                darkMode: darkMode,
+                onHighlightStart: onHighlightStart,
+                onHighlightUpdate: onHighlightUpdate,
+                onHighlightEnd: onHighlightEnd,
               ),
             );
           },
@@ -594,11 +749,51 @@ class _ReaderPage extends StatelessWidget {
   }
 }
 
+class _PageShell extends StatelessWidget {
+  final double width;
+  final double height;
+  final bool darkMode;
+  final Widget child;
+
+  const _PageShell({
+    required this.width,
+    required this.height,
+    required this.darkMode,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: darkMode ? const Color(0xFF111111) : Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(
+                alpha: darkMode ? 0.34 : 0.18,
+              ),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: SizedBox(
+          width: width,
+          height: height,
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
 class _HighlightablePageImage extends StatelessWidget {
   final _RenderedPage page;
   final int pageIndex;
   final List<_HighlightStroke> highlights;
   final bool highlightMode;
+  final bool darkMode;
   final void Function(int page, Offset localPosition, Size size)
       onHighlightStart;
   final void Function(int page, Offset localPosition, Size size)
@@ -610,6 +805,7 @@ class _HighlightablePageImage extends StatelessWidget {
     required this.pageIndex,
     required this.highlights,
     required this.highlightMode,
+    required this.darkMode,
     required this.onHighlightStart,
     required this.onHighlightUpdate,
     required this.onHighlightEnd,
@@ -640,6 +836,8 @@ class _HighlightablePageImage extends StatelessWidget {
               Image.memory(
                 page.bytes,
                 fit: BoxFit.fill,
+                colorBlendMode: darkMode ? BlendMode.difference : null,
+                color: darkMode ? Colors.white : null,
                 filterQuality: FilterQuality.high,
                 gaplessPlayback: true,
               ),

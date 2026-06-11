@@ -26,7 +26,7 @@ class TabsScreenLarge extends ConsumerWidget {
             children: [
               NavigationRail(
                 leading: Image.asset(
-                  'assets/images/app-icon.png',
+                  'assets/images/logo.png',
                   height: 80,
                 ),
                 selectedIndex: tabsRouter.activeIndex,

@@ -8,7 +8,6 @@ import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class DownloadAlert extends ConsumerStatefulWidget {
   final String url;
@@ -79,26 +78,6 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         .replaceAll(RegExp('_+'), '_')
         .replaceAll(RegExp('^_|_\$'), '');
     return '${safeId}_$safeName';
-  }
-
-  Future<void> checkPermissionAndDownload() async {
-    if (kIsWeb || Platform.isMacOS) {
-      createFile();
-      return;
-    }
-
-    final PermissionStatus permission = await Permission.storage.status;
-
-    if (permission != PermissionStatus.granted) {
-      await Permission.storage.request();
-      // access media location needed for android 10/Q
-      await Permission.accessMediaLocation.request();
-      // manage external storage needed for android 11/R
-      await Permission.manageExternalStorage.request();
-      createFile();
-    } else {
-      createFile();
-    }
   }
 
   Future<void> createFile() async {
@@ -244,7 +223,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   void initState() {
     super.initState();
     _channel.setMethodCallHandler(_handleNativeDownloadProgress);
-    checkPermissionAndDownload();
+    createFile();
   }
 
   @override

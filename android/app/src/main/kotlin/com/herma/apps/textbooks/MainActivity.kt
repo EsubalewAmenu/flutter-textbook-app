@@ -1,4 +1,4 @@
-package dev.jideguru.flutter_ebook_app
+package com.herma.apps.textbooks
 
 import android.graphics.Bitmap
 import android.graphics.Color

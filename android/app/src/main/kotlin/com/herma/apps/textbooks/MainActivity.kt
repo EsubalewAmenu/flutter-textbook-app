@@ -1,15 +1,26 @@
 package com.herma.apps.textbooks
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Color
+import android.os.ParcelFileDescriptor
+import android.util.LruCache
 import android.view.View
-import com.github.barteksc.pdfviewer.PDFView
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.ImageView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.StandardMessageCodec
 import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
+import io.legere.pdfiumandroid.PdfDocument
+import io.legere.pdfiumandroid.PdfiumCore
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -17,6 +28,7 @@ import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
 import java.net.UnknownHostException
+import java.util.concurrent.Executors
 import javax.crypto.Cipher
 import javax.crypto.CipherInputStream
 import javax.crypto.SecretKeyFactory
@@ -420,85 +432,227 @@ private class NativePdfReaderView(
     private val readerKey: String,
     private val onDisposed: (Int) -> Unit,
 ) : PlatformView {
-    private val pdfView = PDFView(context, null)
+    private val appContext = context.applicationContext
+    private val recyclerView = RecyclerView(context)
+    private val layoutManager = LinearLayoutManager(context)
+    private val renderExecutor = Executors.newSingleThreadExecutor()
+    private val pageCache = object : LruCache<Int, Bitmap>(24 * 1024 * 1024) {
+        override fun sizeOf(key: Int, value: Bitmap): Int = value.byteCount
+    }
+    private var pdfiumCore: PdfiumCore? = null
+    private var document: PdfDocument? = null
+    private var descriptor: ParcelFileDescriptor? = null
+    private var pageCount = 0
+    private val darkMode = params["darkMode"] as? Boolean ?: false
     private var disposed = false
 
     init {
         val path = params["path"] as? String
         val initialPage = params["initialPage"] as? Int ?: 0
-        val darkMode = params["darkMode"] as? Boolean ?: false
 
-        pdfView.setBackgroundColor(if (darkMode) Color.BLACK else Color.WHITE)
+        recyclerView.layoutManager = layoutManager
+        recyclerView.setBackgroundColor(if (darkMode) Color.BLACK else Color.WHITE)
+        recyclerView.itemAnimator = null
+        recyclerView.setItemViewCacheSize(4)
+        recyclerView.addOnScrollListener(
+            object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    notifyPageChanged()
+                }
+
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    if (newState == RecyclerView.SCROLL_STATE_IDLE) notifyPageChanged()
+                }
+            },
+        )
 
         if (path.isNullOrBlank()) {
             notifyFailure("Book file was missing.")
         } else {
-            load(File(path), initialPage, darkMode)
+            load(File(path), initialPage)
         }
     }
 
-    override fun getView(): View = pdfView
+    override fun getView(): View = recyclerView
 
     override fun dispose() {
         disposed = true
-        runCatching { pdfView.recycle() }
+        recyclerView.adapter = null
+        renderExecutor.shutdownNow()
+        pageCache.evictAll()
+        runCatching { document?.close() }
+        runCatching { descriptor?.close() }
         onDisposed(viewId)
     }
 
     fun goToPage(page: Int) {
         if (disposed) return
-        pdfView.jumpTo(page.coerceAtLeast(0), true)
+        val target = page.coerceIn(0, (pageCount - 1).coerceAtLeast(0))
+        recyclerView.smoothScrollToPosition(target)
     }
 
-    private fun load(file: File, initialPage: Int, darkMode: Boolean) {
+    private fun load(file: File, initialPage: Int) {
         if (!file.exists()) {
             notifyFailure("Book file was not found.")
             return
         }
 
-        try {
-            val configurator = pdfView.fromFile(file)
-                .defaultPage(initialPage.coerceAtLeast(0))
-                .enableSwipe(true)
-                .swipeHorizontal(false)
-                .enableDoubletap(true)
-                .enableAnnotationRendering(true)
-                .spacing(8)
-                .autoSpacing(false)
-                .pageFling(false)
-                .pageSnap(false)
-                .fitEachPage(true)
-                .nightMode(darkMode)
-                .onLoad { pages ->
-                    if (!disposed) {
-                        methodChannel.invokeMethod(
-                            "readerReady",
-                            mapOf("viewId" to viewId, "pages" to pages),
-                        )
+        renderExecutor.execute {
+            try {
+                val core = PdfiumCore(appContext)
+                val pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+                val doc = core.newDocument(pfd, readerKey)
+                val pages = doc.getPageCount()
+
+                recyclerView.post {
+                    if (disposed) {
+                        runCatching { doc.close() }
+                        runCatching { pfd.close() }
+                        return@post
                     }
+
+                    pdfiumCore = core
+                    descriptor = pfd
+                    document = doc
+                    pageCount = pages
+                    recyclerView.adapter = PdfPageAdapter()
+
+                    val target = initialPage.coerceIn(0, (pages - 1).coerceAtLeast(0))
+                    recyclerView.scrollToPosition(target)
+                    methodChannel.invokeMethod(
+                        "readerReady",
+                        mapOf("viewId" to viewId, "pages" to pages),
+                    )
+                    methodChannel.invokeMethod(
+                        "readerPageChanged",
+                        mapOf("viewId" to viewId, "page" to target, "pages" to pages),
+                    )
                 }
-                .onPageChange { page, pages ->
-                    if (!disposed) {
-                        methodChannel.invokeMethod(
-                            "readerPageChanged",
-                            mapOf("viewId" to viewId, "page" to page, "pages" to pages),
-                        )
-                    }
-                }
-                .onError {
+            } catch (_: Exception) {
+                recyclerView.post {
                     notifyFailure("Could not open this book.")
                 }
-                .onPageError { _, _ ->
-                    notifyFailure("Could not open this page.")
-                }
+            }
+        }
+    }
 
-            val methodName = chars(112, 97, 115, 115, 119, 111, 114, 100)
-            configurator.javaClass
-                .getMethod(methodName, String::class.java)
-                .invoke(configurator, readerKey)
-            configurator.load()
+    private fun notifyPageChanged() {
+        if (disposed || pageCount <= 0) return
+        val page = layoutManager.findFirstVisibleItemPosition()
+            .coerceIn(0, pageCount - 1)
+        methodChannel.invokeMethod(
+            "readerPageChanged",
+            mapOf("viewId" to viewId, "page" to page, "pages" to pageCount),
+        )
+    }
+
+    private inner class PdfPageAdapter : RecyclerView.Adapter<PdfPageHolder>() {
+        override fun getItemCount(): Int = pageCount
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PdfPageHolder {
+            val container = FrameLayout(parent.context).apply {
+                setPadding(0, 12, 0, 12)
+                layoutParams = RecyclerView.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                )
+            }
+            val imageView = ImageView(parent.context).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                adjustViewBounds = true
+                setBackgroundColor(if (darkMode) Color.BLACK else Color.WHITE)
+                if (darkMode) {
+                    colorFilter = ColorMatrixColorFilter(
+                        ColorMatrix(
+                            floatArrayOf(
+                                -1f, 0f, 0f, 0f, 255f,
+                                0f, -1f, 0f, 0f, 255f,
+                                0f, 0f, -1f, 0f, 255f,
+                                0f, 0f, 0f, 1f, 0f,
+                            ),
+                        ),
+                    )
+                }
+            }
+            container.addView(
+                imageView,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                ),
+            )
+            return PdfPageHolder(container, imageView)
+        }
+
+        override fun onBindViewHolder(holder: PdfPageHolder, position: Int) {
+            holder.boundPage = position
+            pageCache.get(position)?.let { bitmap ->
+                if (!bitmap.isRecycled) holder.showBitmap(bitmap)
+                return
+            }
+
+            holder.showLoading()
+            renderExecutor.execute {
+                val bitmap = renderPage(position) ?: return@execute
+                pageCache.put(position, bitmap)
+                holder.imageView.post {
+                    if (!disposed && holder.boundPage == position) {
+                        holder.showBitmap(bitmap)
+                    }
+                }
+            }
+        }
+    }
+
+    private inner class PdfPageHolder(
+        itemView: View,
+        val imageView: ImageView,
+    ) : RecyclerView.ViewHolder(itemView) {
+        var boundPage: Int = RecyclerView.NO_POSITION
+
+        fun showLoading() {
+            imageView.setImageDrawable(null)
+            imageView.layoutParams = imageView.layoutParams.apply {
+                width = ViewGroup.LayoutParams.MATCH_PARENT
+                height = estimatePageHeight()
+            }
+        }
+
+        fun showBitmap(bitmap: Bitmap) {
+            imageView.setImageBitmap(bitmap)
+            imageView.layoutParams = imageView.layoutParams.apply {
+                width = ViewGroup.LayoutParams.MATCH_PARENT
+                height = ViewGroup.LayoutParams.WRAP_CONTENT
+            }
+        }
+    }
+
+    private fun renderPage(pageIndex: Int): Bitmap? {
+        val core = pdfiumCore ?: return null
+        val doc = document ?: return null
+
+        return try {
+            synchronized(core) {
+                val openedPage = doc.openPage(pageIndex) ?: return null
+                openedPage.use { page ->
+                    val pageWidth = page.getPageWidthPoint().coerceAtLeast(1)
+                    val pageHeight = page.getPageHeightPoint().coerceAtLeast(1)
+                    val targetWidth = targetBitmapWidth()
+                    val targetHeight = (targetWidth.toFloat() / pageWidth * pageHeight)
+                        .toInt()
+                        .coerceAtLeast(1)
+                    val bitmap = Bitmap.createBitmap(
+                        targetWidth,
+                        targetHeight,
+                        Bitmap.Config.ARGB_8888,
+                    )
+                    bitmap.eraseColor(Color.WHITE)
+                    page.renderPageBitmap(bitmap, 0, 0, targetWidth, targetHeight, true, false)
+                    bitmap
+                }
+            }
         } catch (_: Exception) {
-            notifyFailure("Could not open this book.")
+            null
         }
     }
 
@@ -510,7 +664,11 @@ private class NativePdfReaderView(
         )
     }
 
-    private fun chars(vararg values: Int): String = values
-        .map { it.toChar() }
-        .joinToString("")
+    private fun targetBitmapWidth(): Int {
+        val metrics = recyclerView.resources.displayMetrics
+        val screenWidth = metrics.widthPixels
+        return screenWidth.coerceIn(720, 1800)
+    }
+
+    private fun estimatePageHeight(): Int = (targetBitmapWidth() / (8.5f / 11f)).toInt()
 }

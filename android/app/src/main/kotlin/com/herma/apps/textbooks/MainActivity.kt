@@ -1,16 +1,16 @@
 package com.herma.apps.textbooks
 
-import android.graphics.Bitmap
+import android.content.Context
 import android.graphics.Color
-import android.graphics.pdf.LoadParams
-import android.graphics.pdf.PdfRenderer
-import android.os.Build
-import android.os.ParcelFileDescriptor
+import android.view.View
+import com.github.barteksc.pdfviewer.PDFView
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.StandardMessageCodec
+import io.flutter.plugin.platform.PlatformView
+import io.flutter.plugin.platform.PlatformViewFactory
 import java.io.BufferedInputStream
-import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.net.HttpURLConnection
@@ -26,14 +26,28 @@ import javax.crypto.spec.SecretKeySpec
 
 class MainActivity : FlutterActivity() {
     private val channel = "ethio_digital_library/pdf_renderer"
+    private val nativeReaderViewType = "ethio_digital_library/native_pdf_view"
     private val readerKey = chars(90, 88, 67, 70, 33, 64, 35, 36, 49, 50, 51, 52)
     private val contentKey = chars(118, 122, 102, 57, 43, 85, 51, 107, 97, 57, 60, 109, 49, 67, 60, 87)
     private lateinit var methodChannel: MethodChannel
+    private val nativeReaders = mutableMapOf<Int, NativePdfReaderView>()
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
         methodChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channel)
+        flutterEngine
+            .platformViewsController
+            .registry
+            .registerViewFactory(
+                nativeReaderViewType,
+                NativePdfReaderFactory(
+                    methodChannel = methodChannel,
+                    readerKey = readerKey,
+                    onCreated = { id, view -> nativeReaders[id] = view },
+                    onDisposed = { id -> nativeReaders.remove(id) },
+                ),
+            )
         methodChannel.setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
@@ -47,23 +61,16 @@ class MainActivity : FlutterActivity() {
                         val downloadId = call.argument<String>("downloadId") ?: path
                         downloadPdf(normalizeDownloadUrl(url), path, downloadId, result)
                     }
-                    "pageCount" -> {
-                        val path = call.argument<String>("path")
-                        if (path.isNullOrBlank()) {
-                            result.error("missing_path", "PDF path is required.", null)
-                            return@setMethodCallHandler
-                        }
-                        result.success(pageCount(path))
-                    }
-                    "renderPage" -> {
-                        val path = call.argument<String>("path")
-                        if (path.isNullOrBlank()) {
-                            result.error("missing_path", "PDF path is required.", null)
-                            return@setMethodCallHandler
-                        }
+                    "goToPage" -> {
+                        val viewId = call.argument<Int>("viewId")
                         val page = call.argument<Int>("page") ?: 0
-                        val width = call.argument<Int>("width") ?: 1080
-                        result.success(renderPage(path, page, width))
+                        val view = viewId?.let { nativeReaders[it] }
+                        if (view == null) {
+                            result.error("missing_reader", "Reader is not ready.", null)
+                            return@setMethodCallHandler
+                        }
+                        view.goToPage(page)
+                        result.success(null)
                     }
                     "preparePdf" -> {
                         val path = call.argument<String>("path")
@@ -382,42 +389,128 @@ class MainActivity : FlutterActivity() {
             )
         }
     }
+}
 
-    private fun pageCount(path: String): Int {
-        openRenderer(path).use { renderer ->
-            return renderer.pageCount
-        }
+private class NativePdfReaderFactory(
+    private val methodChannel: MethodChannel,
+    private val readerKey: String,
+    private val onCreated: (Int, NativePdfReaderView) -> Unit,
+    private val onDisposed: (Int) -> Unit,
+) : PlatformViewFactory(StandardMessageCodec.INSTANCE) {
+    override fun create(context: Context, viewId: Int, args: Any?): PlatformView {
+        val params = args as? Map<*, *> ?: emptyMap<String, Any>()
+        val view = NativePdfReaderView(
+            context = context,
+            viewId = viewId,
+            params = params,
+            methodChannel = methodChannel,
+            readerKey = readerKey,
+            onDisposed = onDisposed,
+        )
+        onCreated(viewId, view)
+        return view
     }
+}
 
-    private fun renderPage(path: String, pageIndex: Int, targetWidth: Int): ByteArray {
-        openRenderer(path).use { renderer ->
-            renderer.openPage(pageIndex).use { page ->
-                val width = targetWidth.coerceAtLeast(320)
-                val height = (width.toFloat() / page.width * page.height).toInt()
-                val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-                bitmap.eraseColor(Color.WHITE)
-                page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+private class NativePdfReaderView(
+    context: Context,
+    private val viewId: Int,
+    params: Map<*, *>,
+    private val methodChannel: MethodChannel,
+    private val readerKey: String,
+    private val onDisposed: (Int) -> Unit,
+) : PlatformView {
+    private val pdfView = PDFView(context, null)
+    private var disposed = false
 
-                val stream = ByteArrayOutputStream()
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
-                bitmap.recycle()
-                return stream.toByteArray()
-            }
-        }
-    }
+    init {
+        val path = params["path"] as? String
+        val initialPage = params["initialPage"] as? Int ?: 0
+        val darkMode = params["darkMode"] as? Boolean ?: false
 
-    private fun openRenderer(path: String): PdfRenderer {
-        val descriptor = ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY)
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            val builder = LoadParams.Builder()
-            val methodName = chars(115, 101, 116, 80, 97, 115, 115, 119, 111, 114, 100)
-            builder.javaClass
-                .getMethod(methodName, String::class.java)
-                .invoke(builder, readerKey)
-            val params = builder.build()
-            PdfRenderer(descriptor, params)
+        pdfView.setBackgroundColor(if (darkMode) Color.BLACK else Color.WHITE)
+
+        if (path.isNullOrBlank()) {
+            notifyFailure("Book file was missing.")
         } else {
-            PdfRenderer(descriptor)
+            load(File(path), initialPage, darkMode)
         }
     }
+
+    override fun getView(): View = pdfView
+
+    override fun dispose() {
+        disposed = true
+        runCatching { pdfView.recycle() }
+        onDisposed(viewId)
+    }
+
+    fun goToPage(page: Int) {
+        if (disposed) return
+        pdfView.jumpTo(page.coerceAtLeast(0), true)
+    }
+
+    private fun load(file: File, initialPage: Int, darkMode: Boolean) {
+        if (!file.exists()) {
+            notifyFailure("Book file was not found.")
+            return
+        }
+
+        try {
+            val configurator = pdfView.fromFile(file)
+                .defaultPage(initialPage.coerceAtLeast(0))
+                .enableSwipe(true)
+                .swipeHorizontal(false)
+                .enableDoubletap(true)
+                .enableAnnotationRendering(true)
+                .spacing(8)
+                .autoSpacing(false)
+                .pageFling(false)
+                .pageSnap(false)
+                .fitEachPage(true)
+                .nightMode(darkMode)
+                .onLoad { pages ->
+                    if (!disposed) {
+                        methodChannel.invokeMethod(
+                            "readerReady",
+                            mapOf("viewId" to viewId, "pages" to pages),
+                        )
+                    }
+                }
+                .onPageChange { page, pages ->
+                    if (!disposed) {
+                        methodChannel.invokeMethod(
+                            "readerPageChanged",
+                            mapOf("viewId" to viewId, "page" to page, "pages" to pages),
+                        )
+                    }
+                }
+                .onError {
+                    notifyFailure("Could not open this book.")
+                }
+                .onPageError { _, _ ->
+                    notifyFailure("Could not open this page.")
+                }
+
+            val methodName = chars(112, 97, 115, 115, 119, 111, 114, 100)
+            configurator.javaClass
+                .getMethod(methodName, String::class.java)
+                .invoke(configurator, readerKey)
+            configurator.load()
+        } catch (_: Exception) {
+            notifyFailure("Could not open this book.")
+        }
+    }
+
+    private fun notifyFailure(message: String) {
+        if (disposed) return
+        methodChannel.invokeMethod(
+            "readerFailed",
+            mapOf("viewId" to viewId, "message" to message),
+        )
+    }
+
+    private fun chars(vararg values: Int): String = values
+        .map { it.toChar() }
+        .joinToString("")
 }

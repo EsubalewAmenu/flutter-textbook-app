@@ -9,41 +9,71 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  _SplashScreenState createState() => _SplashScreenState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  void startTimeout() {
-    Timer(const Duration(seconds: 2), handleTimeout);
-  }
-
-  void handleTimeout() {
-    changeScreen();
-  }
-
-  Future<void> changeScreen() async {
-    context.router.replace(const TabsRoute());
-  }
+  String? _error;
+  bool _loading = true;
 
   @override
   void initState() {
     super.initState();
-    startTimeout();
+    _prepareApp();
+  }
+
+  Future<void> _prepareApp() async {
+    setState(() {
+      _error = null;
+      _loading = true;
+    });
+
+    try {
+      await Future.wait([
+        LocalCatalogStore.ensureCatalogDownloaded(),
+        Future<void>.delayed(const Duration(seconds: 2)),
+      ]);
+      if (!mounted) return;
+      context.router.replace(const TabsRoute());
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Unable to load. Check your connection and retry.';
+        _loading = false;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Image.asset(
-              'assets/images/logo.png',
-              height: 300.0,
-              width: 300.0,
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Image.asset(
+                'assets/images/logo.png',
+                height: 300.0,
+                width: 300.0,
+              ),
+              const SizedBox(height: 24),
+              if (_loading) const CircularProgressIndicator(),
+              if (_error != null) ...[
+                Text(
+                  _error!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: context.theme.colorScheme.error),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: _prepareApp,
+                  child: const Text('Retry'),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );

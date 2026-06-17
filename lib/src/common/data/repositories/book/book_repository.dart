@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:xml2json/xml2json.dart';
 
@@ -51,9 +50,8 @@ mixin LocalCatalog {
     final cached = _feeds;
     if (cached != null) return cached;
 
-    final raw = await rootBundle.loadString('assets/data/local_catalog.json');
-    final json = jsonDecode(raw) as Map<String, dynamic>;
-    final feeds = json['feeds'] as Map<String, dynamic>;
+    final catalog = await LocalCatalogStore.readCatalog();
+    final feeds = catalog['feeds'] as Map<String, dynamic>;
     _feeds = feeds;
     return feeds;
   }

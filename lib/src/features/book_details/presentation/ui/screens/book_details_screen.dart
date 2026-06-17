@@ -1,9 +1,7 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -542,9 +540,8 @@ class _ChapterMaterial {
 }
 
 Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
-  final raw = await rootBundle.loadString('assets/data/local_catalog.json');
-  final json = jsonDecode(raw) as Map<String, dynamic>;
-  final groups = json['chapterGroups'] as Map<String, dynamic>;
+  final catalog = await LocalCatalogStore.readCatalog();
+  final groups = catalog['chapterGroups'] as Map<String, dynamic>;
   final group = groups[entry.id!.t!] as List<dynamic>;
 
   return group.map((tabJson) {

@@ -54,4 +54,3 @@ flutter:
 
   assets:
     - assets/images/
-    - assets/data/local_catalog.json

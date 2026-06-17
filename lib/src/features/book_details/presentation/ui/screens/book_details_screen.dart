@@ -580,6 +580,17 @@ List<_BookChapter> _chaptersFromJson(
   }
 
   return chaptersJson.map((chapterJson) {
+    if (chapterJson is List) {
+      return _BookChapter(
+        id: _chapterCell(chapterJson, 0, materialId),
+        title: _chapterCell(chapterJson, 1, 'Chapter'),
+        subtitle: _chapterCell(chapterJson, 2, materialTitle),
+        fileName: _chapterCell(chapterJson, 3, ''),
+        unit: _chapterCell(chapterJson, 4, ''),
+        quiz: _chapterCell(chapterJson, 5, ''),
+      );
+    }
+
     final chapter = chapterJson as Map<String, dynamic>;
     return _BookChapter(
       id: chapter['id'] as String? ?? materialId,
@@ -590,4 +601,9 @@ List<_BookChapter> _chaptersFromJson(
       quiz: (chapter['quiz'] ?? chapter['quizSheetId']) as String?,
     );
   }).toList();
+}
+
+String _chapterCell(List<dynamic> row, int index, String fallback) {
+  if (index >= row.length) return fallback;
+  return row[index]?.toString() ?? fallback;
 }

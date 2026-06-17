@@ -73,16 +73,14 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
         final chapters = material['chapters'];
         if (chapters is! List) continue;
 
-        for (final chapter in chapters.whereType<Map>()) {
+        material['chapters'] = chapters.map((chapter) {
           chapterCount += 1;
-          chapter['unit'] =
-              _catalogRef(_extractFileRef(chapter['unit'] ?? chapter['url']));
-          chapter.remove('url');
-          chapter.remove('en${'crypted'}');
-          if ((chapter['unit'] as String).isNotEmpty) {
+          final row = _compactChapterRow(chapter);
+          if (row[4].isNotEmpty) {
             configuredChapterCount += 1;
           }
-        }
+          return row;
+        }).toList(growable: false);
       }
     }
   }
@@ -165,6 +163,30 @@ Map<String, dynamic> _compactLink(Object? links) {
     if (routeHref != null) compact['catalog'] = routeHref;
   }
   return compact;
+}
+
+List<String> _compactChapterRow(Object? chapter) {
+  if (chapter is List) {
+    return List<String>.generate(6, (index) {
+      if (index >= chapter.length) return '';
+      final value = chapter[index]?.toString() ?? '';
+      if (index == 4) return _catalogRef(_extractFileRef(value));
+      return value;
+    });
+  }
+
+  if (chapter is Map) {
+    return [
+      chapter['id']?.toString() ?? '',
+      chapter['title']?.toString() ?? 'Chapter',
+      chapter['subtitle']?.toString() ?? '',
+      chapter['fileName']?.toString() ?? '',
+      _catalogRef(_extractFileRef(chapter['unit'] ?? chapter['url'])),
+      chapter['quiz']?.toString() ?? chapter['quizSheetId']?.toString() ?? '',
+    ];
+  }
+
+  return ['', 'Chapter', '', '', '', ''];
 }
 
 String _catalogRef(String value) {

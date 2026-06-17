@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/features/quiz/data/static_quiz_source.dart';
 
 class QuizScreen extends StatefulWidget {
-  final String quizSheetId;
+  final String quiz;
   final String title;
 
   const QuizScreen({
     super.key,
-    required this.quizSheetId,
+    required this.quiz,
     required this.title,
   });
 
@@ -24,7 +24,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Future<ChapterQuiz> _loadQuiz() {
     return _quizSource.loadQuiz(
-      catalogSheetId: widget.quizSheetId,
+      catalogQuiz: widget.quiz,
       title: widget.title,
     );
   }

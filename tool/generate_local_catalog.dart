@@ -84,9 +84,11 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
 
         for (final chapter in chapters.whereType<Map>()) {
           chapterCount += 1;
-          chapter['url'] = _extractFileRef(chapter['url']);
+          chapter['unit'] =
+              _catalogRef(_extractFileRef(chapter['unit'] ?? chapter['url']));
+          chapter.remove('url');
           chapter.remove('en${'crypted'}');
-          if ((chapter['url'] as String).isNotEmpty) {
+          if ((chapter['unit'] as String).isNotEmpty) {
             configuredChapterCount += 1;
           }
         }
@@ -105,6 +107,13 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
     chapterCount: chapterCount,
     configuredChapterCount: configuredChapterCount,
   );
+}
+
+String _catalogRef(String value) {
+  if (!value.startsWith('1')) return value;
+  final hidden = value.substring(1);
+  if (hidden.startsWith('1')) return '_$hidden';
+  return hidden;
 }
 
 String _extractFileRef(Object? value) {

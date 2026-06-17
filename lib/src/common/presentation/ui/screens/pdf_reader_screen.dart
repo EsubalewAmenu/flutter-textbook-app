@@ -11,14 +11,14 @@ class PdfReaderScreen extends StatefulWidget {
   final String filePath;
   final String title;
   final String storageKey;
-  final String? quizSheetId;
+  final String? quiz;
 
   const PdfReaderScreen({
     super.key,
     required this.filePath,
     required this.title,
     required this.storageKey,
-    this.quizSheetId,
+    this.quiz,
   });
 
   @override
@@ -198,7 +198,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
-          if (_quizSource.hasQuiz(widget.quizSheetId))
+          if (_quizSource.hasQuiz(widget.quiz))
             IconButton(
               tooltip: 'Quiz',
               onPressed: _openQuiz,
@@ -217,13 +217,13 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
   }
 
   void _openQuiz() {
-    final quizSheetId = widget.quizSheetId;
-    if (!_quizSource.hasQuiz(quizSheetId)) return;
+    final quiz = widget.quiz;
+    if (!_quizSource.hasQuiz(quiz)) return;
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => QuizScreen(
-          quizSheetId: quizSheetId!,
+          quiz: quiz!,
           title: '${widget.title} Quiz',
         ),
       ),

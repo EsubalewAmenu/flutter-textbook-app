@@ -29,15 +29,15 @@ class GoogleSheetsQuizSource {
 
   static const _driveFilePrefix = '1';
 
-  bool hasQuiz(String? catalogSheetId) {
-    return catalogSheetId != null && catalogSheetId.trim().isNotEmpty;
+  bool hasQuiz(String? catalogQuiz) {
+    return catalogQuiz != null && catalogQuiz.trim().isNotEmpty;
   }
 
   Future<ChapterQuiz> loadQuiz({
-    required String catalogSheetId,
+    required String catalogQuiz,
     required String title,
   }) async {
-    final sheetId = _restoreGoogleSheetId(catalogSheetId);
+    final sheetId = _restoreGoogleSheetId(catalogQuiz);
     final uri = Uri.https(
       'docs.google.com',
       '/spreadsheets/d/$sheetId/gviz/tq',
@@ -55,8 +55,11 @@ class GoogleSheetsQuizSource {
     return ChapterQuiz(title: title, questions: questions);
   }
 
-  String _restoreGoogleSheetId(String catalogSheetId) {
-    final trimmed = catalogSheetId.trim();
+  String _restoreGoogleSheetId(String catalogQuiz) {
+    final trimmed = catalogQuiz.trim();
+    if (trimmed.startsWith('_')) {
+      return '$_driveFilePrefix${trimmed.substring(1)}';
+    }
     if (trimmed.startsWith(_driveFilePrefix)) return trimmed;
     return '$_driveFilePrefix$trimmed';
   }

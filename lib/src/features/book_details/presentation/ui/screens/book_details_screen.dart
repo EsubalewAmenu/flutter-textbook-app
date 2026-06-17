@@ -411,12 +411,12 @@ class _ChapterDownloadTile extends ConsumerWidget {
         onPressed: () {
           DownloadAlert.show(
             context: context,
-            url: chapter.url,
+            url: chapter.unit,
             name: title,
             image: libraryEntryCover(entry),
             id: id,
             originalFileName: chapter.fileName,
-            quizSheetId: chapter.quizSheetId,
+            quiz: chapter.quiz,
           );
         },
       );
@@ -468,7 +468,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
           path: path,
           title: title,
           originalFileName: book['originalFileName'] as String? ?? '',
-          quizSheetId: chapter.quizSheetId,
+          quiz: chapter.quiz,
         );
       } catch (error) {
         if (!context.mounted) return;
@@ -507,17 +507,17 @@ class _BookChapter {
   final String id;
   final String title;
   final String subtitle;
-  final String url;
+  final String unit;
   final String fileName;
-  final String? quizSheetId;
+  final String? quiz;
 
   const _BookChapter({
     required this.id,
     required this.title,
     required this.subtitle,
-    required this.url,
+    required this.unit,
     this.fileName = '',
-    this.quizSheetId,
+    this.quiz,
   });
 }
 
@@ -585,9 +585,9 @@ List<_BookChapter> _chaptersFromJson(
       id: chapter['id'] as String? ?? materialId,
       title: chapter['title'] as String? ?? 'Chapter',
       subtitle: chapter['subtitle'] as String? ?? materialTitle,
-      url: chapter['url'] as String? ?? '',
+      unit: (chapter['unit'] ?? chapter['url']) as String? ?? '',
       fileName: chapter['fileName'] as String? ?? '',
-      quizSheetId: chapter['quizSheetId'] as String?,
+      quiz: (chapter['quiz'] ?? chapter['quizSheetId']) as String?,
     );
   }).toList();
 }

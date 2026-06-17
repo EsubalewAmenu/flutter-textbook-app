@@ -11,7 +11,7 @@ Future<void> openPdfForReading({
   required String path,
   required String title,
   String originalFileName = '',
-  String? quizChapterId,
+  String? quizSheetId,
 }) async {
   final pdfPath = await _preparePdfPath(
     path: path,
@@ -26,7 +26,7 @@ Future<void> openPdfForReading({
         filePath: pdfPath,
         title: title,
         storageKey: originalFileName.isNotEmpty ? originalFileName : title,
-        quizChapterId: quizChapterId,
+        quizSheetId: quizSheetId,
       ),
     ),
   );

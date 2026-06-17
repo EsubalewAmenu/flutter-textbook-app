@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/features/quiz/data/static_quiz_source.dart';
 
 class QuizScreen extends StatefulWidget {
-  final ChapterQuiz quiz;
+  final String quizSheetId;
+  final String title;
 
   const QuizScreen({
     super.key,
-    required this.quiz,
+    required this.quizSheetId,
+    required this.title,
   });
 
   @override
@@ -14,14 +16,23 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  late final List<int?> _answers =
-      List<int?>.filled(widget.quiz.questions.length, null);
+  static const _quizSource = GoogleSheetsQuizSource();
+
+  late Future<ChapterQuiz> _quizFuture = _loadQuiz();
+  List<int?> _answers = const [];
   bool _submitted = false;
 
-  int get _score {
+  Future<ChapterQuiz> _loadQuiz() {
+    return _quizSource.loadQuiz(
+      catalogSheetId: widget.quizSheetId,
+      title: widget.title,
+    );
+  }
+
+  int _score(ChapterQuiz quiz) {
     var score = 0;
-    for (var index = 0; index < widget.quiz.questions.length; index++) {
-      if (_answers[index] == widget.quiz.questions[index].correctOptionIndex) {
+    for (var index = 0; index < quiz.questions.length; index++) {
+      if (_answers[index] == quiz.questions[index].correctOptionIndex) {
         score += 1;
       }
     }
@@ -30,80 +41,158 @@ class _QuizScreenState extends State<QuizScreen> {
 
   bool get _allAnswered => _answers.every((answer) => answer != null);
 
+  void _syncAnswerSlots(ChapterQuiz quiz) {
+    if (_answers.length == quiz.questions.length) return;
+    _answers = List<int?>.filled(quiz.questions.length, null);
+    _submitted = false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final questions = widget.quiz.questions;
+    return FutureBuilder<ChapterQuiz>(
+      future: _quizFuture,
+      builder: (context, snapshot) {
+        final title = snapshot.data?.title ?? widget.title;
+        return Scaffold(
+          appBar: AppBar(title: Text(title)),
+          body: _buildBody(context, snapshot),
+        );
+      },
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    AsyncSnapshot<ChapterQuiz> snapshot,
+  ) {
+    if (snapshot.connectionState != ConnectionState.done) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (snapshot.hasError) {
+      return _MessageView(
+        icon: Icons.cloud_off_rounded,
+        message: 'Could not load this quiz. Please check your connection.',
+        action: TextButton.icon(
+          onPressed: () {
+            setState(() {
+              _quizFuture = _loadQuiz();
+            });
+          },
+          icon: const Icon(Icons.refresh_rounded),
+          label: const Text('Retry'),
+        ),
+      );
+    }
+
+    final quiz = snapshot.data;
+    if (quiz == null || quiz.questions.isEmpty) {
+      return const _MessageView(
+        icon: Icons.quiz_outlined,
+        message: 'No quiz questions are available yet.',
+      );
+    }
+
+    _syncAnswerSlots(quiz);
+    final questions = quiz.questions;
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.quiz.title),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (_submitted)
-            Card(
-              margin: const EdgeInsets.only(bottom: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.workspace_premium_rounded,
-                      color: theme.colorScheme.secondary,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        'Score: $_score of ${questions.length}',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (_submitted)
+          Card(
+            margin: const EdgeInsets.only(bottom: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.workspace_premium_rounded,
+                    color: theme.colorScheme.secondary,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Score: ${_score(quiz)} of ${questions.length}',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-          for (var index = 0; index < questions.length; index++)
-            _QuestionCard(
-              questionNumber: index + 1,
-              question: questions[index],
-              selectedOptionIndex: _answers[index],
-              submitted: _submitted,
-              onChanged: (optionIndex) {
-                if (_submitted) return;
-                setState(() => _answers[index] = optionIndex);
-              },
-            ),
-          const SizedBox(height: 8),
-          FilledButton.icon(
-            onPressed: _allAnswered
-                ? () {
-                    setState(() => _submitted = true);
-                  }
-                : null,
-            icon: const Icon(Icons.check_circle_rounded),
-            label: Text(_submitted ? 'Submitted' : 'Submit answers'),
           ),
-          if (_submitted)
-            TextButton.icon(
-              onPressed: () {
-                setState(() {
-                  for (var index = 0; index < _answers.length; index++) {
-                    _answers[index] = null;
-                  }
-                  _submitted = false;
-                });
-              },
-              icon: const Icon(Icons.replay_rounded),
-              label: const Text('Try again'),
-            ),
-        ],
+        for (var index = 0; index < questions.length; index++)
+          _QuestionCard(
+            questionNumber: index + 1,
+            question: questions[index],
+            selectedOptionIndex: _answers[index],
+            submitted: _submitted,
+            onChanged: (optionIndex) {
+              if (_submitted) return;
+              setState(() => _answers[index] = optionIndex);
+            },
+          ),
+        const SizedBox(height: 8),
+        FilledButton.icon(
+          onPressed: _allAnswered
+              ? () {
+                  setState(() => _submitted = true);
+                }
+              : null,
+          icon: const Icon(Icons.check_circle_rounded),
+          label: Text(_submitted ? 'Submitted' : 'Submit answers'),
+        ),
+        if (_submitted)
+          TextButton.icon(
+            onPressed: () {
+              setState(() {
+                _answers = List<int?>.filled(questions.length, null);
+                _submitted = false;
+              });
+            },
+            icon: const Icon(Icons.replay_rounded),
+            label: const Text('Try again'),
+          ),
+      ],
+    );
+  }
+}
+
+class _MessageView extends StatelessWidget {
+  final IconData icon;
+  final String message;
+  final Widget? action;
+
+  const _MessageView({
+    required this.icon,
+    required this.message,
+    this.action,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 44, color: theme.colorScheme.secondary),
+            const SizedBox(height: 12),
+            Text(message, textAlign: TextAlign.center),
+            if (action != null) ...[
+              const SizedBox(height: 8),
+              action!,
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -225,8 +314,10 @@ class _QuestionCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
-              Text(question.explanation),
+              if (question.explanation.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(question.explanation),
+              ],
             ],
           ],
         ),

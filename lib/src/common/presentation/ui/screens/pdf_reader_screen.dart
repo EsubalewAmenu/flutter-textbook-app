@@ -11,14 +11,14 @@ class PdfReaderScreen extends StatefulWidget {
   final String filePath;
   final String title;
   final String storageKey;
-  final String? quizChapterId;
+  final String? quizSheetId;
 
   const PdfReaderScreen({
     super.key,
     required this.filePath,
     required this.title,
     required this.storageKey,
-    this.quizChapterId,
+    this.quizSheetId,
   });
 
   @override
@@ -28,7 +28,7 @@ class PdfReaderScreen extends StatefulWidget {
 class _PdfReaderScreenState extends State<PdfReaderScreen> {
   static const _channel = MethodChannel('ethio_digital_library/pdf_renderer');
   static const _viewType = 'ethio_digital_library/native_pdf_view';
-  static const _quizSource = StaticQuizSource();
+  static const _quizSource = GoogleSheetsQuizSource();
 
   late final String _readingPositionKey;
 
@@ -198,7 +198,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
-          if (_quizSource.hasQuiz(widget.quizChapterId))
+          if (_quizSource.hasQuiz(widget.quizSheetId))
             IconButton(
               tooltip: 'Quiz',
               onPressed: _openQuiz,
@@ -217,12 +217,15 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
   }
 
   void _openQuiz() {
-    final quiz = _quizSource.quizForChapter(widget.quizChapterId);
-    if (quiz == null) return;
+    final quizSheetId = widget.quizSheetId;
+    if (!_quizSource.hasQuiz(quizSheetId)) return;
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => QuizScreen(quiz: quiz),
+        builder: (_) => QuizScreen(
+          quizSheetId: quizSheetId!,
+          title: '${widget.title} Quiz',
+        ),
       ),
     );
   }

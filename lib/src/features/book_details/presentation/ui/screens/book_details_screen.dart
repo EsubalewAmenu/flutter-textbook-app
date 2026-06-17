@@ -416,6 +416,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
             image: libraryEntryCover(entry),
             id: id,
             originalFileName: chapter.fileName,
+            quizSheetId: chapter.quizSheetId,
           );
         },
       );
@@ -467,7 +468,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
           path: path,
           title: title,
           originalFileName: book['originalFileName'] as String? ?? '',
-          quizChapterId: id,
+          quizSheetId: chapter.quizSheetId,
         );
       } catch (error) {
         if (!context.mounted) return;
@@ -508,6 +509,7 @@ class _BookChapter {
   final String subtitle;
   final String url;
   final String fileName;
+  final String? quizSheetId;
 
   const _BookChapter({
     required this.id,
@@ -515,6 +517,7 @@ class _BookChapter {
     required this.subtitle,
     required this.url,
     this.fileName = '',
+    this.quizSheetId,
   });
 }
 
@@ -584,6 +587,7 @@ List<_BookChapter> _chaptersFromJson(
       subtitle: chapter['subtitle'] as String? ?? materialTitle,
       url: chapter['url'] as String? ?? '',
       fileName: chapter['fileName'] as String? ?? '',
+      quizSheetId: chapter['quizSheetId'] as String?,
     );
   }).toList();
 }

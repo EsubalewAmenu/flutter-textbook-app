@@ -6,6 +6,10 @@ final storeRefProvider = Provider<StoreRef<String, Map<String, dynamic>>>(
   (ref) => StoreRef<String, Map<String, dynamic>>.main(),
 );
 
+final favoritesStoreRefProvider = Provider<StoreRef<String, List<dynamic>>>(
+  (ref) => StoreRef<String, List<dynamic>>.main(),
+);
+
 final downloadsDatabaseProvider = Provider<Database>(
   (ref) => DatabaseConfig.getDatabaseInstance(
     DatabaseConfig.downloadsDatabaseName,

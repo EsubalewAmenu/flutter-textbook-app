@@ -411,11 +411,12 @@ class _ChapterDownloadTile extends ConsumerWidget {
         onPressed: () {
           DownloadAlert.show(
             context: context,
-            url: chapter.url,
+            url: chapter.unit,
             name: title,
             image: libraryEntryCover(entry),
             id: id,
             originalFileName: chapter.fileName,
+            quiz: chapter.quiz,
           );
         },
       );
@@ -467,6 +468,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
           path: path,
           title: title,
           originalFileName: book['originalFileName'] as String? ?? '',
+          quiz: chapter.quiz,
         );
       } catch (error) {
         if (!context.mounted) return;
@@ -505,15 +507,17 @@ class _BookChapter {
   final String id;
   final String title;
   final String subtitle;
-  final String url;
+  final String unit;
   final String fileName;
+  final String? quiz;
 
   const _BookChapter({
     required this.id,
     required this.title,
     required this.subtitle,
-    required this.url,
+    required this.unit,
     this.fileName = '',
+    this.quiz,
   });
 }
 
@@ -540,49 +544,35 @@ class _ChapterMaterial {
 Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
   final raw = await rootBundle.loadString('assets/data/local_catalog.json');
   final json = jsonDecode(raw) as Map<String, dynamic>;
-  final groups = json['chapterGroups'] as Map<String, dynamic>?;
-  final group = groups?[entry.id?.t] as List<dynamic>?;
-  if (group == null || group.isEmpty) {
-    return const [];
-  }
+  final groups = json['chapterGroups'] as Map<String, dynamic>;
+  final group = groups[entry.id!.t!] as List<dynamic>;
 
   return group.map((tabJson) {
     final tab = tabJson as Map<String, dynamic>;
-    final materialsJson = tab['materials'] as List<dynamic>? ?? [];
+    final materialsJson = tab['materials'] as List<dynamic>;
     return _ChapterTab(
-      title: tab['title'] as String? ?? 'Book',
+      title: tab['title'] as String,
       materials: materialsJson.map((materialJson) {
         final material = materialJson as Map<String, dynamic>;
         return _ChapterMaterial(
-          title: material['title'] as String? ?? entry.title!.t!,
-          chapters: _chaptersFromJson(
-            material['chapters'] as List<dynamic>?,
-            entry.id!.t!,
-            material['title'] as String? ?? entry.title!.t!,
-          ),
+          title: material['title'] as String,
+          chapters: _chaptersFromJson(material['chapters'] as List<dynamic>),
         );
       }).toList(),
     );
   }).toList();
 }
 
-List<_BookChapter> _chaptersFromJson(
-  List<dynamic>? chaptersJson,
-  String materialId,
-  String materialTitle,
-) {
-  if (chaptersJson == null || chaptersJson.isEmpty) {
-    return const [];
-  }
-
+List<_BookChapter> _chaptersFromJson(List<dynamic> chaptersJson) {
   return chaptersJson.map((chapterJson) {
-    final chapter = chapterJson as Map<String, dynamic>;
+    final row = chapterJson as List<dynamic>;
     return _BookChapter(
-      id: chapter['id'] as String? ?? materialId,
-      title: chapter['title'] as String? ?? 'Chapter',
-      subtitle: chapter['subtitle'] as String? ?? materialTitle,
-      url: chapter['url'] as String? ?? '',
-      fileName: chapter['fileName'] as String? ?? '',
+      id: row[0] as String,
+      title: row[1] as String,
+      subtitle: row[2] as String,
+      fileName: row[3] as String,
+      unit: row[4] as String,
+      quiz: row[5] as String,
     );
   }).toList();
 }

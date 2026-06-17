@@ -15,6 +15,7 @@ class DownloadAlert extends ConsumerStatefulWidget {
   final String image;
   final String id;
   final String originalFileName;
+  final String? quiz;
 
   const DownloadAlert({
     super.key,
@@ -23,6 +24,7 @@ class DownloadAlert extends ConsumerStatefulWidget {
     required this.image,
     required this.id,
     this.originalFileName = '',
+    this.quiz,
   });
 
   static Future show({
@@ -32,6 +34,7 @@ class DownloadAlert extends ConsumerStatefulWidget {
     required String image,
     required String id,
     String originalFileName = '',
+    String? quiz,
   }) async {
     return showDialog(
       barrierDismissible: false,
@@ -42,6 +45,7 @@ class DownloadAlert extends ConsumerStatefulWidget {
         image: image,
         id: id,
         originalFileName: originalFileName,
+        quiz: quiz,
       ),
     );
   }
@@ -157,6 +161,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
             'size': size,
             'name': widget.name,
             'originalFileName': widget.originalFileName,
+            'quiz': widget.quiz,
           };
 
           ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
@@ -194,6 +199,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
         'size': size,
         'name': widget.name,
         'originalFileName': widget.originalFileName,
+        'quiz': widget.quiz,
       };
 
       ref.read(downloadsNotifierProvider.notifier).addBook(book, widget.id);
@@ -215,8 +221,13 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
     final ref = value.trim();
     if (ref.isEmpty) return '';
     if (ref.contains('/') || ref.endsWith('.pdf')) return '';
+    final fileId = ref.startsWith('_')
+        ? '1${ref.substring(1)}'
+        : ref.startsWith('1')
+            ? ref
+            : '1$ref';
     final host = ['dr', 'ive.usercontent.', 'goo', 'gle.com'].join();
-    return 'https://$host/download?id=$ref&export=download&confirm=t';
+    return 'https://$host/download?id=$fileId&export=download&confirm=t';
   }
 
   @override

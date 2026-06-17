@@ -95,8 +95,6 @@ class GenreFeedNotifier extends _$GenreFeedNotifier {
   }
 
   String _entryKey(Entry entry) {
-    return entry.id?.t ??
-        (entry.link?.isNotEmpty ?? false ? entry.link!.first.href : null) ??
-        '${entry.title?.t}-${entry.author?.name?.t}';
+    return entry.id!.t!;
   }
 }

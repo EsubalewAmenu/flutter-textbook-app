@@ -38,33 +38,15 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
       feedBody.remove('link');
     }
 
-    final entries = feedBody is Map ? feedBody['entry'] : null;
+    final entries = feedBody is Map ? feedBody['entries'] : null;
     if (entries is! List) continue;
 
-    for (final entry in entries.whereType<Map>()) {
-      final id = _textValue(entry['id']);
-      final author = entry['author'];
-      if (author is Map) {
-        author.remove('uri');
-      }
-
-      final links = entry['link'];
-      final keptLinks = <Map<String, dynamic>>[];
-      if (links is List) {
-        final coverHref = _firstHrefStartingWith(links, 'local-cover:');
-        final routeHref = _firstHrefStartingWith(links, '/catalog/');
-        if (coverHref != null) keptLinks.add({'href': coverHref});
-        if (routeHref != null) keptLinks.add({'href': routeHref});
-      }
-      entry['link'] = keptLinks;
-
-      if (_hasCategory(entry, 'Collection')) {
-        entry.remove('summary');
-        continue;
-      }
-
+    for (final entry in entries.whereType<List>()) {
+      final id = entry[1].toString();
       if (id.startsWith('pdf-')) bookCount += 1;
     }
+
+    feed['feed'] = _compactFeed(feedBody as Map);
   }
 
   for (final tabs in chapterGroups.values.whereType<List>()) {
@@ -82,14 +64,14 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
         final chapters = material['chapters'];
         if (chapters is! List) continue;
 
-        for (final chapter in chapters.whereType<Map>()) {
+        material['chapters'] = chapters.cast<List>().map((chapter) {
           chapterCount += 1;
-          chapter['url'] = _extractFileRef(chapter['url']);
-          chapter.remove('en${'crypted'}');
-          if ((chapter['url'] as String).isNotEmpty) {
+          final row = _compactChapterRow(chapter);
+          if (row[4].isNotEmpty) {
             configuredChapterCount += 1;
           }
-        }
+          return row;
+        }).toList(growable: false);
       }
     }
   }
@@ -105,6 +87,61 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
     chapterCount: chapterCount,
     configuredChapterCount: configuredChapterCount,
   );
+}
+
+Map<String, dynamic> _compactFeed(Map feedBody) {
+  final entries = feedBody['entries'];
+  return {
+    'title': _textValue(feedBody['title']),
+    'entries': entries is List
+        ? entries.cast<List>().map(_compactEntryRow).toList(growable: false)
+        : const <List<Object>>[],
+  };
+}
+
+List<Object> _compactEntryRow(List row) {
+  final id = row[1].toString();
+  final categories = _completeCategoryLabels(id, _categoryLabels(row[3]));
+  return List<Object>.generate(7, (index) {
+    if (index == 3) return categories;
+    if (index >= row.length) return '';
+    return row[index]?.toString() ?? '';
+  });
+}
+
+List<String> _categoryLabels(Object? categories) {
+  if (categories == null) return const <String>[];
+  final values = categories is List ? categories : [categories];
+  return values
+      .map((category) {
+        if (category is Map) return category['label']?.toString() ?? '';
+        return category.toString();
+      })
+      .where((label) => label.isNotEmpty)
+      .toList(growable: false);
+}
+
+List<String> _completeCategoryLabels(String id, List<String> labels) {
+  final completed = labels.toSet();
+  if (id.startsWith('collection-')) completed.add('Collection');
+  if (id.startsWith('pdf-')) completed.add('PDF');
+  return completed.toList(growable: false);
+}
+
+List<String> _compactChapterRow(List row) {
+  return List<String>.generate(6, (index) {
+    if (index >= row.length) return '';
+    final value = row[index]?.toString() ?? '';
+    if (index == 4) return _catalogRef(_extractFileRef(value));
+    return value;
+  });
+}
+
+String _catalogRef(String value) {
+  if (!value.startsWith('1')) return value;
+  final hidden = value.substring(1);
+  if (hidden.startsWith('1')) return '_$hidden';
+  return hidden;
 }
 
 String _extractFileRef(Object? value) {
@@ -136,22 +173,6 @@ String _extractFileRef(Object? value) {
 String _textValue(Object? value) {
   if (value is Map) return value[r'$t']?.toString() ?? '';
   return value?.toString() ?? '';
-}
-
-String? _firstHrefStartingWith(List links, String prefix) {
-  for (final link in links.whereType<Map>()) {
-    final href = link['href']?.toString();
-    if (href != null && href.startsWith(prefix)) return href;
-  }
-  return null;
-}
-
-bool _hasCategory(Map entry, String label) {
-  final categories = entry['category'];
-  if (categories is! List) return false;
-  return categories
-      .whereType<Map>()
-      .any((category) => category['label'] == label);
 }
 
 class _CatalogResult {

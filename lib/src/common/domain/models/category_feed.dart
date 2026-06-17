@@ -85,26 +85,19 @@ class Feed {
     xmlnsXsi = json[r'xmlns$xsi'] as String?;
     xmlnsOdl = json[r'xmlns$odl'] as String?;
     xmlnsSchema = json[r'xmlns$schema'] as String?;
-    id = json['id'] != null
-        ? Id.fromJson(json['id'] as Map<String, dynamic>)
-        : null;
-    title = json['title'] != null
-        ? Id.fromJson(json['title'] as Map<String, dynamic>)
-        : null;
-    updated = json['updated'] != null
-        ? Id.fromJson(json['updated'] as Map<String, dynamic>)
-        : null;
-    icon = json['icon'] != null
-        ? Id.fromJson(json['icon'] as Map<String, dynamic>)
-        : null;
-    author = json['author'] != null
-        ? Author.fromJson(json['author'] as Map<String, dynamic>)
-        : null;
+    id = json['id'] != null ? Id.fromJson(json['id']) : null;
+    title = json['title'] != null ? Id.fromJson(json['title']) : null;
+    updated = json['updated'] != null ? Id.fromJson(json['updated']) : null;
+    icon = json['icon'] != null ? Id.fromJson(json['icon']) : null;
+    author = json['author'] != null ? Author.fromJson(json['author']) : null;
     if (json['link'] != null) {
       link = <Link>[];
-      json['link'].forEach((v) {
-        link!.add(Link.fromJson(v as Map<String, dynamic>));
-      });
+      final links = json['link'];
+      if (links is List) {
+        for (final value in links) {
+          link!.add(Link.fromJson(value));
+        }
+      }
     }
     opensearchTotalResults = json[r'opensearch$totalResults'] != null
         ? Id.fromJson(json[r'opensearch$totalResults'] as Map<String, dynamic>)
@@ -116,7 +109,6 @@ class Feed {
         ? Id.fromJson(json[r'opensearch$startIndex'] as Map<String, dynamic>)
         : null;
     if (json['entry'] != null) {
-      final String t = json['entry'].runtimeType.toString();
       try {
         entry = <Entry>[];
         json['entry'].forEach((v) {
@@ -185,8 +177,14 @@ class Id {
 
   Id({this.t});
 
-  Id.fromJson(Map<String, dynamic> json) {
-    t = json[r'$t'] as String?;
+  Id.fromJson(Object? json) {
+    if (json is String) {
+      t = json;
+    } else if (json is Map<String, dynamic>) {
+      t = json[r'$t'] as String?;
+    } else if (json is Map) {
+      t = json[r'$t']?.toString();
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -208,16 +206,14 @@ class Author {
 
   Author({this.name, this.uri, this.email});
 
-  Author.fromJson(Map<String, dynamic> json) {
-    name = json['name'] != null
-        ? Id.fromJson(json['name'] as Map<String, dynamic>)
-        : null;
-    uri = json['uri'] != null
-        ? Id.fromJson(json['uri'] as Map<String, dynamic>)
-        : null;
-    email = json['email'] != null
-        ? Id.fromJson(json['email'] as Map<String, dynamic>)
-        : null;
+  Author.fromJson(Object? json) {
+    if (json is String) {
+      name = Id(t: json);
+    } else if (json is Map) {
+      name = json['name'] != null ? Id.fromJson(json['name']) : null;
+      uri = json['uri'] != null ? Id.fromJson(json['uri']) : null;
+      email = json['email'] != null ? Id.fromJson(json['email']) : null;
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -259,14 +255,18 @@ class Link {
     this.thrCount,
   });
 
-  Link.fromJson(Map<String, dynamic> json) {
-    rel = json['rel'] as String?;
-    type = json['type'] as String?;
-    href = json['href'] as String?;
-    title = json['title'] as String?;
-    opdsActiveFacet = json['opds:activeFacet'] as String?;
-    opdsFacetGroup = json['opds:facetGroup'] as String?;
-    thrCount = json['thr:count'] as String?;
+  Link.fromJson(Object? json) {
+    if (json is String) {
+      href = json;
+    } else if (json is Map) {
+      rel = json['rel'] as String?;
+      type = json['type'] as String?;
+      href = json['href'] as String?;
+      title = json['title'] as String?;
+      opdsActiveFacet = json['opds:activeFacet'] as String?;
+      opdsFacetGroup = json['opds:facetGroup'] as String?;
+      thrCount = json['thr:count'] as String?;
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -317,57 +317,43 @@ class Entry {
   });
 
   Entry.fromJson(Map<String, dynamic> json) {
-    title = json['title'] != null
-        ? Id.fromJson(json['title'] as Map<String, dynamic>)
-        : null;
-    id = json['id'] != null
-        ? Id.fromJson(json['id'] as Map<String, dynamic>)
-        : null;
+    title = json['title'] != null ? Id.fromJson(json['title']) : null;
+    id = json['id'] != null ? Id.fromJson(json['id']) : null;
     if (json['author'] != null) {
-      try {
-        author = Author1.fromJson(json['author'][0] as Map<String, dynamic>);
-      } catch (_) {
-        author = Author1.fromJson(json['author'] as Map<String, dynamic>);
+      final authorJson = json['author'];
+      if (authorJson is List && authorJson.isNotEmpty) {
+        author = Author1.fromJson(authorJson.first);
+      } else {
+        author = Author1.fromJson(authorJson);
       }
     }
 
-    published = json['published'] != null
-        ? Id.fromJson(json['published'] as Map<String, dynamic>)
-        : null;
-    updated = json['updated'] != null
-        ? Id.fromJson(json['updated'] as Map<String, dynamic>)
-        : null;
+    published =
+        json['published'] != null ? Id.fromJson(json['published']) : null;
+    updated = json['updated'] != null ? Id.fromJson(json['updated']) : null;
     dctermsLanguage = json[r'dcterms$language'] != null
-        ? Id.fromJson(json[r'dcterms$language'] as Map<String, dynamic>)
+        ? Id.fromJson(json[r'dcterms$language'])
         : null;
     dctermsPublisher = json[r'dcterms$publisher'] != null
-        ? Id.fromJson(json[r'dcterms$publisher'] as Map<String, dynamic>)
+        ? Id.fromJson(json[r'dcterms$publisher'])
         : null;
     dctermsIssued = json[r'dcterms$issued'] != null
-        ? Id.fromJson(json[r'dcterms$issued'] as Map<String, dynamic>)
+        ? Id.fromJson(json[r'dcterms$issued'])
         : null;
-    summary = json['summary'] != null
-        ? Id.fromJson(json['summary'] as Map<String, dynamic>)
-        : null;
+    summary = json['summary'] != null ? Id.fromJson(json['summary']) : null;
     if (json['category'] != null) {
       category = <Category>[];
-      try {
-        json['category'].forEach((v) {
-          category!.add(Category.fromJson(v as Map<String, dynamic>));
-        });
-      } catch (_) {
-        category!.add(
-          Category.fromJson(json['category'] as Map<String, dynamic>),
-        );
+      final categories = json['category'];
+      if (categories is List) {
+        for (final value in categories) {
+          category!.add(Category.fromJson(value));
+        }
+      } else {
+        category!.add(Category.fromJson(categories));
       }
     }
     if (json['link'] != null) {
-      link = <Link1>[];
-      try {
-        json['link'].forEach((v) {
-          link!.add(Link1.fromJson(v as Map<String, dynamic>));
-        });
-      } catch (_) {}
+      link = _linksFromJson(json['link']);
     }
     schemaSeries = json[r'schema$Series'] != null
         ? SchemaSeries.fromJson(json[r'schema$Series'] as Map<String, dynamic>)
@@ -427,13 +413,13 @@ class Author1 {
 
   Author1({this.name, this.uri});
 
-  Author1.fromJson(Map<String, dynamic> json) {
-    name = json['name'] != null
-        ? Id.fromJson(json['name'] as Map<String, dynamic>)
-        : null;
-    uri = json['uri'] != null
-        ? Id.fromJson(json['uri'] as Map<String, dynamic>)
-        : null;
+  Author1.fromJson(Object? json) {
+    if (json is String) {
+      name = Id(t: json);
+    } else if (json is Map) {
+      name = json['name'] != null ? Id.fromJson(json['name']) : null;
+      uri = json['uri'] != null ? Id.fromJson(json['uri']) : null;
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -460,10 +446,14 @@ class Category {
 
   Category({this.label, this.term, this.scheme});
 
-  Category.fromJson(Map<String, dynamic> json) {
-    label = json['label'] as String?;
-    term = json['term'] as String?;
-    scheme = json['scheme'] as String?;
+  Category.fromJson(Object? json) {
+    if (json is String) {
+      label = json;
+    } else if (json is Map) {
+      label = json['label'] as String?;
+      term = json['term'] as String?;
+      scheme = json['scheme'] as String?;
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -488,11 +478,15 @@ class Link1 {
 
   Link1({this.type, this.rel, this.title, this.href});
 
-  Link1.fromJson(Map<String, dynamic> json) {
-    type = json['type'] as String?;
-    rel = json['rel'] as String?;
-    title = json['title'] as String?;
-    href = json['href'] as String?;
+  Link1.fromJson(Object? json) {
+    if (json is String) {
+      href = json;
+    } else if (json is Map) {
+      type = json['type'] as String?;
+      rel = json['rel'] as String?;
+      title = json['title'] as String?;
+      href = json['href'] as String?;
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -508,6 +502,31 @@ class Link1 {
   String toString() {
     return 'Link1(type: $type, rel: $rel, title: $title, href: $href)';
   }
+}
+
+List<Link1> _linksFromJson(Object? json) {
+  final links = <Link1>[];
+  if (json is List) {
+    for (final value in json) {
+      links.add(Link1.fromJson(value));
+    }
+  } else if (json is Map) {
+    final cover = json['cover']?.toString();
+    final catalog = json['catalog']?.toString();
+    final href = json['href']?.toString();
+    if (cover != null && cover.isNotEmpty) {
+      links.add(Link1(href: cover));
+    }
+    if (catalog != null && catalog.isNotEmpty) {
+      links.add(Link1(href: catalog));
+    }
+    if (href != null && href.isNotEmpty) {
+      links.add(Link1(href: href));
+    }
+  } else if (json is String) {
+    links.add(Link1(href: json));
+  }
+  return links;
 }
 
 class SchemaSeries {

@@ -467,6 +467,7 @@ class _ChapterDownloadTile extends ConsumerWidget {
           path: path,
           title: title,
           originalFileName: book['originalFileName'] as String? ?? '',
+          quizChapterId: id,
         );
       } catch (error) {
         if (!context.mounted) return;

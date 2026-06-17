@@ -4,18 +4,21 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_ebook_app/src/features/quiz/quiz.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PdfReaderScreen extends StatefulWidget {
   final String filePath;
   final String title;
   final String storageKey;
+  final String? quizChapterId;
 
   const PdfReaderScreen({
     super.key,
     required this.filePath,
     required this.title,
     required this.storageKey,
+    this.quizChapterId,
   });
 
   @override
@@ -25,6 +28,7 @@ class PdfReaderScreen extends StatefulWidget {
 class _PdfReaderScreenState extends State<PdfReaderScreen> {
   static const _channel = MethodChannel('ethio_digital_library/pdf_renderer');
   static const _viewType = 'ethio_digital_library/native_pdf_view';
+  static const _quizSource = StaticQuizSource();
 
   late final String _readingPositionKey;
 
@@ -194,6 +198,12 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
+          if (_quizSource.hasQuiz(widget.quizChapterId))
+            IconButton(
+              tooltip: 'Quiz',
+              onPressed: _openQuiz,
+              icon: const Icon(Icons.quiz_rounded),
+            ),
           if (_pageCount > 0)
             IconButton(
               tooltip: 'Go to page',
@@ -203,6 +213,17 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
         ],
       ),
       body: _buildBody(darkMode),
+    );
+  }
+
+  void _openQuiz() {
+    final quiz = _quizSource.quizForChapter(widget.quizChapterId);
+    if (quiz == null) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuizScreen(quiz: quiz),
+      ),
     );
   }
 

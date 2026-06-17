@@ -52,6 +52,7 @@ class DownloadsScreen extends ConsumerWidget {
                               title: book['name'] as String,
                               originalFileName:
                                   book['originalFileName'] as String? ?? '',
+                              quizChapterId: book['id'] as String?,
                             );
                           } catch (error) {
                             if (!context.mounted) return;

@@ -1,7 +1,7 @@
 name: flutter_ebook_app
 description: A Flutter app for eBooks
 
-version: 4.0.0+98
+version: 4.0.1+99
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

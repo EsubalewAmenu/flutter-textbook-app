@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dio/dio.dart';
 
 class QuizQuestion {
@@ -28,6 +30,7 @@ class GoogleSheetsQuizSource {
   const GoogleSheetsQuizSource();
 
   static const _driveFilePrefix = '1';
+  static const _questionLimit = 5;
 
   bool hasQuiz(String? catalogQuiz) {
     return catalogQuiz != null && catalogQuiz.trim().isNotEmpty;
@@ -51,8 +54,14 @@ class GoogleSheetsQuizSource {
       options: Options(responseType: ResponseType.plain),
     );
     final csv = response.data ?? '';
-    final questions = _questionsFromCsv(csv);
+    final questions = _randomSample(_questionsFromCsv(csv));
     return ChapterQuiz(title: title, questions: questions);
+  }
+
+  List<QuizQuestion> _randomSample(List<QuizQuestion> questions) {
+    if (questions.length <= _questionLimit) return questions;
+    final shuffled = List<QuizQuestion>.of(questions)..shuffle(Random());
+    return shuffled.take(_questionLimit).toList();
   }
 
   String _restoreGoogleSheetId(String catalogQuiz) {

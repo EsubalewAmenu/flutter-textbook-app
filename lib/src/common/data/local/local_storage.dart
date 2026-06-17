@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+export 'local_catalog_store.dart';
+
 class LocalStorage {
   static final LocalStorage _instance = LocalStorage._privateConstructor();
 

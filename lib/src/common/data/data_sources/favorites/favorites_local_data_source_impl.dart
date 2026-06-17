@@ -4,11 +4,11 @@ import 'package:sembast/sembast.dart';
 
 class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
   final Database _database;
-  final StoreRef<String, Map<String, dynamic>> _store;
+  final StoreRef<String, List<dynamic>> _store;
 
   const FavoritesLocalDataSourceImpl({
     required Database database,
-    required StoreRef<String, Map<String, dynamic>> store,
+    required StoreRef<String, List<dynamic>> store,
   })  : _database = database,
         _store = store;
 
@@ -41,7 +41,7 @@ final favoritesLocalDataSourceProvider =
     Provider.autoDispose<FavoritesLocalDataSource>(
   (ref) {
     final database = ref.watch(favoritesDatabaseProvider);
-    final store = ref.watch(storeRefProvider);
+    final store = ref.watch(favoritesStoreRefProvider);
     return FavoritesLocalDataSourceImpl(database: database, store: store);
   },
 );

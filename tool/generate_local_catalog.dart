@@ -38,20 +38,11 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
       feedBody.remove('link');
     }
 
-    final entries = feedBody is Map ? feedBody['entry'] : null;
+    final entries = feedBody is Map ? feedBody['entries'] : null;
     if (entries is! List) continue;
 
-    for (final entry in entries.whereType<Map>()) {
-      final id = _textValue(entry['id']);
-      final author = entry['author'];
-      if (author is Map) {
-        author.remove('uri');
-      }
-
-      if (_hasCategory(entry, 'Collection')) {
-        entry.remove('summary');
-      }
-
+    for (final entry in entries.whereType<List>()) {
+      final id = entry[1].toString();
       if (id.startsWith('pdf-')) bookCount += 1;
     }
 
@@ -73,7 +64,7 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
         final chapters = material['chapters'];
         if (chapters is! List) continue;
 
-        material['chapters'] = chapters.map((chapter) {
+        material['chapters'] = chapters.cast<List>().map((chapter) {
           chapterCount += 1;
           final row = _compactChapterRow(chapter);
           if (row[4].isNotEmpty) {
@@ -99,94 +90,51 @@ _CatalogResult _cleanCatalog(Map<String, dynamic> catalog) {
 }
 
 Map<String, dynamic> _compactFeed(Map feedBody) {
-  final compact = <String, dynamic>{};
-  final title = _textValue(feedBody['title']);
-  if (title.isNotEmpty) compact['title'] = title;
-
-  final entries = feedBody['entry'];
-  if (entries is List) {
-    compact['entry'] =
-        entries.whereType<Map>().map(_compactEntry).toList(growable: false);
-  }
-  return compact;
+  final entries = feedBody['entries'];
+  return {
+    'title': _textValue(feedBody['title']),
+    'entries': entries is List
+        ? entries.cast<List>().map(_compactEntryRow).toList(growable: false)
+        : const <List<Object>>[],
+  };
 }
 
-Map<String, dynamic> _compactEntry(Map entry) {
-  final compact = <String, dynamic>{};
-  for (final key in ['title', 'id', 'summary']) {
-    final value = _textValue(entry[key]);
-    if (value.isNotEmpty) compact[key] = value;
-  }
-
-  final author = entry['author'];
-  final authorName =
-      author is Map ? _textValue(author['name']) : author?.toString() ?? '';
-  if (authorName.isNotEmpty) compact['author'] = authorName;
-
-  final categories = entry['category'];
-  if (categories is List) {
-    final labels = categories
-        .map(
-          (category) => category is Map
-              ? category['label']?.toString() ?? ''
-              : category.toString(),
-        )
-        .where((label) => label.isNotEmpty)
-        .toList(growable: false);
-    if (labels.isNotEmpty) compact['category'] = labels;
-  }
-
-  final link = _compactLink(entry['link']);
-  if (link.isNotEmpty) compact['link'] = link;
-  return compact;
+List<Object> _compactEntryRow(List row) {
+  final id = row[1].toString();
+  final categories = _completeCategoryLabels(id, _categoryLabels(row[3]));
+  return List<Object>.generate(7, (index) {
+    if (index == 3) return categories;
+    if (index >= row.length) return '';
+    return row[index]?.toString() ?? '';
+  });
 }
 
-Map<String, dynamic> _compactLink(Object? links) {
-  final compact = <String, dynamic>{};
-  if (links is Map) {
-    final coverHref = links['cover']?.toString();
-    final routeHref = links['catalog']?.toString();
-    final href = links['href']?.toString();
-    if (coverHref != null && coverHref.isNotEmpty) {
-      compact['cover'] = coverHref;
-    }
-    if (routeHref != null && routeHref.isNotEmpty) {
-      compact['catalog'] = routeHref;
-    }
-    if (href != null && href.isNotEmpty) {
-      compact['href'] = href;
-    }
-  } else if (links is List) {
-    final coverHref = _firstHrefStartingWith(links, 'local-cover:');
-    final routeHref = _firstHrefStartingWith(links, '/catalog/');
-    if (coverHref != null) compact['cover'] = coverHref;
-    if (routeHref != null) compact['catalog'] = routeHref;
-  }
-  return compact;
+List<String> _categoryLabels(Object? categories) {
+  if (categories == null) return const <String>[];
+  final values = categories is List ? categories : [categories];
+  return values
+      .map((category) {
+        if (category is Map) return category['label']?.toString() ?? '';
+        return category.toString();
+      })
+      .where((label) => label.isNotEmpty)
+      .toList(growable: false);
 }
 
-List<String> _compactChapterRow(Object? chapter) {
-  if (chapter is List) {
-    return List<String>.generate(6, (index) {
-      if (index >= chapter.length) return '';
-      final value = chapter[index]?.toString() ?? '';
-      if (index == 4) return _catalogRef(_extractFileRef(value));
-      return value;
-    });
-  }
+List<String> _completeCategoryLabels(String id, List<String> labels) {
+  final completed = labels.toSet();
+  if (id.startsWith('collection-')) completed.add('Collection');
+  if (id.startsWith('pdf-')) completed.add('PDF');
+  return completed.toList(growable: false);
+}
 
-  if (chapter is Map) {
-    return [
-      chapter['id']?.toString() ?? '',
-      chapter['title']?.toString() ?? 'Chapter',
-      chapter['subtitle']?.toString() ?? '',
-      chapter['fileName']?.toString() ?? '',
-      _catalogRef(_extractFileRef(chapter['unit'] ?? chapter['url'])),
-      chapter['quiz']?.toString() ?? chapter['quizSheetId']?.toString() ?? '',
-    ];
-  }
-
-  return ['', 'Chapter', '', '', '', ''];
+List<String> _compactChapterRow(List row) {
+  return List<String>.generate(6, (index) {
+    if (index >= row.length) return '';
+    final value = row[index]?.toString() ?? '';
+    if (index == 4) return _catalogRef(_extractFileRef(value));
+    return value;
+  });
 }
 
 String _catalogRef(String value) {
@@ -225,23 +173,6 @@ String _extractFileRef(Object? value) {
 String _textValue(Object? value) {
   if (value is Map) return value[r'$t']?.toString() ?? '';
   return value?.toString() ?? '';
-}
-
-String? _firstHrefStartingWith(List links, String prefix) {
-  for (final link in links.whereType<Map>()) {
-    final href = link['href']?.toString();
-    if (href != null && href.startsWith(prefix)) return href;
-  }
-  return null;
-}
-
-bool _hasCategory(Map entry, String label) {
-  final categories = entry['category'];
-  if (categories is! List) return false;
-  return categories.any((category) {
-    if (category is Map) return category['label'] == label;
-    return category == label;
-  });
 }
 
 class _CatalogResult {

@@ -544,66 +544,35 @@ class _ChapterMaterial {
 Future<List<_ChapterTab>> _loadTabs(Entry entry) async {
   final raw = await rootBundle.loadString('assets/data/local_catalog.json');
   final json = jsonDecode(raw) as Map<String, dynamic>;
-  final groups = json['chapterGroups'] as Map<String, dynamic>?;
-  final group = groups?[entry.id?.t] as List<dynamic>?;
-  if (group == null || group.isEmpty) {
-    return const [];
-  }
+  final groups = json['chapterGroups'] as Map<String, dynamic>;
+  final group = groups[entry.id!.t!] as List<dynamic>;
 
   return group.map((tabJson) {
     final tab = tabJson as Map<String, dynamic>;
-    final materialsJson = tab['materials'] as List<dynamic>? ?? [];
+    final materialsJson = tab['materials'] as List<dynamic>;
     return _ChapterTab(
-      title: tab['title'] as String? ?? 'Book',
+      title: tab['title'] as String,
       materials: materialsJson.map((materialJson) {
         final material = materialJson as Map<String, dynamic>;
         return _ChapterMaterial(
-          title: material['title'] as String? ?? entry.title!.t!,
-          chapters: _chaptersFromJson(
-            material['chapters'] as List<dynamic>?,
-            entry.id!.t!,
-            material['title'] as String? ?? entry.title!.t!,
-          ),
+          title: material['title'] as String,
+          chapters: _chaptersFromJson(material['chapters'] as List<dynamic>),
         );
       }).toList(),
     );
   }).toList();
 }
 
-List<_BookChapter> _chaptersFromJson(
-  List<dynamic>? chaptersJson,
-  String materialId,
-  String materialTitle,
-) {
-  if (chaptersJson == null || chaptersJson.isEmpty) {
-    return const [];
-  }
-
+List<_BookChapter> _chaptersFromJson(List<dynamic> chaptersJson) {
   return chaptersJson.map((chapterJson) {
-    if (chapterJson is List) {
-      return _BookChapter(
-        id: _chapterCell(chapterJson, 0, materialId),
-        title: _chapterCell(chapterJson, 1, 'Chapter'),
-        subtitle: _chapterCell(chapterJson, 2, materialTitle),
-        fileName: _chapterCell(chapterJson, 3, ''),
-        unit: _chapterCell(chapterJson, 4, ''),
-        quiz: _chapterCell(chapterJson, 5, ''),
-      );
-    }
-
-    final chapter = chapterJson as Map<String, dynamic>;
+    final row = chapterJson as List<dynamic>;
     return _BookChapter(
-      id: chapter['id'] as String? ?? materialId,
-      title: chapter['title'] as String? ?? 'Chapter',
-      subtitle: chapter['subtitle'] as String? ?? materialTitle,
-      unit: (chapter['unit'] ?? chapter['url']) as String? ?? '',
-      fileName: chapter['fileName'] as String? ?? '',
-      quiz: (chapter['quiz'] ?? chapter['quizSheetId']) as String?,
+      id: row[0] as String,
+      title: row[1] as String,
+      subtitle: row[2] as String,
+      fileName: row[3] as String,
+      unit: row[4] as String,
+      quiz: row[5] as String,
     );
   }).toList();
-}
-
-String _chapterCell(List<dynamic> row, int index, String fallback) {
-  if (index >= row.length) return fallback;
-  return row[index]?.toString() ?? fallback;
 }

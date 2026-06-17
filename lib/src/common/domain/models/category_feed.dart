@@ -1,174 +1,48 @@
 class CategoryFeed {
-  String? version;
-  String? encoding;
   Feed? feed;
 
-  CategoryFeed({this.version, this.encoding, this.feed});
+  CategoryFeed({this.feed});
 
   CategoryFeed.fromJson(Map<String, dynamic> json) {
-    version = json['version'] as String?;
-    encoding = json['encoding'] as String?;
-    feed = json['feed'] != null
-        ? Feed.fromJson(json['feed'] as Map<String, dynamic>)
-        : null;
+    feed = Feed.fromJson(json['feed'] as Map<String, dynamic>);
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['version'] = version;
-    data['encoding'] = encoding;
-    if (feed != null) {
-      data['feed'] = feed!.toJson();
-    }
-    return data;
+    return <String, dynamic>{
+      if (feed != null) 'feed': feed!.toJson(),
+    };
   }
 
   @override
   String toString() {
-    return 'CategoryFeed(version: $version, encoding: $encoding, feed: $feed)';
+    return 'CategoryFeed(feed: $feed)';
   }
 }
 
 class Feed {
-  String? xmlLang;
-  String? xmlns;
-  String? xmlnsDcterms;
-  String? xmlnsThr;
-  String? xmlnsApp;
-  String? xmlnsOpensearch;
-  String? xmlnsOpds;
-  String? xmlnsXsi;
-  String? xmlnsOdl;
-  String? xmlnsSchema;
-  Id? id;
   Id? title;
-  Id? updated;
-  Id? icon;
-  Author? author;
-  List<Link>? link;
-  Id? opensearchTotalResults;
-  Id? opensearchItemsPerPage;
-  Id? opensearchStartIndex;
   List<Entry>? entry;
 
-  Feed({
-    this.xmlLang,
-    this.xmlns,
-    this.xmlnsDcterms,
-    this.xmlnsThr,
-    this.xmlnsApp,
-    this.xmlnsOpensearch,
-    this.xmlnsOpds,
-    this.xmlnsXsi,
-    this.xmlnsOdl,
-    this.xmlnsSchema,
-    this.id,
-    this.title,
-    this.updated,
-    this.icon,
-    this.author,
-    this.link,
-    this.opensearchTotalResults,
-    this.opensearchItemsPerPage,
-    this.opensearchStartIndex,
-    this.entry,
-  });
+  Feed({this.title, this.entry});
 
   Feed.fromJson(Map<String, dynamic> json) {
-    xmlLang = json['xml:lang'] as String?;
-    xmlns = json['xmlns'] as String?;
-    xmlnsDcterms = json[r'xmlns$dcterms'] as String?;
-    xmlnsThr = json[r'xmlns$thr'] as String?;
-    xmlnsApp = json[r'xmlns$app'] as String?;
-    xmlnsOpensearch = json[r'xmlns$opensearch'] as String?;
-    xmlnsOpds = json[r'xmlns$opds'] as String?;
-    xmlnsXsi = json[r'xmlns$xsi'] as String?;
-    xmlnsOdl = json[r'xmlns$odl'] as String?;
-    xmlnsSchema = json[r'xmlns$schema'] as String?;
-    id = json['id'] != null ? Id.fromJson(json['id']) : null;
-    title = json['title'] != null ? Id.fromJson(json['title']) : null;
-    updated = json['updated'] != null ? Id.fromJson(json['updated']) : null;
-    icon = json['icon'] != null ? Id.fromJson(json['icon']) : null;
-    author = json['author'] != null ? Author.fromJson(json['author']) : null;
-    if (json['link'] != null) {
-      link = <Link>[];
-      final links = json['link'];
-      if (links is List) {
-        for (final value in links) {
-          link!.add(Link.fromJson(value));
-        }
-      }
-    }
-    opensearchTotalResults = json[r'opensearch$totalResults'] != null
-        ? Id.fromJson(json[r'opensearch$totalResults'] as Map<String, dynamic>)
-        : null;
-    opensearchItemsPerPage = json[r'opensearch$itemsPerPage'] != null
-        ? Id.fromJson(json[r'opensearch$itemsPerPage'] as Map<String, dynamic>)
-        : null;
-    opensearchStartIndex = json[r'opensearch$startIndex'] != null
-        ? Id.fromJson(json[r'opensearch$startIndex'] as Map<String, dynamic>)
-        : null;
-    if (json['entry'] != null) {
-      try {
-        entry = <Entry>[];
-        json['entry'].forEach((v) {
-          entry!.add(Entry.fromJson(v as Map<String, dynamic>));
-        });
-      } catch (_) {
-        entry = <Entry>[];
-        entry!.add(Entry.fromJson(json['entry'] as Map<String, dynamic>));
-      }
-    }
+    title = Id(t: json['title'] as String);
+    entry = (json['entries'] as List<dynamic>)
+        .map((value) => Entry.fromJson(value as List<dynamic>))
+        .toList(growable: false);
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['xml:lang'] = xmlLang;
-    data['xmlns'] = xmlns;
-    data[r'xmlns$dcterms'] = xmlnsDcterms;
-    data[r'xmlns$thr'] = xmlnsThr;
-    data[r'xmlns$app'] = xmlnsApp;
-    data[r'xmlns$opensearch'] = xmlnsOpensearch;
-    data[r'xmlns$opds'] = xmlnsOpds;
-    data[r'xmlns$xsi'] = xmlnsXsi;
-    data[r'xmlns$odl'] = xmlnsOdl;
-    data[r'xmlns$schema'] = xmlnsSchema;
-    if (id != null) {
-      data['id'] = id!.toJson();
-    }
-    if (title != null) {
-      data['title'] = title!.toJson();
-    }
-    if (updated != null) {
-      data['updated'] = updated!.toJson();
-    }
-    if (icon != null) {
-      data['icon'] = icon!.toJson();
-    }
-    if (author != null) {
-      data['author'] = author!.toJson();
-    }
-    if (link != null) {
-      data['link'] = link!.map((v) => v.toJson()).toList();
-    }
-    if (opensearchTotalResults != null) {
-      data[r'opensearch$totalResults'] = opensearchTotalResults!.toJson();
-    }
-    if (opensearchItemsPerPage != null) {
-      data[r'opensearch$itemsPerPage'] = opensearchItemsPerPage!.toJson();
-    }
-    if (opensearchStartIndex != null) {
-      data[r'opensearch$startIndex'] = opensearchStartIndex!.toJson();
-    }
-    if (entry != null) {
-      data['entry'] = entry!.map((v) => v.toJson()).toList();
-    }
-    return data;
+    return <String, dynamic>{
+      if (title != null) 'title': title!.t,
+      if (entry != null)
+        'entries': entry!.map((value) => value.toJson()).toList(),
+    };
   }
 
   @override
   String toString() {
-    return 'Feed(xmlLang: $xmlLang, xmlns: $xmlns, xmlnsDcterms: $xmlnsDcterms, xmlnsThr: $xmlnsThr, xmlnsApp: $xmlnsApp, xmlnsOpensearch: $xmlnsOpensearch, xmlnsOpds: $xmlnsOpds, xmlnsXsi: $xmlnsXsi, xmlnsOdl: $xmlnsOdl, xmlnsSchema: $xmlnsSchema, id: $id, title: $title, updated: $updated, icon: $icon, author: $author, link: $link, opensearchTotalResults: $opensearchTotalResults, opensearchItemsPerPage: $opensearchItemsPerPage, opensearchStartIndex: $opensearchStartIndex, entry: $entry)';
+    return 'Feed(title: $title, entry: $entry)';
   }
 }
 
@@ -177,20 +51,8 @@ class Id {
 
   Id({this.t});
 
-  Id.fromJson(Object? json) {
-    if (json is String) {
-      t = json;
-    } else if (json is Map<String, dynamic>) {
-      t = json[r'$t'] as String?;
-    } else if (json is Map) {
-      t = json[r'$t']?.toString();
-    }
-  }
-
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data[r'$t'] = t;
-    return data;
+    return <String, dynamic>{r'$t': t};
   }
 
   @override
@@ -199,359 +61,85 @@ class Id {
   }
 }
 
-class Author {
-  Id? name;
-  Id? uri;
-  Id? email;
-
-  Author({this.name, this.uri, this.email});
-
-  Author.fromJson(Object? json) {
-    if (json is String) {
-      name = Id(t: json);
-    } else if (json is Map) {
-      name = json['name'] != null ? Id.fromJson(json['name']) : null;
-      uri = json['uri'] != null ? Id.fromJson(json['uri']) : null;
-      email = json['email'] != null ? Id.fromJson(json['email']) : null;
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    if (name != null) {
-      data['name'] = name!.toJson();
-    }
-    if (uri != null) {
-      data['uri'] = uri!.toJson();
-    }
-    if (email != null) {
-      data['email'] = email!.toJson();
-    }
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'Author(name: $name, uri: $uri, email: $email)';
-  }
-}
-
-class Link {
-  String? rel;
-  String? type;
-  String? href;
-  String? title;
-  String? opdsActiveFacet;
-  String? opdsFacetGroup;
-  String? thrCount;
-
-  Link({
-    this.rel,
-    this.type,
-    this.href,
-    this.title,
-    this.opdsActiveFacet,
-    this.opdsFacetGroup,
-    this.thrCount,
-  });
-
-  Link.fromJson(Object? json) {
-    if (json is String) {
-      href = json;
-    } else if (json is Map) {
-      rel = json['rel'] as String?;
-      type = json['type'] as String?;
-      href = json['href'] as String?;
-      title = json['title'] as String?;
-      opdsActiveFacet = json['opds:activeFacet'] as String?;
-      opdsFacetGroup = json['opds:facetGroup'] as String?;
-      thrCount = json['thr:count'] as String?;
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['rel'] = rel;
-    data['type'] = type;
-    data['href'] = href;
-    data['title'] = title;
-    data['opds:activeFacet'] = opdsActiveFacet;
-    data['opds:facetGroup'] = opdsFacetGroup;
-    data['thr:count'] = thrCount;
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'Link(rel: $rel, type: $type, href: $href, title: $title, opdsActiveFacet: $opdsActiveFacet, opdsFacetGroup: $opdsFacetGroup, thrCount: $thrCount)';
-  }
-}
-
 class Entry {
   Id? title;
   Id? id;
   Author1? author;
-  Id? published;
-  Id? updated;
-  Id? dctermsLanguage;
-  Id? dctermsPublisher;
-  Id? dctermsIssued;
   Id? summary;
   List<Category>? category;
   List<Link1>? link;
-  SchemaSeries? schemaSeries;
 
   Entry({
     this.title,
     this.id,
     this.author,
-    this.published,
-    this.updated,
-    this.dctermsLanguage,
-    this.dctermsPublisher,
-    this.dctermsIssued,
     this.summary,
     this.category,
     this.link,
-    this.schemaSeries,
   });
 
-  Entry.fromJson(Map<String, dynamic> json) {
-    title = json['title'] != null ? Id.fromJson(json['title']) : null;
-    id = json['id'] != null ? Id.fromJson(json['id']) : null;
-    if (json['author'] != null) {
-      final authorJson = json['author'];
-      if (authorJson is List && authorJson.isNotEmpty) {
-        author = Author1.fromJson(authorJson.first);
-      } else {
-        author = Author1.fromJson(authorJson);
-      }
-    }
-
-    published =
-        json['published'] != null ? Id.fromJson(json['published']) : null;
-    updated = json['updated'] != null ? Id.fromJson(json['updated']) : null;
-    dctermsLanguage = json[r'dcterms$language'] != null
-        ? Id.fromJson(json[r'dcterms$language'])
-        : null;
-    dctermsPublisher = json[r'dcterms$publisher'] != null
-        ? Id.fromJson(json[r'dcterms$publisher'])
-        : null;
-    dctermsIssued = json[r'dcterms$issued'] != null
-        ? Id.fromJson(json[r'dcterms$issued'])
-        : null;
-    summary = json['summary'] != null ? Id.fromJson(json['summary']) : null;
-    if (json['category'] != null) {
-      category = <Category>[];
-      final categories = json['category'];
-      if (categories is List) {
-        for (final value in categories) {
-          category!.add(Category.fromJson(value));
-        }
-      } else {
-        category!.add(Category.fromJson(categories));
-      }
-    }
-    if (json['link'] != null) {
-      link = _linksFromJson(json['link']);
-    }
-    schemaSeries = json[r'schema$Series'] != null
-        ? SchemaSeries.fromJson(json[r'schema$Series'] as Map<String, dynamic>)
-        : null;
+  Entry.fromJson(List<dynamic> row) {
+    title = Id(t: row[0] as String);
+    id = Id(t: row[1] as String);
+    author = Author1(name: Id(t: row[2] as String));
+    category = (row[3] as List<dynamic>)
+        .map((value) => Category(label: value as String))
+        .toList(growable: false);
+    link = <Link1>[
+      Link1(href: row[4] as String),
+      Link1(href: row[5] as String),
+    ];
+    summary = Id(t: row[6] as String);
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    if (title != null) {
-      data['title'] = title!.toJson();
-    }
-    if (id != null) {
-      data['id'] = id!.toJson();
-    }
-    if (author != null) {
-      data['author'] = author!.toJson();
-    }
-    if (published != null) {
-      data['published'] = published!.toJson();
-    }
-    if (updated != null) {
-      data['updated'] = updated!.toJson();
-    }
-    if (dctermsLanguage != null) {
-      data[r'dcterms$language'] = dctermsLanguage!.toJson();
-    }
-    if (dctermsPublisher != null) {
-      data[r'dcterms$publisher'] = dctermsPublisher!.toJson();
-    }
-    if (dctermsIssued != null) {
-      data[r'dcterms$issued'] = dctermsIssued!.toJson();
-    }
-    if (summary != null) {
-      data['summary'] = summary!.toJson();
-    }
-    if (category != null) {
-      data['category'] = category!.map((v) => v.toJson()).toList();
-    }
-    if (link != null) {
-      data['link'] = link!.map((v) => v.toJson()).toList();
-    }
-    if (schemaSeries != null) {
-      data[r'schema$Series'] = schemaSeries!.toJson();
-    }
-    return data;
+  List<Object> toJson() {
+    return <Object>[
+      title?.t ?? '',
+      id?.t ?? '',
+      author?.name?.t ?? '',
+      category?.map((value) => value.label ?? '').toList(growable: false) ??
+          const <String>[],
+      link?[0].href ?? '',
+      link?[1].href ?? '',
+      summary?.t ?? '',
+    ];
   }
 
   @override
   String toString() {
-    return 'Entry(title: $title, id: $id, author: $author, published: $published, updated: $updated, dctermsLanguage: $dctermsLanguage, dctermsPublisher: $dctermsPublisher, dctermsIssued: $dctermsIssued, summary: $summary, category: $category, link: $link, schemaSeries: $schemaSeries)';
+    return 'Entry(title: $title, id: $id, author: $author, summary: $summary, category: $category, link: $link)';
   }
 }
 
 class Author1 {
   Id? name;
-  Id? uri;
 
-  Author1({this.name, this.uri});
-
-  Author1.fromJson(Object? json) {
-    if (json is String) {
-      name = Id(t: json);
-    } else if (json is Map) {
-      name = json['name'] != null ? Id.fromJson(json['name']) : null;
-      uri = json['uri'] != null ? Id.fromJson(json['uri']) : null;
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    if (name != null) {
-      data['name'] = name!.toJson();
-    }
-    if (uri != null) {
-      data['uri'] = uri!.toJson();
-    }
-    return data;
-  }
+  Author1({this.name});
 
   @override
   String toString() {
-    return 'Author1(name: $name, uri: $uri)';
+    return 'Author1(name: $name)';
   }
 }
 
 class Category {
   String? label;
-  String? term;
-  String? scheme;
 
-  Category({this.label, this.term, this.scheme});
-
-  Category.fromJson(Object? json) {
-    if (json is String) {
-      label = json;
-    } else if (json is Map) {
-      label = json['label'] as String?;
-      term = json['term'] as String?;
-      scheme = json['scheme'] as String?;
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['label'] = label;
-    data['term'] = term;
-    data['scheme'] = scheme;
-    return data;
-  }
+  Category({this.label});
 
   @override
   String toString() {
-    return 'Category(label: $label, term: $term, scheme: $scheme)';
+    return 'Category(label: $label)';
   }
 }
 
 class Link1 {
-  String? type;
-  String? rel;
-  String? title;
   String? href;
 
-  Link1({this.type, this.rel, this.title, this.href});
-
-  Link1.fromJson(Object? json) {
-    if (json is String) {
-      href = json;
-    } else if (json is Map) {
-      type = json['type'] as String?;
-      rel = json['rel'] as String?;
-      title = json['title'] as String?;
-      href = json['href'] as String?;
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['type'] = type;
-    data['rel'] = rel;
-    data['title'] = title;
-    data['href'] = href;
-    return data;
-  }
+  Link1({this.href});
 
   @override
   String toString() {
-    return 'Link1(type: $type, rel: $rel, title: $title, href: $href)';
-  }
-}
-
-List<Link1> _linksFromJson(Object? json) {
-  final links = <Link1>[];
-  if (json is List) {
-    for (final value in json) {
-      links.add(Link1.fromJson(value));
-    }
-  } else if (json is Map) {
-    final cover = json['cover']?.toString();
-    final catalog = json['catalog']?.toString();
-    final href = json['href']?.toString();
-    if (cover != null && cover.isNotEmpty) {
-      links.add(Link1(href: cover));
-    }
-    if (catalog != null && catalog.isNotEmpty) {
-      links.add(Link1(href: catalog));
-    }
-    if (href != null && href.isNotEmpty) {
-      links.add(Link1(href: href));
-    }
-  } else if (json is String) {
-    links.add(Link1(href: json));
-  }
-  return links;
-}
-
-class SchemaSeries {
-  String? schemaPosition;
-  String? schemaName;
-  String? schemaUrl;
-
-  SchemaSeries({this.schemaPosition, this.schemaName, this.schemaUrl});
-
-  SchemaSeries.fromJson(Map<String, dynamic> json) {
-    schemaPosition = json['schema:position'] as String?;
-    schemaName = json['schema:name'] as String?;
-    schemaUrl = json['schema:url'] as String?;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['schema:position'] = schemaPosition;
-    data['schema:name'] = schemaName;
-    data['schema:url'] = schemaUrl;
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'SchemaSeries(schemaPosition: $schemaPosition, schemaName: $schemaName, schemaUrl: $schemaUrl)';
+    return 'Link1(href: $href)';
   }
 }

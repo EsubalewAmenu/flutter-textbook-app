@@ -43,9 +43,9 @@ class GoogleSheetsQuizSource {
     final sheetId = _restoreGoogleSheetId(catalogQuiz);
     final uri = Uri.https(
       'docs.google.com',
-      '/spreadsheets/d/$sheetId/gviz/tq',
+      '/spreadsheets/d/$sheetId/export',
       const {
-        'tqx': 'out:csv',
+        'format': 'csv',
         'sheet': 'Quiz',
       },
     );
@@ -142,6 +142,13 @@ class GoogleSheetsQuizSource {
     if (answer.isEmpty) return null;
 
     final normalizedAnswer = _normalizedAnswerValue(answer);
+
+    final letter = normalizedAnswer.toUpperCase();
+    if (letter.length == 1) {
+      final index = letter.codeUnitAt(0) - 'A'.codeUnitAt(0);
+      if (index >= 0 && index < options.length) return index;
+    }
+
     final exactOptionIndex = options.indexWhere(
       (option) => _normalizedAnswerValue(option) == normalizedAnswer,
     );
@@ -154,17 +161,11 @@ class GoogleSheetsQuizSource {
         return numericOption != null && numericOption == numericAnswer;
       });
       if (numericOptionIndex != -1) return numericOptionIndex;
-    }
 
-    final letter = normalizedAnswer.toUpperCase();
-    if (letter.length == 1) {
-      final index = letter.codeUnitAt(0) - 'A'.codeUnitAt(0);
-      if (index >= 0 && index < options.length) return index;
-    }
-
-    if (numericAnswer != null && numericAnswer % 1 == 0) {
-      final index = numericAnswer.toInt();
-      if (index >= 1 && index <= options.length) return index - 1;
+      if (numericAnswer % 1 == 0) {
+        final index = numericAnswer.toInt();
+        if (index >= 1 && index <= options.length) return index - 1;
+      }
     }
 
     return null;

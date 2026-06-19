@@ -30,7 +30,7 @@ class GoogleSheetsQuizSource {
   const GoogleSheetsQuizSource();
 
   static const _driveFilePrefix = '1';
-  static const _questionLimit = 5;
+  static const _questionLimit = 10;
 
   bool hasQuiz(String? catalogQuiz) {
     return catalogQuiz != null && catalogQuiz.trim().isNotEmpty;
@@ -79,7 +79,8 @@ class GoogleSheetsQuizSource {
 
     final headers = <String, int>{};
     for (var index = 0; index < rows.first.length; index++) {
-      headers[_normalizeHeader(rows.first[index])] = index;
+      final header = _normalizeHeader(rows.first[index]);
+      if (header.isNotEmpty) headers[header] = index;
     }
 
     final questions = <QuizQuestion>[];
@@ -95,12 +96,14 @@ class GoogleSheetsQuizSource {
       ].where((option) => option.isNotEmpty).toList();
       if (options.length < 2) continue;
 
-      final answer = _cell(
-        row,
-        headers,
-        const ['correctoption', 'correctanswer', 'answer', 'correct'],
+      final correctIndex = _correctIndex(
+        _cell(
+          row,
+          headers,
+          const ['correctoption', 'correctanswer', 'answer', 'correct'],
+        ),
+        options,
       );
-      final correctIndex = _correctIndex(answer, options);
       if (correctIndex == null) continue;
 
       questions.add(
@@ -138,21 +141,51 @@ class GoogleSheetsQuizSource {
     final answer = value.trim();
     if (answer.isEmpty) return null;
 
-    final letter = answer.toUpperCase();
+    final normalizedAnswer = _normalizedAnswerValue(answer);
+    final exactOptionIndex = options.indexWhere(
+      (option) => _normalizedAnswerValue(option) == normalizedAnswer,
+    );
+    if (exactOptionIndex != -1) return exactOptionIndex;
+
+    final numericAnswer = num.tryParse(normalizedAnswer);
+    if (numericAnswer != null) {
+      final numericOptionIndex = options.indexWhere((option) {
+        final numericOption = num.tryParse(_normalizedAnswerValue(option));
+        return numericOption != null && numericOption == numericAnswer;
+      });
+      if (numericOptionIndex != -1) return numericOptionIndex;
+    }
+
+    final letter = normalizedAnswer.toUpperCase();
     if (letter.length == 1) {
       final index = letter.codeUnitAt(0) - 'A'.codeUnitAt(0);
       if (index >= 0 && index < options.length) return index;
     }
 
-    final number = int.tryParse(answer);
-    if (number != null && number >= 1 && number <= options.length) {
-      return number - 1;
+    if (numericAnswer != null && numericAnswer % 1 == 0) {
+      final index = numericAnswer.toInt();
+      if (index >= 1 && index <= options.length) return index - 1;
     }
 
-    final optionIndex = options.indexWhere(
-      (option) => option.toLowerCase() == answer.toLowerCase(),
-    );
-    return optionIndex == -1 ? null : optionIndex;
+    return null;
+  }
+
+  String _normalizedAnswerValue(String value) {
+    return _decodeHtmlEntities(value)
+        .replaceAll(RegExp('<[^>]+>'), '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim()
+        .toLowerCase();
+  }
+
+  String _decodeHtmlEntities(String value) {
+    return value
+        .replaceAll('&nbsp;', ' ')
+        .replaceAll('&amp;', '&')
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'");
   }
 
   List<List<String>> _parseCsv(String csv) {

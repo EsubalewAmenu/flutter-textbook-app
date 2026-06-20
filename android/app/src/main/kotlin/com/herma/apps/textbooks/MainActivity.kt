@@ -1,26 +1,8 @@
 package com.herma.apps.textbooks
 
-import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.ColorMatrix
-import android.graphics.ColorMatrixColorFilter
-import android.graphics.Color
-import android.os.ParcelFileDescriptor
-import android.util.LruCache
-import android.view.View
-import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.ImageView
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import io.flutter.plugin.common.StandardMessageCodec
-import io.flutter.plugin.platform.PlatformView
-import io.flutter.plugin.platform.PlatformViewFactory
-import io.legere.pdfiumandroid.PdfDocument
-import io.legere.pdfiumandroid.PdfiumCore
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -28,7 +10,6 @@ import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
 import java.net.UnknownHostException
-import java.util.concurrent.Executors
 import javax.crypto.Cipher
 import javax.crypto.CipherInputStream
 import javax.crypto.SecretKeyFactory
@@ -38,28 +19,13 @@ import javax.crypto.spec.SecretKeySpec
 
 class MainActivity : FlutterActivity() {
     private val channel = "ethio_digital_library/pdf_renderer"
-    private val nativeReaderViewType = "ethio_digital_library/native_pdf_view"
-    private val readerKey = chars(90, 88, 67, 70, 33, 64, 35, 36, 49, 50, 51, 52)
     private val contentKey = chars(118, 122, 102, 57, 43, 85, 51, 107, 97, 57, 60, 109, 49, 67, 60, 87)
     private lateinit var methodChannel: MethodChannel
-    private val nativeReaders = mutableMapOf<Int, NativePdfReaderView>()
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
         methodChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channel)
-        flutterEngine
-            .platformViewsController
-            .registry
-            .registerViewFactory(
-                nativeReaderViewType,
-                NativePdfReaderFactory(
-                    methodChannel = methodChannel,
-                    readerKey = readerKey,
-                    onCreated = { id, view -> nativeReaders[id] = view },
-                    onDisposed = { id -> nativeReaders.remove(id) },
-                ),
-            )
         methodChannel.setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
@@ -72,17 +38,6 @@ class MainActivity : FlutterActivity() {
                         }
                         val downloadId = call.argument<String>("downloadId") ?: path
                         downloadPdf(normalizeDownloadUrl(url), path, downloadId, result)
-                    }
-                    "goToPage" -> {
-                        val viewId = call.argument<Int>("viewId")
-                        val page = call.argument<Int>("page") ?: 0
-                        val view = viewId?.let { nativeReaders[it] }
-                        if (view == null) {
-                            result.error("missing_reader", "Reader is not ready.", null)
-                            return@setMethodCallHandler
-                        }
-                        view.goToPage(page)
-                        result.success(null)
                     }
                     "preparePdf" -> {
                         val path = call.argument<String>("path")
@@ -401,274 +356,4 @@ class MainActivity : FlutterActivity() {
             )
         }
     }
-}
-
-private class NativePdfReaderFactory(
-    private val methodChannel: MethodChannel,
-    private val readerKey: String,
-    private val onCreated: (Int, NativePdfReaderView) -> Unit,
-    private val onDisposed: (Int) -> Unit,
-) : PlatformViewFactory(StandardMessageCodec.INSTANCE) {
-    override fun create(context: Context, viewId: Int, args: Any?): PlatformView {
-        val params = args as? Map<*, *> ?: emptyMap<String, Any>()
-        val view = NativePdfReaderView(
-            context = context,
-            viewId = viewId,
-            params = params,
-            methodChannel = methodChannel,
-            readerKey = readerKey,
-            onDisposed = onDisposed,
-        )
-        onCreated(viewId, view)
-        return view
-    }
-}
-
-private class NativePdfReaderView(
-    context: Context,
-    private val viewId: Int,
-    params: Map<*, *>,
-    private val methodChannel: MethodChannel,
-    private val readerKey: String,
-    private val onDisposed: (Int) -> Unit,
-) : PlatformView {
-    private val appContext = context.applicationContext
-    private val recyclerView = RecyclerView(context)
-    private val layoutManager = LinearLayoutManager(context)
-    private val renderExecutor = Executors.newSingleThreadExecutor()
-    private val pageCache = object : LruCache<Int, Bitmap>(24 * 1024 * 1024) {
-        override fun sizeOf(key: Int, value: Bitmap): Int = value.byteCount
-    }
-    private var pdfiumCore: PdfiumCore? = null
-    private var document: PdfDocument? = null
-    private var descriptor: ParcelFileDescriptor? = null
-    private var pageCount = 0
-    private val darkMode = params["darkMode"] as? Boolean ?: false
-    private var disposed = false
-
-    init {
-        val path = params["path"] as? String
-        val initialPage = params["initialPage"] as? Int ?: 0
-
-        recyclerView.layoutManager = layoutManager
-        recyclerView.setBackgroundColor(if (darkMode) Color.BLACK else Color.WHITE)
-        recyclerView.itemAnimator = null
-        recyclerView.setItemViewCacheSize(4)
-        recyclerView.addOnScrollListener(
-            object : RecyclerView.OnScrollListener() {
-                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                    notifyPageChanged()
-                }
-
-                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                    if (newState == RecyclerView.SCROLL_STATE_IDLE) notifyPageChanged()
-                }
-            },
-        )
-
-        if (path.isNullOrBlank()) {
-            notifyFailure("Book file was missing.")
-        } else {
-            load(File(path), initialPage)
-        }
-    }
-
-    override fun getView(): View = recyclerView
-
-    override fun dispose() {
-        disposed = true
-        recyclerView.adapter = null
-        renderExecutor.shutdownNow()
-        pageCache.evictAll()
-        runCatching { document?.close() }
-        runCatching { descriptor?.close() }
-        onDisposed(viewId)
-    }
-
-    fun goToPage(page: Int) {
-        if (disposed) return
-        val target = page.coerceIn(0, (pageCount - 1).coerceAtLeast(0))
-        recyclerView.smoothScrollToPosition(target)
-    }
-
-    private fun load(file: File, initialPage: Int) {
-        if (!file.exists()) {
-            notifyFailure("Book file was not found.")
-            return
-        }
-
-        renderExecutor.execute {
-            try {
-                val core = PdfiumCore(appContext)
-                val pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-                val doc = core.newDocument(pfd, readerKey)
-                val pages = doc.getPageCount()
-
-                recyclerView.post {
-                    if (disposed) {
-                        runCatching { doc.close() }
-                        runCatching { pfd.close() }
-                        return@post
-                    }
-
-                    pdfiumCore = core
-                    descriptor = pfd
-                    document = doc
-                    pageCount = pages
-                    recyclerView.adapter = PdfPageAdapter()
-
-                    val target = initialPage.coerceIn(0, (pages - 1).coerceAtLeast(0))
-                    recyclerView.scrollToPosition(target)
-                    methodChannel.invokeMethod(
-                        "readerReady",
-                        mapOf("viewId" to viewId, "pages" to pages),
-                    )
-                    methodChannel.invokeMethod(
-                        "readerPageChanged",
-                        mapOf("viewId" to viewId, "page" to target, "pages" to pages),
-                    )
-                }
-            } catch (_: Exception) {
-                recyclerView.post {
-                    notifyFailure("Could not open this book.")
-                }
-            }
-        }
-    }
-
-    private fun notifyPageChanged() {
-        if (disposed || pageCount <= 0) return
-        val page = layoutManager.findFirstVisibleItemPosition()
-            .coerceIn(0, pageCount - 1)
-        methodChannel.invokeMethod(
-            "readerPageChanged",
-            mapOf("viewId" to viewId, "page" to page, "pages" to pageCount),
-        )
-    }
-
-    private inner class PdfPageAdapter : RecyclerView.Adapter<PdfPageHolder>() {
-        override fun getItemCount(): Int = pageCount
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PdfPageHolder {
-            val container = FrameLayout(parent.context).apply {
-                setPadding(0, 12, 0, 12)
-                layoutParams = RecyclerView.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                )
-            }
-            val imageView = ImageView(parent.context).apply {
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                adjustViewBounds = true
-                setBackgroundColor(if (darkMode) Color.BLACK else Color.WHITE)
-                if (darkMode) {
-                    colorFilter = ColorMatrixColorFilter(
-                        ColorMatrix(
-                            floatArrayOf(
-                                -1f, 0f, 0f, 0f, 255f,
-                                0f, -1f, 0f, 0f, 255f,
-                                0f, 0f, -1f, 0f, 255f,
-                                0f, 0f, 0f, 1f, 0f,
-                            ),
-                        ),
-                    )
-                }
-            }
-            container.addView(
-                imageView,
-                FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                ),
-            )
-            return PdfPageHolder(container, imageView)
-        }
-
-        override fun onBindViewHolder(holder: PdfPageHolder, position: Int) {
-            holder.boundPage = position
-            pageCache.get(position)?.let { bitmap ->
-                if (!bitmap.isRecycled) holder.showBitmap(bitmap)
-                return
-            }
-
-            holder.showLoading()
-            renderExecutor.execute {
-                val bitmap = renderPage(position) ?: return@execute
-                pageCache.put(position, bitmap)
-                holder.imageView.post {
-                    if (!disposed && holder.boundPage == position) {
-                        holder.showBitmap(bitmap)
-                    }
-                }
-            }
-        }
-    }
-
-    private inner class PdfPageHolder(
-        itemView: View,
-        val imageView: ImageView,
-    ) : RecyclerView.ViewHolder(itemView) {
-        var boundPage: Int = RecyclerView.NO_POSITION
-
-        fun showLoading() {
-            imageView.setImageDrawable(null)
-            imageView.layoutParams = imageView.layoutParams.apply {
-                width = ViewGroup.LayoutParams.MATCH_PARENT
-                height = estimatePageHeight()
-            }
-        }
-
-        fun showBitmap(bitmap: Bitmap) {
-            imageView.setImageBitmap(bitmap)
-            imageView.layoutParams = imageView.layoutParams.apply {
-                width = ViewGroup.LayoutParams.MATCH_PARENT
-                height = ViewGroup.LayoutParams.WRAP_CONTENT
-            }
-        }
-    }
-
-    private fun renderPage(pageIndex: Int): Bitmap? {
-        val core = pdfiumCore ?: return null
-        val doc = document ?: return null
-
-        return try {
-            synchronized(core) {
-                val openedPage = doc.openPage(pageIndex) ?: return null
-                openedPage.use { page ->
-                    val pageWidth = page.getPageWidthPoint().coerceAtLeast(1)
-                    val pageHeight = page.getPageHeightPoint().coerceAtLeast(1)
-                    val targetWidth = targetBitmapWidth()
-                    val targetHeight = (targetWidth.toFloat() / pageWidth * pageHeight)
-                        .toInt()
-                        .coerceAtLeast(1)
-                    val bitmap = Bitmap.createBitmap(
-                        targetWidth,
-                        targetHeight,
-                        Bitmap.Config.ARGB_8888,
-                    )
-                    bitmap.eraseColor(Color.WHITE)
-                    page.renderPageBitmap(bitmap, 0, 0, targetWidth, targetHeight, true, false)
-                    bitmap
-                }
-            }
-        } catch (_: Exception) {
-            null
-        }
-    }
-
-    private fun notifyFailure(message: String) {
-        if (disposed) return
-        methodChannel.invokeMethod(
-            "readerFailed",
-            mapOf("viewId" to viewId, "message" to message),
-        )
-    }
-
-    private fun targetBitmapWidth(): Int {
-        val metrics = recyclerView.resources.displayMetrics
-        val screenWidth = metrics.widthPixels
-        return screenWidth.coerceIn(720, 1800)
-    }
-
-    private fun estimatePageHeight(): Int = (targetBitmapWidth() / (8.5f / 11f)).toInt()
 }

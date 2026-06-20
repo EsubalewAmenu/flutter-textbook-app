@@ -1,10 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/features/quiz/quiz.dart';
+import 'package:pdfrx/pdfrx.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PdfReaderScreen extends StatefulWidget {
@@ -26,17 +25,17 @@ class PdfReaderScreen extends StatefulWidget {
 }
 
 class _PdfReaderScreenState extends State<PdfReaderScreen> {
-  static const _channel = MethodChannel('ethio_digital_library/pdf_renderer');
-  static const _viewType = 'ethio_digital_library/native_pdf_view';
   static const _quizSource = GoogleSheetsQuizSource();
+  static final _readerAccessKey = String.fromCharCodes(
+    const [90, 88, 67, 70, 33, 64, 35, 36, 49, 50, 51, 52],
+  );
 
+  final PdfViewerController _controller = PdfViewerController();
   late final String _readingPositionKey;
 
   int _currentPage = 0;
   int _pageCount = 0;
-  int? _nativeViewId;
   bool _positionLoaded = false;
-  bool _failed = false;
 
   @override
   void initState() {
@@ -44,14 +43,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     _readingPositionKey = 'reader_position:${base64Url.encode(
       utf8.encode(widget.storageKey),
     )}';
-    _channel.setMethodCallHandler(_handleReaderEvent);
     unawaited(_loadReadingPosition());
-  }
-
-  @override
-  void dispose() {
-    _channel.setMethodCallHandler(null);
-    super.dispose();
   }
 
   Future<void> _loadReadingPosition() async {
@@ -69,43 +61,29 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     await prefs.setInt(_readingPositionKey, page);
   }
 
-  Future<dynamic> _handleReaderEvent(MethodCall call) async {
-    final args = Map<String, dynamic>.from(call.arguments as Map? ?? {});
-    final viewId = args['viewId'] as int?;
-    if (viewId == null) return;
-    if (_nativeViewId == null) {
-      _nativeViewId = viewId;
-    } else if (viewId != _nativeViewId) {
-      return;
-    }
+  void _handleViewerReady(
+    PdfDocument document,
+    PdfViewerController _,
+  ) {
+    if (!mounted) return;
+    setState(() {
+      _pageCount = document.pages.length;
+      if (_pageCount > 0) {
+        _currentPage = _currentPage.clamp(0, _pageCount - 1);
+      }
+    });
+  }
 
-    switch (call.method) {
-      case 'readerReady':
-        final pages = args['pages'] as int? ?? 0;
-        if (!mounted) return;
-        setState(() {
-          _pageCount = pages;
-          if (_pageCount > 0) {
-            _currentPage = _currentPage.clamp(0, _pageCount - 1);
-          }
-        });
-      case 'readerPageChanged':
-        final page = args['page'] as int? ?? 0;
-        final pages = args['pages'] as int? ?? _pageCount;
-        if (!mounted) return;
-        setState(() {
-          _currentPage = page;
-          _pageCount = pages;
-        });
-        unawaited(_saveReadingPosition(page));
-      case 'readerFailed':
-        if (!mounted) return;
-        setState(() => _failed = true);
-    }
+  void _handlePageChanged(int? pageNumber) {
+    if (pageNumber == null) return;
+    final page = pageNumber - 1;
+    if (page < 0 || page == _currentPage) return;
+    if (mounted) setState(() => _currentPage = page);
+    unawaited(_saveReadingPosition(page));
   }
 
   Future<void> _jumpToPage() async {
-    if (_pageCount <= 0 || _nativeViewId == null) return;
+    if (_pageCount <= 0 || !_controller.isReady) return;
 
     final page = await showDialog<int>(
       context: context,
@@ -141,9 +119,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
                           divisions: _pageCount > 1 ? _pageCount - 1 : null,
                           label: '${selectedPage + 1}',
                           onChanged: (value) {
-                            setDialogState(() {
-                              selectedPage = value.round();
-                            });
+                            setDialogState(() => selectedPage = value.round());
                           },
                         ),
                       ),
@@ -176,20 +152,13 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
 
     if (page == null) return;
     final target = page.clamp(0, _pageCount - 1);
-    await _channel.invokeMethod<void>(
-      'goToPage',
-      {
-        'viewId': _nativeViewId,
-        'page': target,
-      },
-    );
+    await _controller.goToPage(pageNumber: target + 1);
+    if (mounted) setState(() => _currentPage = target);
     unawaited(_saveReadingPosition(target));
   }
 
   @override
   Widget build(BuildContext context) {
-    final darkMode = Theme.of(context).brightness == Brightness.dark;
-
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -212,7 +181,85 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
             ),
         ],
       ),
-      body: _buildBody(darkMode),
+      body: _positionLoaded
+          ? _buildReader(Theme.of(context).brightness == Brightness.dark)
+          : const Center(child: CircularProgressIndicator()),
+    );
+  }
+
+  Widget _buildReader(bool darkMode) {
+    final viewer = PdfViewer.file(
+      widget.filePath,
+      controller: _controller,
+      initialPageNumber: _currentPage + 1,
+      passwordProvider: () => _readerAccessKey,
+      params: PdfViewerParams(
+        backgroundColor: darkMode ? Colors.white : const Color(0xFFE4E7EB),
+        pageDropShadow: darkMode
+            ? null
+            : const BoxShadow(
+                color: Colors.black38,
+                blurRadius: 4,
+                offset: Offset(0, 2),
+              ),
+        scrollPhysics: const BouncingScrollPhysics(),
+        scrollPhysicsScale: const BouncingScrollPhysics(),
+        maxImageBytesCachedOnMemory: 64 * 1024 * 1024,
+        onViewerReady: _handleViewerReady,
+        onPageChanged: _handlePageChanged,
+      ),
+    );
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: darkMode
+              ? ColorFiltered(
+                  colorFilter: const ColorFilter.mode(
+                    Colors.white,
+                    BlendMode.difference,
+                  ),
+                  child: viewer,
+                )
+              : viewer,
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 18,
+          child: IgnorePointer(
+            child: Center(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .surface
+                      .withValues(alpha: 0.9),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.16),
+                      blurRadius: 12,
+                    ),
+                  ],
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  child: Text(
+                    _pageCount > 0
+                        ? 'Page ${_currentPage + 1} of $_pageCount'
+                        : 'Loading',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -227,88 +274,6 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
           title: '${widget.title} Quiz',
         ),
       ),
-    );
-  }
-
-  Widget _buildBody(bool darkMode) {
-    if (!Platform.isAndroid) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'This reader is currently available on Android only.',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      );
-    }
-
-    if (_failed) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'Could not open this book.',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      );
-    }
-
-    if (!_positionLoaded) {
-      return const Center(child: CircularProgressIndicator());
-    }
-
-    return Stack(
-      children: [
-        AndroidView(
-          key: ValueKey('native-pdf-reader-$darkMode'),
-          viewType: _viewType,
-          onPlatformViewCreated: (id) {
-            _nativeViewId = id;
-          },
-          creationParams: {
-            'path': widget.filePath,
-            'initialPage': _currentPage,
-            'darkMode': darkMode,
-          },
-          creationParamsCodec: const StandardMessageCodec(),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 18,
-          child: Center(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Theme.of(context)
-                    .colorScheme
-                    .surface
-                    .withValues(alpha: 0.88),
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.16),
-                    blurRadius: 12,
-                  ),
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                child: Text(
-                  _pageCount > 0
-                      ? 'Page ${_currentPage + 1} of $_pageCount'
-                      : 'Loading',
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

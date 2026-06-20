@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
-import 'package:flutter_icons/flutter_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -63,7 +62,7 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
                       }
                     },
                     icon: Icon(
-                      favorited ? Icons.favorite : Feather.heart,
+                      favorited ? Icons.favorite : Icons.favorite_border,
                       color: favorited
                           ? Colors.red
                           : context.theme.iconTheme.color,
@@ -73,7 +72,7 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
               ),
           IconButton(
             onPressed: () => _share(),
-            icon: const Icon(Feather.share),
+            icon: const Icon(Icons.share_outlined),
           ),
         ],
       ),

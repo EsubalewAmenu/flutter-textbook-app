@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_ebook_app/src/common/ads/ads.dart';
 import 'package:flutter_ebook_app/src/features/quiz/quiz.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -426,53 +427,64 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
       ),
     );
 
-    return Stack(
+    return Column(
       children: [
-        Positioned.fill(
-          child: darkMode
-              ? ColorFiltered(
-                  colorFilter: const ColorFilter.mode(
-                    Colors.white,
-                    BlendMode.difference,
-                  ),
-                  child: viewer,
-                )
-              : viewer,
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 18,
-          child: IgnorePointer(
-            child: Center(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .surface
-                      .withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.16),
-                      blurRadius: 12,
+        if (_pageCount > 0)
+          const AdaptiveAdBanner(
+            placement: AdBannerPlacement.reader,
+            loadDelay: Duration(milliseconds: 350),
+          ),
+        Expanded(
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: darkMode
+                    ? ColorFiltered(
+                        colorFilter: const ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.difference,
+                        ),
+                        child: viewer,
+                      )
+                    : viewer,
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 18,
+                child: IgnorePointer(
+                  child: Center(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surface
+                            .withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.16),
+                            blurRadius: 12,
+                          ),
+                        ],
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        child: Text(
+                          _pageCount > 0
+                              ? 'Page ${_currentPage + 1} of $_pageCount'
+                              : 'Loading',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                     ),
-                  ],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
-                  ),
-                  child: Text(
-                    _pageCount > 0
-                        ? 'Page ${_currentPage + 1} of $_pageCount'
-                        : 'Loading',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ],

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/app.dart';
@@ -10,6 +12,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LocalStorage();
   await DatabaseConfig.init(StoreRef<dynamic, dynamic>.main());
+  unawaited(AdService.instance.initialize());
   if (kIsWeb) usePathUrlStrategy();
   runApp(
     ProviderScope(

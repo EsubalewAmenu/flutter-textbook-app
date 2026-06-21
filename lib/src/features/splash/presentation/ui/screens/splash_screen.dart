@@ -33,6 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
         LocalCatalogStore.ensureCatalogDownloaded(),
         Future<void>.delayed(const Duration(seconds: 2)),
       ]);
+      await AdService.instance.showInitialAppOpenAd();
       if (!mounted) return;
       context.router.replace(const TabsRoute());
     } catch (_) {

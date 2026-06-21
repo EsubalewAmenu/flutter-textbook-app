@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
@@ -262,7 +261,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      onPopInvoked: (_) => Future.value(false),
+      onPopInvokedWithResult: (_, __) => Future.value(false),
       child: CustomAlert(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
@@ -279,6 +278,10 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
+              const SizedBox(height: 12.0),
+              const AdaptiveAdBanner(
+                placement: AdBannerPlacement.download,
+              ),
               const SizedBox(height: 20.0),
               Container(
                 height: 5,
@@ -293,7 +296,9 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
                     context.theme.colorScheme.secondary,
                   ),
                   backgroundColor:
-                      context.theme.colorScheme.secondary.withOpacity(0.3),
+                      context.theme.colorScheme.secondary.withValues(
+                    alpha: 0.3,
+                  ),
                 ),
               ),
               const SizedBox(height: 5.0),

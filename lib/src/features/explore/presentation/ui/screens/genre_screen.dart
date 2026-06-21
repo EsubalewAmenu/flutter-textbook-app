@@ -89,37 +89,48 @@ class _GenreScreenState extends ConsumerState<GenreScreen> {
         centerTitle: true,
         title: Text(widget.title),
       ),
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 500),
-        child: ref.watch(genreFeedNotifierProvider(widget.url)).maybeWhen(
-              orElse: () => const SizedBox.shrink(),
-              loading: () => const LoadingWidget(),
-              data: (data) {
-                final books = data.books;
-                final loadingMore = data.loadingMore;
-                return ListView(
-                  controller: _scrollController,
-                  children: <Widget>[
-                    ListView.builder(
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                      shrinkWrap: true,
-                      itemCount: books.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        final Entry entry = books[index];
-                        return Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: BookListItem(entry: entry),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 10.0),
-                    if (loadingMore)
-                      const SizedBox(height: 80.0, child: LoadingWidget()),
-                  ],
-                );
-              },
+      body: Column(
+        children: [
+          const AdaptiveAdBanner(placement: AdBannerPlacement.gradeBooks),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 500),
+              child: ref.watch(genreFeedNotifierProvider(widget.url)).maybeWhen(
+                    orElse: () => const SizedBox.shrink(),
+                    loading: () => const LoadingWidget(),
+                    data: (data) {
+                      final books = data.books;
+                      final loadingMore = data.loadingMore;
+                      return ListView(
+                        controller: _scrollController,
+                        children: <Widget>[
+                          ListView.builder(
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 10.0),
+                            shrinkWrap: true,
+                            itemCount: books.length,
+                            itemBuilder: (BuildContext context, int index) {
+                              final Entry entry = books[index];
+                              return Padding(
+                                padding: const EdgeInsets.all(5.0),
+                                child: BookListItem(entry: entry),
+                              );
+                            },
+                          ),
+                          const SizedBox(height: 10.0),
+                          if (loadingMore)
+                            const SizedBox(
+                              height: 80.0,
+                              child: LoadingWidget(),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
             ),
+          ),
+        ],
       ),
     );
   }

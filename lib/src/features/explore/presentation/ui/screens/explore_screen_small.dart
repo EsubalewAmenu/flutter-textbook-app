@@ -26,34 +26,43 @@ class _ExploreScreenSmallState extends ConsumerState<ExploreScreenSmall>
       appBar: context.isSmallScreen
           ? AppBar(centerTitle: true, title: const Text('Explore'))
           : null,
-      body: exploreDataState.maybeWhen(
-        orElse: () => const SizedBox.shrink(),
-        loading: () => const LoadingWidget(),
-        data: (feeds) {
-          final popular = feeds.popularFeed;
-          final sections = popular.feed?.entry ?? [];
-          return ListView.builder(
-            itemCount: sections.length,
-            itemBuilder: (BuildContext context, int index) {
-              final entry = sections[index];
-              final url = libraryEntryRoute(entry);
-              if (url == null) return const SizedBox.shrink();
-              if (!context.isSmallScreen && index == 0) {
-                return const SizedBox(height: 30.0);
-              }
+      body: Column(
+        children: [
+          const AdaptiveAdBanner(placement: AdBannerPlacement.landing),
+          Expanded(
+            child: exploreDataState.maybeWhen(
+              orElse: () => const SizedBox.shrink(),
+              loading: () => const LoadingWidget(),
+              data: (feeds) {
+                final popular = feeds.popularFeed;
+                final sections = popular.feed?.entry ?? [];
+                return ListView.builder(
+                  itemCount: sections.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    final entry = sections[index];
+                    final url = libraryEntryRoute(entry);
+                    if (!context.isSmallScreen && index == 0) {
+                      return const SizedBox(height: 30.0);
+                    }
 
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10.0),
-                child: _SectionBookList(title: entry.title?.t ?? '', url: url),
-              );
-            },
-          );
-        },
-        error: (_, __) {
-          return MyErrorWidget(
-            refreshCallBack: () => loadData(),
-          );
-        },
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10.0),
+                      child: _SectionBookList(
+                        title: entry.title?.t ?? '',
+                        url: url,
+                      ),
+                    );
+                  },
+                );
+              },
+              error: (_, __) {
+                return MyErrorWidget(
+                  refreshCallBack: () => loadData(),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

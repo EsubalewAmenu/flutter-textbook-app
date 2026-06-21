@@ -91,6 +91,10 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
           const _Divider(),
           const SizedBox(height: 10.0),
           DescriptionTextWidget(text: '${widget.entry.summary!.t}'),
+          const SizedBox(height: 16.0),
+          const AdaptiveAdBanner(
+            placement: AdBannerPlacement.bookDetails,
+          ),
           const SizedBox(height: 22.0),
           _ChapterDownloadsSection(entry: widget.entry),
           const SizedBox(height: 30.0),

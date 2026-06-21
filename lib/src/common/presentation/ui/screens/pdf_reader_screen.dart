@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_ebook_app/src/common/ads/ads.dart';
 import 'package:flutter_ebook_app/src/features/quiz/quiz.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -171,9 +172,8 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
   void _paintHighlights(Canvas canvas, Rect pageRect, PdfPage page) {
     final rects = _highlightRectsByPage[page.pageNumber];
     if (rects == null) return;
-    final darkMode = Theme.of(context).brightness == Brightness.dark;
     final paint = Paint()
-      ..color = darkMode ? const Color(0x660000FF) : const Color(0x66FFEB3B)
+      ..color = const Color(0x66FFEB3B)
       ..style = PaintingStyle.fill;
     for (final rect in rects) {
       canvas.drawRect(
@@ -181,6 +181,15 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
         paint,
       );
     }
+  }
+
+  void _paintDarkPage(Canvas canvas, Rect pageRect, PdfPage _) {
+    canvas.drawRect(
+      pageRect,
+      Paint()
+        ..color = Colors.white
+        ..blendMode = BlendMode.difference,
+    );
   }
 
   Future<void> _showHighlights() async {
@@ -404,7 +413,8 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
       initialPageNumber: _currentPage + 1,
       passwordProvider: () => _readerAccessKey,
       params: PdfViewerParams(
-        backgroundColor: darkMode ? Colors.white : const Color(0xFFE4E7EB),
+        backgroundColor:
+            darkMode ? const Color(0xFF121212) : const Color(0xFFE4E7EB),
         pageDropShadow: darkMode
             ? null
             : const BoxShadow(
@@ -422,57 +432,62 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
           showContextMenuAutomatically: true,
         ),
         customizeContextMenuItems: _customizeContextMenu,
-        pagePaintCallbacks: [_paintHighlights],
+        pagePaintCallbacks: [
+          if (darkMode) _paintDarkPage,
+          _paintHighlights,
+        ],
       ),
     );
 
-    return Stack(
+    return Column(
       children: [
-        Positioned.fill(
-          child: darkMode
-              ? ColorFiltered(
-                  colorFilter: const ColorFilter.mode(
-                    Colors.white,
-                    BlendMode.difference,
-                  ),
-                  child: viewer,
-                )
-              : viewer,
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 18,
-          child: IgnorePointer(
-            child: Center(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .surface
-                      .withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.16),
-                      blurRadius: 12,
+        if (_pageCount > 0)
+          const AdaptiveAdBanner(
+            placement: AdBannerPlacement.reader,
+            loadDelay: Duration(milliseconds: 350),
+            useStandardAnchoredSize: true,
+          ),
+        Expanded(
+          child: Stack(
+            children: [
+              Positioned.fill(child: viewer),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 18,
+                child: IgnorePointer(
+                  child: Center(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surface
+                            .withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.16),
+                            blurRadius: 12,
+                          ),
+                        ],
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        child: Text(
+                          _pageCount > 0
+                              ? 'Page ${_currentPage + 1} of $_pageCount'
+                              : 'Loading',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                     ),
-                  ],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
-                  ),
-                  child: Text(
-                    _pageCount > 0
-                        ? 'Page ${_currentPage + 1} of $_pageCount'
-                        : 'Loading',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ],

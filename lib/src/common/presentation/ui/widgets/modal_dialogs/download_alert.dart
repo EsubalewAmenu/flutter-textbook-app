@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
@@ -72,6 +71,9 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   int received = 0;
   String progress = '0';
   int total = 0;
+  final CancelToken _cancelToken = CancelToken();
+  String? _filePath;
+  bool _cancelRequested = false;
 
   String get downloadUrl => _resolveDownloadUrl(widget.url);
 
@@ -92,6 +94,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
     final String dirPath = path.join(appDocDir!.path, appName);
     Directory(dirPath).createSync(recursive: true);
     final String filePath = path.join(dirPath, '$fileName.pdf');
+    _filePath = filePath;
     final File file = File(filePath);
     if (!await file.exists()) {
       await file.create();
@@ -127,6 +130,7 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       await dio.download(
         downloadUrl,
         tempPath,
+        cancelToken: _cancelToken,
         options: Options(
           responseType: ResponseType.bytes,
           headers: const {
@@ -144,6 +148,13 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
           // The book is saved after Dio finishes and the .part file is renamed.
         },
       );
+      if (_cancelRequested) {
+        for (final failedPath in [filePath, tempPath]) {
+          final file = File(failedPath);
+          if (await file.exists()) await file.delete();
+        }
+        return;
+      }
       final tempFile = File(tempPath);
       if (await tempFile.exists()) {
         final bytes = await tempFile.length();
@@ -168,14 +179,14 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
           if (mounted) Navigator.pop(context, size);
         }
       }
-    } on DioException {
+    } on DioException catch (error) {
       for (final failedPath in [filePath, tempPath]) {
         final file = File(failedPath);
         if (await file.exists()) {
           await file.delete();
         }
       }
-      if (!mounted) return;
+      if (!mounted || _cancelRequested || CancelToken.isCancel(error)) return;
       Navigator.pop(context);
       context.showSnackBarUsingText('Could not download this book.');
     }
@@ -191,6 +202,11 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
           'downloadId': widget.id,
         },
       );
+      if (_cancelRequested) {
+        final file = File(filePath);
+        if (await file.exists()) await file.delete();
+        return;
+      }
       final size = formatBytes(sizeBytes ?? 0, 1);
       final book = {
         'id': widget.id,
@@ -209,12 +225,43 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
       if (await file.exists()) {
         await file.delete();
       }
-      if (!mounted) return;
+      if (!mounted || _cancelRequested || error.code == 'download_cancelled') {
+        return;
+      }
       Navigator.pop(context);
       context.showSnackBarUsingText(
         error.message ?? 'Could not download this book.',
       );
     }
+  }
+
+  Future<void> _cancelDownload() async {
+    if (_cancelRequested) return;
+    setState(() => _cancelRequested = true);
+
+    _cancelToken.cancel('Download cancelled.');
+    if (Platform.isAndroid) {
+      try {
+        await _channel.invokeMethod<void>(
+          'cancelDownload',
+          {'downloadId': widget.id},
+        );
+      } on PlatformException {
+        // The task may have completed while cancellation was requested.
+      }
+    }
+
+    final filePath = _filePath;
+    if (filePath != null) {
+      for (final failedPath in [filePath, '$filePath.part']) {
+        final file = File(failedPath);
+        if (await file.exists()) await file.delete();
+      }
+    }
+
+    if (!mounted) return;
+    Navigator.pop(context);
+    context.showSnackBarUsingText('Download cancelled.');
   }
 
   String _resolveDownloadUrl(String value) {
@@ -262,7 +309,8 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      onPopInvoked: (_) => Future.value(false),
+      canPop: false,
+      onPopInvokedWithResult: (_, __) => Future.value(false),
       child: CustomAlert(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
@@ -279,6 +327,10 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
+              const SizedBox(height: 12.0),
+              const AdaptiveAdBanner(
+                placement: AdBannerPlacement.download,
+              ),
               const SizedBox(height: 20.0),
               Container(
                 height: 5,
@@ -293,7 +345,9 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
                     context.theme.colorScheme.secondary,
                   ),
                   backgroundColor:
-                      context.theme.colorScheme.secondary.withOpacity(0.3),
+                      context.theme.colorScheme.secondary.withValues(
+                    alpha: 0.3,
+                  ),
                 ),
               ),
               const SizedBox(height: 5.0),
@@ -318,6 +372,17 @@ class _DownloadAlertState extends ConsumerState<DownloadAlert> {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
+              ),
+              const SizedBox(height: 16),
+              TextButton.icon(
+                onPressed: _cancelRequested ? null : _cancelDownload,
+                icon: _cancelRequested
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.close_rounded),
+                label: Text(_cancelRequested ? 'Cancelling...' : 'Cancel'),
               ),
             ],
           ),

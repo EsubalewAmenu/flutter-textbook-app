@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_ebook_app/src/features/quiz/data/static_quiz_source.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -21,6 +22,7 @@ class _QuizScreenState extends State<QuizScreen> {
   late Future<ChapterQuiz> _quizFuture = _loadQuiz();
   List<int?> _answers = const [];
   bool _submitted = false;
+  bool _submitting = false;
 
   Future<ChapterQuiz> _loadQuiz() {
     return _quizSource.loadQuiz(
@@ -55,7 +57,12 @@ class _QuizScreenState extends State<QuizScreen> {
         final title = snapshot.data?.title ?? widget.title;
         return Scaffold(
           appBar: AppBar(title: Text(title)),
-          body: _buildBody(context, snapshot),
+          body: Column(
+            children: [
+              const AdaptiveAdBanner(placement: AdBannerPlacement.quiz),
+              Expanded(child: _buildBody(context, snapshot)),
+            ],
+          ),
         );
       },
     );
@@ -140,13 +147,22 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         const SizedBox(height: 8),
         FilledButton.icon(
-          onPressed: _allAnswered
-              ? () {
-                  setState(() => _submitted = true);
-                }
+          onPressed: _allAnswered && !_submitting && !_submitted
+              ? _submitAnswers
               : null,
-          icon: const Icon(Icons.check_circle_rounded),
-          label: Text(_submitted ? 'Submitted' : 'Submit answers'),
+          icon: _submitting
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.check_circle_rounded),
+          label: Text(
+            _submitting
+                ? 'Opening ad...'
+                : _submitted
+                    ? 'Submitted'
+                    : 'Watch ad & see answers',
+          ),
         ),
         if (_submitted)
           TextButton.icon(
@@ -161,6 +177,21 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
       ],
     );
+  }
+
+  Future<void> _submitAnswers() async {
+    setState(() => _submitting = true);
+    final result = await AdService.instance.showQuizRewardedAd();
+    if (!mounted) return;
+    setState(() => _submitting = false);
+
+    if (result == RewardedAdResult.dismissed) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Complete the ad to view your result.')),
+      );
+      return;
+    }
+    setState(() => _submitted = true);
   }
 }
 

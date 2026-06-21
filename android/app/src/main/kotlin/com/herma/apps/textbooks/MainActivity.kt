@@ -6,10 +6,12 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
+import java.io.InterruptedIOException
 import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
 import java.net.UnknownHostException
+import java.util.concurrent.ConcurrentHashMap
 import javax.crypto.Cipher
 import javax.crypto.CipherInputStream
 import javax.crypto.SecretKeyFactory
@@ -21,6 +23,24 @@ class MainActivity : FlutterActivity() {
     private val channel = "ethio_digital_library/pdf_renderer"
     private val contentKey = chars(118, 122, 102, 57, 43, 85, 51, 107, 97, 57, 60, 109, 49, 67, 60, 87)
     private lateinit var methodChannel: MethodChannel
+    private val activeDownloads = ConcurrentHashMap<String, DownloadTask>()
+
+    private class DownloadTask {
+        @Volatile
+        var cancelled = false
+
+        @Volatile
+        var connection: HttpURLConnection? = null
+
+        fun cancel() {
+            cancelled = true
+            connection?.disconnect()
+        }
+
+        fun ensureActive() {
+            if (cancelled) throw InterruptedIOException("Download cancelled.")
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -38,6 +58,15 @@ class MainActivity : FlutterActivity() {
                         }
                         val downloadId = call.argument<String>("downloadId") ?: path
                         downloadPdf(normalizeDownloadUrl(url), path, downloadId, result)
+                    }
+                    "cancelDownload" -> {
+                        val downloadId = call.argument<String>("downloadId")
+                        if (downloadId.isNullOrBlank()) {
+                            result.error("missing_args", "Download id is required.", null)
+                            return@setMethodCallHandler
+                        }
+                        activeDownloads[downloadId]?.cancel()
+                        result.success(null)
                     }
                     "preparePdf" -> {
                         val path = call.argument<String>("path")
@@ -142,14 +171,18 @@ class MainActivity : FlutterActivity() {
     private fun downloadPdf(url: String, path: String, downloadId: String, result: MethodChannel.Result) {
         val destination = File(path)
         val partial = File("$path.part")
+        val task = DownloadTask()
+        activeDownloads.put(downloadId, task)?.cancel()
 
         Thread {
             try {
+                task.ensureActive()
                 destination.parentFile?.mkdirs()
                 if (destination.exists()) destination.delete()
                 if (partial.exists()) partial.delete()
 
-                val connection = openDownloadConnection(URL(url))
+                val connection = openDownloadConnection(URL(url), task)
+                task.ensureActive()
 
                 val status = connection.responseCode
                 if (status !in 200..299) {
@@ -170,6 +203,7 @@ class MainActivity : FlutterActivity() {
                     FileOutputStream(partial).use { output ->
                         val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
                         while (true) {
+                            task.ensureActive()
                             val bytes = input.read(buffer)
                             if (bytes == -1) break
                             output.write(buffer, 0, bytes)
@@ -185,6 +219,8 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 connection.disconnect()
+                task.connection = null
+                task.ensureActive()
                 sendDownloadProgress(downloadId, receivedBytes, totalBytes)
 
                 if (partial.length() <= 0L) {
@@ -208,8 +244,12 @@ class MainActivity : FlutterActivity() {
                 partial.delete()
                 destination.delete()
                 runOnUiThread {
-                    result.error("download_error", error.message ?: "Download failed.", null)
+                    val code = if (task.cancelled) "download_cancelled" else "download_error"
+                    result.error(code, error.message ?: "Download failed.", null)
                 }
+            } finally {
+                task.connection?.disconnect()
+                activeDownloads.remove(downloadId, task)
             }
         }.start()
     }
@@ -227,11 +267,15 @@ class MainActivity : FlutterActivity() {
         return "https://$host/download?id=$ref&export=download&confirm=t"
     }
 
-    private fun openDownloadConnection(initialUrl: URL): HttpURLConnection {
+    private fun openDownloadConnection(
+        initialUrl: URL,
+        task: DownloadTask,
+    ): HttpURLConnection {
         var currentUrl = initialUrl
         val cookies = mutableMapOf<String, String>()
 
         repeat(8) {
+            task.ensureActive()
             if (!resolveHostWithRetry(currentUrl.host)) {
                 throw UnknownHostException(
                     "Could not resolve ${currentUrl.host}. Please check the device DNS/network.",
@@ -239,6 +283,7 @@ class MainActivity : FlutterActivity() {
             }
 
             val connection = currentUrl.openConnection() as HttpURLConnection
+            task.connection = connection
             connection.instanceFollowRedirects = false
             connection.connectTimeout = 60_000
             connection.readTimeout = 10 * 60_000
@@ -253,11 +298,13 @@ class MainActivity : FlutterActivity() {
             }
 
             val status = connection.responseCode
+            task.ensureActive()
             rememberCookies(connection, cookies)
 
             if (status in 300..399) {
                 val location = connection.getHeaderField("Location")
                 connection.disconnect()
+                task.connection = null
                 if (location.isNullOrBlank()) {
                     throw IllegalStateException("Download redirect was missing a destination.")
                 }
@@ -268,6 +315,7 @@ class MainActivity : FlutterActivity() {
             if (status in 200..299 && isProviderHtml(currentUrl, connection)) {
                 val html = readResponseText(connection)
                 connection.disconnect()
+                task.connection = null
                 val confirmedUrl = extractDownloadUrl(html)
                 if (confirmedUrl.isNullOrBlank()) {
                     throw IllegalStateException(

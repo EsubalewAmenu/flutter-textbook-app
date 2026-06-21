@@ -10,11 +10,13 @@ class AdaptiveAdBanner extends StatelessWidget {
     required this.placement,
     this.padding = EdgeInsets.zero,
     this.loadDelay = Duration.zero,
+    this.useStandardAnchoredSize = false,
   });
 
   final AdBannerPlacement placement;
   final EdgeInsetsGeometry padding;
   final Duration loadDelay;
+  final bool useStandardAnchoredSize;
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +32,13 @@ class AdaptiveAdBanner extends StatelessWidget {
         return Padding(
           padding: padding,
           child: _AdaptiveBannerForWidth(
-            key: ValueKey('${placement.name}:$width:$loadDelay'),
+            key: ValueKey(
+              '${placement.name}:$width:$loadDelay:$useStandardAnchoredSize',
+            ),
             width: width,
             adUnitId: AdConfig.bannerUnitId(placement),
             loadDelay: loadDelay,
+            useStandardAnchoredSize: useStandardAnchoredSize,
           ),
         );
       },
@@ -47,11 +52,13 @@ class _AdaptiveBannerForWidth extends StatefulWidget {
     required this.width,
     required this.adUnitId,
     required this.loadDelay,
+    required this.useStandardAnchoredSize,
   });
 
   final int width;
   final String adUnitId;
   final Duration loadDelay;
+  final bool useStandardAnchoredSize;
 
   @override
   State<_AdaptiveBannerForWidth> createState() =>
@@ -72,9 +79,16 @@ class _AdaptiveBannerForWidthState extends State<_AdaptiveBannerForWidth> {
       await Future<void>.delayed(widget.loadDelay);
       if (!mounted) return;
     }
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
-      widget.width,
-    );
+    final AnchoredAdaptiveBannerAdSize? size;
+    if (widget.useStandardAnchoredSize) {
+      // This remains Google's documented Flutter banner size API.
+      // ignore: deprecated_member_use
+      size = await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
+        widget.width,
+      );
+    } else {
+      size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(widget.width);
+    }
     if (size == null || !mounted) return;
 
     final banner = BannerAd(
@@ -105,8 +119,8 @@ class _AdaptiveBannerForWidthState extends State<_AdaptiveBannerForWidth> {
   Widget build(BuildContext context) {
     final banner = _banner;
     if (banner == null) return const SizedBox.shrink();
-    return ColoredBox(
-      color: Theme.of(context).colorScheme.surface,
+    return Align(
+      alignment: Alignment.topCenter,
       child: SizedBox(
         width: banner.size.width.toDouble(),
         height: banner.size.height.toDouble(),

@@ -1,7 +1,7 @@
 name: flutter_ebook_app
-description: A Flutter app for eBooks
+description: 1-12 Textbooks and teacher's guide for Ethiopians.
 
-version: 4.0.2+100
+version: 4.0.4+102
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

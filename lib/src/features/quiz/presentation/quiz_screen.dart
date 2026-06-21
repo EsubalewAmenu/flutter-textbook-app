@@ -158,10 +158,10 @@ class _QuizScreenState extends State<QuizScreen> {
               : const Icon(Icons.check_circle_rounded),
           label: Text(
             _submitting
-                ? 'Preparing result'
+                ? 'Opening ad...'
                 : _submitted
                     ? 'Submitted'
-                    : 'Submit answers',
+                    : 'Watch ad & see answers',
           ),
         ),
         if (_submitted)
@@ -180,28 +180,6 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   Future<void> _submitAnswers() async {
-    final continueToAd = await showDialog<bool>(
-          context: context,
-          builder: (dialogContext) => AlertDialog(
-            title: const Text('View your result'),
-            content: const Text(
-              'Watch a short ad before viewing your quiz result.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext, false),
-                child: const Text('Not now'),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(dialogContext, true),
-                child: const Text('Continue'),
-              ),
-            ],
-          ),
-        ) ??
-        false;
-    if (!continueToAd || !mounted) return;
-
     setState(() => _submitting = true);
     final result = await AdService.instance.showQuizRewardedAd();
     if (!mounted) return;

@@ -23,7 +23,7 @@ abstract final class AdConfig {
   // static const _androidAppOpen = 'ca-app-pub-3940256099942544/9257395921';
   // static const _androidRewarded = 'ca-app-pub-3940256099942544/5224354917';
   
-  // corrent unit id
+  // corrent android unit id
 
   static const _androidHomeBanner = 'ca-app-pub-8011674951494696/8312993039';
   static const _androidGradeBookBanner = 'ca-app-pub-8011674951494696/3605507555';
@@ -33,6 +33,8 @@ abstract final class AdConfig {
   static const _androidQuizBanner = 'ca-app-pub-8011674951494696/2665245253';
   static const _androidAppOpen = 'ca-app-pub-8011674951494696/7689241143';
   static const _androidRewarded = 'ca-app-pub-8011674951494696/2726130955';
+
+  // corrent IOS unit id
 
   static const _iosTestBanner = 'ca-app-pub-3940256099942544/2435281174';
   static const _iosTestAppOpen = 'ca-app-pub-3940256099942544/5575463023';

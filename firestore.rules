@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isRoomMember(roomId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/rooms/$(roomId)/players/$(request.auth.uid))
+        && get(/databases/$(database)/documents/rooms/$(roomId)/players/$(request.auth.uid)).data.active == true;
+    }
+
+    match /rooms/{roomId} {
+      allow read: if isRoomMember(roomId);
+      allow write: if false;
+
+      match /players/{playerId} {
+        allow read: if isRoomMember(roomId);
+        allow write: if false;
+      }
+
+      match /submissions/{submissionId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /roomCodes/{code} {
+      allow read, write: if false;
+    }
+
+    match /quizBanks/{bankId}/{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -10,6 +10,7 @@ import 'package:sembast/sembast.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AppFirebase.initialize();
   LocalStorage();
   await DatabaseConfig.init(StoreRef<dynamic, dynamic>.main());
   unawaited(AdService.instance.initialize());

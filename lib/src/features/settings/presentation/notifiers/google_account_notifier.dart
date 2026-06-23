@@ -1,15 +1,23 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 const _googleWebClientId = String.fromEnvironment(
   'GOOGLE_WEB_CLIENT_ID',
   defaultValue:
-      '924950298904-idfco62fpgu65naq9mb8oa6ij8evji5t.apps.googleusercontent.com',
+      '383170960370-riop6bnskcl9oleo1rg0oppq86ru7dul.apps.googleusercontent.com',
 );
-const _googleIosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
+const _googleDebugWebClientId =
+    '924950298904-idfco62fpgu65naq9mb8oa6ij8evji5t.apps.googleusercontent.com';
+const _googleIosClientId = String.fromEnvironment(
+  'GOOGLE_IOS_CLIENT_ID',
+  defaultValue:
+      '383170960370-125ksf9muj1ehr1hv7vg0kk9rt0e2n6e.apps.googleusercontent.com',
+);
 Future<void>? _googleSignInInitialization;
 
 final googleAccountNotifierProvider =
@@ -47,7 +55,10 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
     ref.onDispose(() => _subscription?.cancel());
 
     final restore = _googleSignIn.attemptLightweightAuthentication();
-    return restore == null ? null : await restore;
+    if (restore == null) return null;
+    final account = await restore;
+    await _syncFirebaseAccount(account);
+    return account;
   }
 
   Future<void> signIn() async {
@@ -63,6 +74,7 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
     state = const AsyncLoading();
     try {
       final account = await _googleSignIn.authenticate();
+      await _syncFirebaseAccount(account);
       state = AsyncData(account);
     } on GoogleSignInException catch (error, stackTrace) {
       if (error.code == GoogleSignInExceptionCode.canceled ||
@@ -82,6 +94,7 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
     state = const AsyncLoading();
     try {
       await _googleSignIn.signOut();
+      if (AppFirebase.isReady) await FirebaseAuth.instance.signOut();
       state = const AsyncData(null);
     } catch (error, stackTrace) {
       state = AsyncError(error, stackTrace);
@@ -100,21 +113,40 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
 
   String? get _serverClientId {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return _googleWebClientId;
+      return kDebugMode ? _googleDebugWebClientId : _googleWebClientId;
     }
     return null;
   }
 
   void _handleAuthenticationEvent(GoogleSignInAuthenticationEvent event) {
-    state = AsyncData(
-      switch (event) {
-        GoogleSignInAuthenticationEventSignIn() => event.user,
-        GoogleSignInAuthenticationEventSignOut() => null,
-      },
-    );
+    switch (event) {
+      case GoogleSignInAuthenticationEventSignIn():
+        unawaited(_applySignedInAccount(event.user));
+      case GoogleSignInAuthenticationEventSignOut():
+        state = const AsyncData(null);
+    }
   }
 
   void _handleAuthenticationError(Object error, StackTrace stackTrace) {
     state = AsyncError(error, stackTrace);
+  }
+
+  Future<void> _applySignedInAccount(GoogleSignInAccount account) async {
+    try {
+      await _syncFirebaseAccount(account);
+      state = AsyncData(account);
+    } catch (error, stackTrace) {
+      state = AsyncError(error, stackTrace);
+    }
+  }
+
+  Future<void> _syncFirebaseAccount(GoogleSignInAccount? account) async {
+    if (!AppFirebase.isReady || account == null) return;
+    final idToken = account.authentication.idToken;
+    if (idToken == null || idToken.isEmpty) {
+      throw StateError('Google did not return an identity token.');
+    }
+    final credential = GoogleAuthProvider.credential(idToken: idToken);
+    await FirebaseAuth.instance.signInWithCredential(credential);
   }
 }

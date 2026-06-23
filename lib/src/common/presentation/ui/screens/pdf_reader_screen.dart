@@ -389,7 +389,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
           if (_quizSource.hasQuiz(widget.quiz))
             IconButton(
               tooltip: 'Quiz',
-              onPressed: _openQuiz,
+              onPressed: _openQuizMode,
               icon: const Icon(Icons.quiz_rounded),
             ),
           if (_pageCount > 0)
@@ -494,20 +494,50 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     );
   }
 
-  void _openQuiz() {
+  Future<void> _openQuizMode() async {
     final quiz = widget.quiz;
     if (!_quizSource.hasQuiz(quiz)) return;
-    Navigator.push(
+    final mode = await showModalBottomSheet<_QuizMode>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.person_outline_rounded),
+                title: const Text('Solo quiz'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.pop(sheetContext, _QuizMode.solo),
+              ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.groups_outlined),
+                title: const Text('Play with friends'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.pop(sheetContext, _QuizMode.multiplayer),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || mode == null) return;
+    final title = '${widget.title} Quiz';
+    await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => QuizScreen(
-          quiz: quiz!,
-          title: '${widget.title} Quiz',
-        ),
+        builder: (_) => mode == _QuizMode.solo
+            ? QuizScreen(quiz: quiz!, title: title)
+            : MultiplayerQuizHomeScreen(quiz: quiz!, title: title),
       ),
     );
   }
 }
+
+enum _QuizMode { solo, multiplayer }
 
 class _ReaderHighlight {
   const _ReaderHighlight({

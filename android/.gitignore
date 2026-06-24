@@ -5,4 +5,6 @@ gradle-wrapper.jar
 /gradlew.bat
 /local.properties
 /key.properties
+/debug-key.properties
+/debug.keystore
 GeneratedPluginRegistrant.java

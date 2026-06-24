@@ -11,8 +11,6 @@ const _googleWebClientId = String.fromEnvironment(
   defaultValue:
       '383170960370-riop6bnskcl9oleo1rg0oppq86ru7dul.apps.googleusercontent.com',
 );
-const _googleDebugWebClientId =
-    '924950298904-idfco62fpgu65naq9mb8oa6ij8evji5t.apps.googleusercontent.com';
 const _googleIosClientId = String.fromEnvironment(
   'GOOGLE_IOS_CLIENT_ID',
   defaultValue:
@@ -113,7 +111,7 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
 
   String? get _serverClientId {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return kDebugMode ? _googleDebugWebClientId : _googleWebClientId;
+      return _googleWebClientId;
     }
     return null;
   }

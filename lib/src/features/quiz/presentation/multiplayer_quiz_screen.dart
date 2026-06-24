@@ -86,7 +86,9 @@ class _MultiplayerQuizHomeScreenState
         FilledButton.icon(
           onPressed: account.isLoading
               ? null
-              : () => ref.read(googleAccountNotifierProvider.notifier).signIn(),
+              : () => _run(
+                    ref.read(googleAccountNotifierProvider.notifier).signIn,
+                  ),
           icon: account.isLoading
               ? const SizedBox.square(
                   dimension: 18,

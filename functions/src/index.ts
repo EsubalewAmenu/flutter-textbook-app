@@ -1,3 +1,4 @@
+import {getAuth} from "firebase-admin/auth";
 import {initializeApp} from "firebase-admin/app";
 import {
   FieldValue,
@@ -11,6 +12,7 @@ import {
   HttpsError,
   onCall,
   onRequest,
+  Request,
 } from "firebase-functions/v2/https";
 
 initializeApp();
@@ -24,6 +26,7 @@ const revealDurationMs = 3_000;
 const roomLifetimeMs = 2 * 60 * 60 * 1000;
 const roomCodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const quizSyncKey = defineSecret("QUIZ_SYNC_KEY");
+const callableOptions = {region};
 
 type CallableData = Record<string, unknown>;
 
@@ -40,15 +43,25 @@ interface AuthProfile {
   photoUrl: string | null;
 }
 
-function requireAuth(request: CallableRequest<CallableData>): AuthProfile {
-  if (!request.auth) {
+async function requireAuth(request: CallableRequest<CallableData>): Promise<AuthProfile> {
+  if (request.auth) {
+    const token = request.auth.token;
+    const displayName = typeof token.name === "string" && token.name.trim() ?
+      token.name.trim() : "Player";
+    const photoUrl = typeof token.picture === "string" ? token.picture : null;
+    return {uid: request.auth.uid, displayName, photoUrl};
+  }
+
+  const idToken = request.data.idToken;
+  if (typeof idToken !== "string" || !idToken.trim()) {
     throw new HttpsError("unauthenticated", "Google Sign-In is required.");
   }
-  const token = request.auth.token;
+
+  const token = await getAuth().verifyIdToken(idToken);
   const displayName = typeof token.name === "string" && token.name.trim() ?
     token.name.trim() : "Player";
   const photoUrl = typeof token.picture === "string" ? token.picture : null;
-  return {uid: request.auth.uid, displayName, photoUrl};
+  return {uid: token.uid, displayName, photoUrl};
 }
 
 function requiredString(
@@ -117,77 +130,126 @@ function playerData(profile: AuthProfile, now: Timestamp) {
   };
 }
 
-export const createRoom = onCall(
-  {region, enforceAppCheck: true},
-  async (request) => {
-    const profile = requireAuth(request);
-    const quizKey = normalizeQuizKey(requiredString(request.data, "quizKey", 120));
-    const title = requiredString(request.data, "title", 180);
-    const bankRef = db.collection("quizBanks").doc(quizKey);
-    const bank = await bankRef.get();
-    if (!bank.exists) {
-      throw new HttpsError(
-        "failed-precondition",
-        "This chapter has not been synced for multiplayer yet.",
-      );
-    }
+async function profileFromHttpRequest(
+  request: Request,
+): Promise<AuthProfile> {
+  const header = request.get("authorization");
+  const match = /^Bearer\s+(.+)$/i.exec(header ?? "");
+  if (!match) {
+    throw new HttpsError("unauthenticated", "Google Sign-In is required.");
+  }
+  const token = await getAuth().verifyIdToken(match[1]);
+  const displayName = typeof token.name === "string" && token.name.trim() ?
+    token.name.trim() : "Player";
+  const photoUrl = typeof token.picture === "string" ? token.picture : null;
+  return {uid: token.uid, displayName, photoUrl};
+}
 
-    const questionSnapshot = await bankRef.collection("questions").limit(250).get();
-    if (questionSnapshot.empty) {
-      throw new HttpsError("failed-precondition", "No multiplayer questions are available.");
-    }
-    const questionOrder = shuffled(questionSnapshot.docs.map((doc) => doc.id))
-      .slice(0, questionLimit);
-    const now = Timestamp.now();
-    const expiresAt = Timestamp.fromMillis(now.toMillis() + roomLifetimeMs);
+async function createRoomForProfile(
+  profile: AuthProfile,
+  data: CallableData,
+): Promise<Record<string, string>> {
+  const quizKey = normalizeQuizKey(requiredString(data, "quizKey", 120));
+  const title = requiredString(data, "title", 180);
+  const bankRef = db.collection("quizBanks").doc(quizKey);
+  const bank = await bankRef.get();
+  if (!bank.exists) {
+    throw new HttpsError(
+      "failed-precondition",
+      "This chapter has not been synced for multiplayer yet.",
+    );
+  }
 
-    for (let attempt = 0; attempt < 8; attempt += 1) {
-      const code = roomCode();
-      const roomRef = db.collection("rooms").doc();
-      const codeRef = db.collection("roomCodes").doc(code);
-      try {
-        await db.runTransaction(async (transaction) => {
-          const existingCode = await transaction.get(codeRef);
-          if (existingCode.exists) throw new Error("ROOM_CODE_COLLISION");
-          transaction.set(codeRef, {roomId: roomRef.id, expiresAt});
-          transaction.set(roomRef, {
-            code,
-            quizKey,
-            title,
-            hostUid: profile.uid,
-            status: "lobby",
-            phase: "lobby",
-            currentRound: -1,
-            questionCount: questionOrder.length,
-            questionOrder,
-            playerCount: 1,
-            maxPlayers,
-            questionDurationMs,
-            revealDurationMs,
-            createdAt: now,
-            expiresAt,
-          });
-          transaction.set(
-            roomRef.collection("players").doc(profile.uid),
-            playerData(profile, now),
-          );
+  const questionSnapshot = await bankRef.collection("questions").limit(250).get();
+  if (questionSnapshot.empty) {
+    throw new HttpsError("failed-precondition", "No multiplayer questions are available.");
+  }
+  const questionOrder = shuffled(questionSnapshot.docs.map((doc) => doc.id))
+    .slice(0, questionLimit);
+  const now = Timestamp.now();
+  const expiresAt = Timestamp.fromMillis(now.toMillis() + roomLifetimeMs);
+
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const code = roomCode();
+    const roomRef = db.collection("rooms").doc();
+    const codeRef = db.collection("roomCodes").doc(code);
+    try {
+      await db.runTransaction(async (transaction) => {
+        const existingCode = await transaction.get(codeRef);
+        if (existingCode.exists) throw new Error("ROOM_CODE_COLLISION");
+        transaction.set(codeRef, {roomId: roomRef.id, expiresAt});
+        transaction.set(roomRef, {
+          code,
+          quizKey,
+          title,
+          hostUid: profile.uid,
+          status: "lobby",
+          phase: "lobby",
+          currentRound: -1,
+          questionCount: questionOrder.length,
+          questionOrder,
+          playerCount: 1,
+          maxPlayers,
+          questionDurationMs,
+          revealDurationMs,
+          createdAt: now,
+          expiresAt,
         });
-        return {roomId: roomRef.id, code};
-      } catch (error) {
-        if (error instanceof Error && error.message === "ROOM_CODE_COLLISION") {
-          continue;
-        }
-        throw error;
+        transaction.set(
+          roomRef.collection("players").doc(profile.uid),
+          playerData(profile, now),
+        );
+      });
+      return {roomId: roomRef.id, code};
+    } catch (error) {
+      if (error instanceof Error && error.message === "ROOM_CODE_COLLISION") {
+        continue;
       }
+      throw error;
     }
-    throw new HttpsError("resource-exhausted", "Could not allocate a room code.");
+  }
+  throw new HttpsError("resource-exhausted", "Could not allocate a room code.");
+}
+
+export const createRoom = onCall(
+  callableOptions,
+  async (request) => {
+    const profile = await requireAuth(request);
+    return createRoomForProfile(profile, request.data);
+  },
+);
+
+export const createRoomHttp = onRequest(
+  {region, cors: false},
+  async (request, response) => {
+    if (request.method !== "POST") {
+      response.status(405).json({error: "POST required"});
+      return;
+    }
+    try {
+      const profile = await profileFromHttpRequest(request);
+      const result = await createRoomForProfile(
+        profile,
+        request.body as CallableData,
+      );
+      response.json(result);
+    } catch (error) {
+      if (error instanceof HttpsError) {
+        response.status(error.httpErrorCode.status).json({
+          error: error.message,
+          code: error.code,
+        });
+        return;
+      }
+      response.status(500).json({error: "Could not create room."});
+    }
   },
 );
 
 export const joinRoom = onCall(
-  {region, enforceAppCheck: true},
+  callableOptions,
   async (request) => {
-    const profile = requireAuth(request);
+    const profile = await requireAuth(request);
     const code = requiredString(request.data, "code", 6).toUpperCase();
     const codeRef = db.collection("roomCodes").doc(code);
     const now = Timestamp.now();
@@ -234,9 +296,9 @@ export const joinRoom = onCall(
 );
 
 export const startGame = onCall(
-  {region, enforceAppCheck: true},
+  callableOptions,
   async (request) => {
-    const profile = requireAuth(request);
+    const profile = await requireAuth(request);
     const roomId = requiredString(request.data, "roomId", 120);
     const roomRef = db.collection("rooms").doc(roomId);
 
@@ -278,9 +340,9 @@ export const startGame = onCall(
 );
 
 export const submitAnswer = onCall(
-  {region, enforceAppCheck: true},
+  callableOptions,
   async (request) => {
-    const profile = requireAuth(request);
+    const profile = await requireAuth(request);
     const roomId = requiredString(request.data, "roomId", 120);
     const selectedOption = request.data.selectedOption;
     if (!Number.isInteger(selectedOption)) {
@@ -357,9 +419,9 @@ export const submitAnswer = onCall(
 );
 
 export const advanceGame = onCall(
-  {region, enforceAppCheck: true},
+  callableOptions,
   async (request) => {
-    const profile = requireAuth(request);
+    const profile = await requireAuth(request);
     const roomId = requiredString(request.data, "roomId", 120);
     const roomRef = db.collection("rooms").doc(roomId);
     const player = await roomRef.collection("players").doc(profile.uid).get();
@@ -466,9 +528,9 @@ async function openNextQuestion(
 }
 
 export const leaveRoom = onCall(
-  {region, enforceAppCheck: true},
+  callableOptions,
   async (request) => {
-    const profile = requireAuth(request);
+    const profile = await requireAuth(request);
     const roomId = requiredString(request.data, "roomId", 120);
     const roomRef = db.collection("rooms").doc(roomId);
     await db.runTransaction(async (transaction) => {

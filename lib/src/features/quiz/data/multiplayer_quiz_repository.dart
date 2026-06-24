@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_ebook_app/src/features/quiz/domain/domain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,8 +27,10 @@ class MultiplayerQuizRepository {
     required String quizKey,
     required String title,
   }) async {
-    final data =
-        await _call('createRoom', {'quizKey': quizKey, 'title': title});
+    final data = await _callCreateRoomHttp({
+      'quizKey': quizKey,
+      'title': title,
+    });
     return MultiplayerRoomReference(
       roomId: data['roomId'] as String,
       code: data['code'] as String,
@@ -127,14 +131,67 @@ class MultiplayerQuizRepository {
     Map<String, dynamic> data,
   ) async {
     try {
-      final result = await _functions.httpsCallable(functionName).call(data);
+      final idToken = await _refreshCredentials();
+      final result = await _functions.httpsCallable(functionName).call({
+        ...data,
+        'idToken': idToken,
+      });
       return Map<String, dynamic>.from(result.data as Map);
     } on FirebaseFunctionsException catch (error) {
       throw MultiplayerQuizException(
         error.message ??
             'The multiplayer service could not complete this request.',
       );
+    } on FirebaseAuthException {
+      throw const MultiplayerQuizException(
+        'Google Sign-In is required. Please sign out and sign in again.',
+      );
+    } on FirebaseException catch (error) {
+      final message = error.message?.toLowerCase() ?? '';
+      if (message.contains('app attestation') ||
+          message.contains('app check')) {
+        throw const MultiplayerQuizException(
+          'App Check is not ready for this debug build yet.',
+        );
+      }
+      rethrow;
     }
+  }
+
+  Future<Map<String, dynamic>> _callCreateRoomHttp(
+    Map<String, dynamic> data,
+  ) async {
+    final idToken = await _refreshCredentials();
+    try {
+      final response = await Dio().post<Map<String, dynamic>>(
+        'https://${AppFirebase.functionsRegion}-${AppFirebase.projectId}.cloudfunctions.net/createRoomHttp',
+        data: data,
+        options: Options(
+          headers: {'Authorization': 'Bearer $idToken'},
+        ),
+      );
+      return Map<String, dynamic>.from(response.data ?? const {});
+    } on DioException catch (error) {
+      final data = error.response?.data;
+      if (data is Map && data['error'] is String) {
+        throw MultiplayerQuizException(data['error'] as String);
+      }
+      throw const MultiplayerQuizException(
+        'The multiplayer service could not complete this request.',
+      );
+    }
+  }
+
+  Future<String> _refreshCredentials() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(code: 'missing-current-user');
+    }
+    final idToken = await user.getIdToken(true);
+    if (idToken == null || idToken.isEmpty) {
+      throw FirebaseAuthException(code: 'missing-id-token');
+    }
+    return idToken;
   }
 
   static int _comparePlayers(

@@ -39,6 +39,7 @@ class AppFirebase {
   static bool get isConfigured => _apiKey.isNotEmpty && _appId.isNotEmpty;
 
   static FirebaseFunctions get functions => FirebaseFunctions.instanceFor(
+        app: Firebase.app(),
         region: functionsRegion,
       );
 

@@ -228,6 +228,9 @@ class MultiplayerQuizRoomScreen extends ConsumerStatefulWidget {
 
 class _MultiplayerQuizRoomScreenState
     extends ConsumerState<MultiplayerQuizRoomScreen> {
+  late final MultiplayerQuizRepository _repository;
+  late final Stream<MultiplayerQuizRoom?> _roomStream;
+  late final Stream<List<MultiplayerQuizPlayer>> _playersStream;
   Timer? _timer;
   String? _advanceKey;
   int? _selectedOption;
@@ -238,9 +241,9 @@ class _MultiplayerQuizRoomScreenState
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(milliseconds: 250), (_) {
-      if (mounted) setState(() {});
-    });
+    _repository = ref.read(multiplayerQuizRepositoryProvider);
+    _roomStream = _repository.watchRoom(widget.roomId);
+    _playersStream = _repository.watchPlayers(widget.roomId);
   }
 
   @override
@@ -251,9 +254,8 @@ class _MultiplayerQuizRoomScreenState
 
   @override
   Widget build(BuildContext context) {
-    final repository = ref.watch(multiplayerQuizRepositoryProvider);
     return StreamBuilder<MultiplayerQuizRoom?>(
-      stream: repository.watchRoom(widget.roomId),
+      stream: _roomStream,
       builder: (context, roomSnapshot) {
         final room = roomSnapshot.data;
         return Scaffold(
@@ -262,19 +264,18 @@ class _MultiplayerQuizRoomScreenState
             actions: [
               IconButton(
                 tooltip: 'Leave room',
-                onPressed: () => _leaveRoom(repository),
+                onPressed: () => _leaveRoom(_repository),
                 icon: const Icon(Icons.exit_to_app_rounded),
               ),
             ],
           ),
-          body: _buildRoomBody(repository, roomSnapshot),
+          body: _buildRoomBody(roomSnapshot),
         );
       },
     );
   }
 
   Widget _buildRoomBody(
-    MultiplayerQuizRepository repository,
     AsyncSnapshot<MultiplayerQuizRoom?> snapshot,
   ) {
     if (snapshot.hasError) {
@@ -299,15 +300,16 @@ class _MultiplayerQuizRoomScreenState
         message: 'The room was closed.',
       );
     }
+    _syncTimer(room);
     if (_lastRound != room.currentRound) {
       _lastRound = room.currentRound;
       _selectedOption = null;
       _advanceKey = null;
     }
-    _advanceWhenReady(repository, room);
+    _advanceWhenReady(_repository, room);
 
     return StreamBuilder<List<MultiplayerQuizPlayer>>(
-      stream: repository.watchPlayers(widget.roomId),
+      stream: _playersStream,
       builder: (context, playersSnapshot) {
         if (playersSnapshot.hasError) {
           return _RoomMessage(
@@ -316,9 +318,9 @@ class _MultiplayerQuizRoomScreenState
           );
         }
         final players = playersSnapshot.data ?? const <MultiplayerQuizPlayer>[];
-        if (room.isLobby) return _buildLobby(repository, room, players);
+        if (room.isLobby) return _buildLobby(_repository, room, players);
         if (room.isFinished) return _buildResults(room, players);
-        return _buildGame(repository, room, players);
+        return _buildGame(_repository, room, players);
       },
     );
   }
@@ -557,6 +559,18 @@ class _MultiplayerQuizRoomScreenState
     if (endsAt == null) return Duration.zero;
     final remaining = endsAt.difference(DateTime.now());
     return remaining.isNegative ? Duration.zero : remaining;
+  }
+
+  void _syncTimer(MultiplayerQuizRoom room) {
+    final needsTimer = room.phase == 'question' || room.phase == 'reveal';
+    if (needsTimer) {
+      _timer ??= Timer.periodic(const Duration(milliseconds: 250), (_) {
+        if (mounted) setState(() {});
+      });
+      return;
+    }
+    _timer?.cancel();
+    _timer = null;
   }
 
   void _advanceWhenReady(

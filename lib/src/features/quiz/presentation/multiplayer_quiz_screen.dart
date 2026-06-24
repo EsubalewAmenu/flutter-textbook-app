@@ -115,6 +115,11 @@ class _MultiplayerQuizHomeScreenState
               ),
         ),
         const SizedBox(height: 24),
+        const AdaptiveAdBanner(
+          placement: AdBannerPlacement.multiplayerHome,
+          padding: EdgeInsets.only(bottom: 24),
+          loadDelay: Duration(milliseconds: 300),
+        ),
         FilledButton.icon(
           onPressed: _busy ? null : _createRoom,
           icon: const Icon(Icons.add_circle_outline_rounded),
@@ -167,6 +172,7 @@ class _MultiplayerQuizHomeScreenState
 
   Future<void> _createRoom() async {
     await _run(() async {
+      if (!await _watchEntryAd()) return;
       final room = await ref.read(multiplayerQuizRepositoryProvider).createRoom(
             quizKey: widget.quiz,
             title: widget.title,
@@ -182,6 +188,7 @@ class _MultiplayerQuizHomeScreenState
       return;
     }
     await _run(() async {
+      if (!await _watchEntryAd()) return;
       final room =
           await ref.read(multiplayerQuizRepositoryProvider).joinRoom(code);
       await _openRoom(room);
@@ -207,6 +214,16 @@ class _MultiplayerQuizHomeScreenState
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<bool> _watchEntryAd() async {
+    final result = await AdService.instance.showMultiplayerEntryRewardedAd();
+    if (!mounted) return false;
+    if (result == RewardedAdResult.dismissed) {
+      _showMessage('Complete the ad to continue.');
+      return false;
+    }
+    return true;
   }
 
   void _showMessage(String message) {
@@ -360,7 +377,11 @@ class _MultiplayerQuizRoomScreenState
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        const AdaptiveAdBanner(
+          placement: AdBannerPlacement.multiplayerLobby,
+          padding: EdgeInsets.only(top: 8, bottom: 24),
+          loadDelay: Duration(milliseconds: 500),
+        ),
         Text(
           'Players (${players.length}/${room.maxPlayers})',
           style: Theme.of(context).textTheme.titleMedium?.copyWith(

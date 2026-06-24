@@ -135,6 +135,14 @@ class AdService {
   }
 
   Future<RewardedAdResult> showQuizRewardedAd() async {
+    return _showRewardedAd();
+  }
+
+  Future<RewardedAdResult> showMultiplayerEntryRewardedAd() async {
+    return _showRewardedAd();
+  }
+
+  Future<RewardedAdResult> _showRewardedAd() async {
     final ad = _rewardedAd;
     if (ad == null || _isShowingFullScreenAd) {
       _loadRewardedAd();

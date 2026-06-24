@@ -9,10 +9,11 @@ enum AdBannerPlacement {
   download,
   reader,
   quiz,
+  multiplayerHome,
+  multiplayerLobby,
 }
 
 abstract final class AdConfig {
-
   // Test unit id
   // static const _androidHomeBanner = 'ca-app-pub-3940256099942544/9214589741';
   // static const _androidGradeBookBanner = 'ca-app-pub-3940256099942544/9214589741';
@@ -20,9 +21,11 @@ abstract final class AdConfig {
   // static const _androidDownloadBanner = 'ca-app-pub-3940256099942544/9214589741';
   // static const _androidReaderBanner = 'ca-app-pub-3940256099942544/9214589741';
   // static const _androidQuizBanner = 'ca-app-pub-3940256099942544/9214589741';
+  // static const _androidMultiplayerHomeBanner = 'ca-app-pub-3940256099942544/9214589741';
+  // static const _androidMultiplayerLobbyBanner = 'ca-app-pub-3940256099942544/9214589741';
   // static const _androidAppOpen = 'ca-app-pub-3940256099942544/9257395921';
   // static const _androidRewarded = 'ca-app-pub-3940256099942544/5224354917';
-  
+
   // corrent android unit id
 
   static const _androidHomeBanner = 'ca-app-pub-8011674951494696/8312993039';
@@ -31,6 +34,8 @@ abstract final class AdConfig {
   static const _androidDownloadBanner = 'ca-app-pub-8011674951494696/4170948875';
   static const _androidReaderBanner = 'ca-app-pub-8011674951494696/6604490262';
   static const _androidQuizBanner = 'ca-app-pub-8011674951494696/2665245253';
+  static const _androidMultiplayerHomeBanner = 'ca-app-pub-8011674951494696/4370871298';
+  static const _androidMultiplayerLobbyBanner = 'ca-app-pub-8011674951494696/7957772839';
   static const _androidAppOpen = 'ca-app-pub-8011674951494696/7689241143';
   static const _androidRewarded = 'ca-app-pub-8011674951494696/2726130955';
 
@@ -72,6 +77,14 @@ abstract final class AdConfig {
             'ADMOB_IOS_BANNER_QUIZ_ID',
             defaultValue: _iosTestBanner,
           ),
+        AdBannerPlacement.multiplayerHome => const String.fromEnvironment(
+            'ADMOB_IOS_BANNER_MULTIPLAYER_HOME_ID',
+            defaultValue: _iosTestBanner,
+          ),
+        AdBannerPlacement.multiplayerLobby => const String.fromEnvironment(
+            'ADMOB_IOS_BANNER_MULTIPLAYER_LOBBY_ID',
+            defaultValue: _iosTestBanner,
+          ),
       };
     }
 
@@ -99,6 +112,14 @@ abstract final class AdConfig {
       AdBannerPlacement.quiz => const String.fromEnvironment(
           'ADMOB_ANDROID_BANNER_QUIZ_ID',
           defaultValue: _androidQuizBanner,
+        ),
+      AdBannerPlacement.multiplayerHome => const String.fromEnvironment(
+          'ADMOB_ANDROID_BANNER_MULTIPLAYER_HOME_ID',
+          defaultValue: _androidMultiplayerHomeBanner,
+        ),
+      AdBannerPlacement.multiplayerLobby => const String.fromEnvironment(
+          'ADMOB_ANDROID_BANNER_MULTIPLAYER_LOBBY_ID',
+          defaultValue: _androidMultiplayerLobbyBanner,
         ),
     };
   }

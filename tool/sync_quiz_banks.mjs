@@ -27,7 +27,7 @@ const workers = Array.from({length: Math.min(3, sources.length)}, async () => {
           'x-quiz-sync-key': secret.trim(),
         },
         body: JSON.stringify({
-          spreadsheetId: `1${source.quizKey}`,
+          spreadsheetId: spreadsheetIdFromQuizKey(source.quizKey),
           title: source.title,
           questions,
         }),
@@ -54,6 +54,14 @@ function argument(name) {
   return index === -1 ? null : process.argv[index + 1];
 }
 
+function spreadsheetIdFromQuizKey(value) {
+  const trimmed = String(value ?? '').trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('_')) return `1${trimmed.slice(1)}`;
+  if (trimmed.startsWith('1')) return trimmed;
+  return `1${trimmed}`;
+}
+
 function quizSources(value) {
   const sources = [];
   for (const tabs of Object.values(value.chapterGroups ?? {})) {
@@ -74,7 +82,8 @@ function quizSources(value) {
 }
 
 async function loadQuestions(quizKey) {
-  const url = new URL(`https://docs.google.com/spreadsheets/d/1${quizKey}/export`);
+  const spreadsheetId = spreadsheetIdFromQuizKey(quizKey);
+  const url = new URL(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/export`);
   url.searchParams.set('format', 'csv');
   url.searchParams.set('sheet', 'Quiz');
   const response = await fetch(url, {redirect: 'follow'});

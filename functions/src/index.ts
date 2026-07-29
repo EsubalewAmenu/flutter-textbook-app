@@ -14,6 +14,7 @@ import {
   onRequest,
   Request,
 } from "firebase-functions/v2/https";
+import {fetchQuizQuestions, normalizeQuizKey, quizBankCandidates} from "./quiz_utils";
 
 initializeApp();
 
@@ -84,11 +85,6 @@ function roomCode(): string {
   return code;
 }
 
-function normalizeQuizKey(value: string): string {
-  if (value.startsWith("1") || value.startsWith("_")) return value.slice(1);
-  return value;
-}
-
 function shuffled<T>(values: T[]): T[] {
   const copy = [...values];
   for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -151,13 +147,42 @@ async function createRoomForProfile(
 ): Promise<Record<string, string>> {
   const quizKey = normalizeQuizKey(requiredString(data, "quizKey", 120));
   const title = requiredString(data, "title", 180);
-  const bankRef = db.collection("quizBanks").doc(quizKey);
-  const bank = await bankRef.get();
-  if (!bank.exists) {
-    throw new HttpsError(
-      "failed-precondition",
-      "This chapter has not been synced for multiplayer yet.",
-    );
+  let bankRef = db.collection("quizBanks").doc(quizKey);
+  let bankDoc = await bankRef.get();
+  if (!bankDoc.exists) {
+    const candidates = quizBankCandidates(requiredString(data, "quizKey", 120));
+    for (const candidate of candidates) {
+      const candidateRef = db.collection("quizBanks").doc(candidate);
+      const candidateDoc = await candidateRef.get();
+      if (candidateDoc.exists) {
+        bankRef = candidateRef;
+        bankDoc = candidateDoc;
+        break;
+      }
+    }
+  }
+  if (!bankDoc.exists) {
+    const questions = await fetchQuizQuestions(requiredString(data, "quizKey", 120));
+    if (questions.length === 0) {
+      throw new HttpsError(
+        "failed-precondition",
+        "This chapter has not been synced for multiplayer yet.",
+      );
+    }
+
+    const batch = db.batch();
+    batch.set(bankRef, {
+      title,
+      questionCount: questions.length,
+      syncedAt: Timestamp.now(),
+      source: "google-sheets",
+    });
+    questions.forEach((question, index) => {
+      const id = `q_${String(index + 1).padStart(4, "0")}`;
+      batch.set(bankRef.collection("questions").doc(id), question);
+    });
+    await batch.commit();
+    bankDoc = await bankRef.get();
   }
 
   const questionSnapshot = await bankRef.collection("questions").limit(250).get();
@@ -241,7 +266,9 @@ export const createRoomHttp = onRequest(
         });
         return;
       }
-      response.status(500).json({error: "Could not create room."});
+      const message = error instanceof Error ? error.message : "Could not create room.";
+      console.error("createRoomHttp failed", message);
+      response.status(500).json({error: message});
     }
   },
 );

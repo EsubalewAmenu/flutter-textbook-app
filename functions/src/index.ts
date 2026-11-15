@@ -55,7 +55,7 @@ async function requireAuth(request: CallableRequest<CallableData>): Promise<Auth
 
   const idToken = request.data.idToken;
   if (typeof idToken !== "string" || !idToken.trim()) {
-    throw new HttpsError("unauthenticated", "Google Sign-In is required.");
+    throw new HttpsError("unauthenticated", "Sign-in is required.");
   }
 
   const token = await getAuth().verifyIdToken(idToken);
@@ -132,7 +132,7 @@ async function profileFromHttpRequest(
   const header = request.get("authorization");
   const match = /^Bearer\s+(.+)$/i.exec(header ?? "");
   if (!match) {
-    throw new HttpsError("unauthenticated", "Google Sign-In is required.");
+    throw new HttpsError("unauthenticated", "Sign-in is required.");
   }
   const token = await getAuth().verifyIdToken(match[1]);
   const displayName = typeof token.name === "string" && token.name.trim() ?
@@ -584,6 +584,46 @@ export const leaveRoom = onCall(
         transaction.update(playerRef, {connected: false});
       }
     });
+    return {ok: true};
+  },
+);
+
+// The client reauthenticates before this operation. Only the caller's own
+// identity is accepted; never take a target uid from request.data.
+export const deleteMyAccount = onCall(
+  {...callableOptions, enforceAppCheck: true, timeoutSeconds: 120},
+  async (request) => {
+    if (!request.auth) throw new HttpsError("unauthenticated", "Sign in first.");
+    const authTime = Number(request.auth.token.auth_time);
+    if (!Number.isFinite(authTime) || Date.now() / 1000 - authTime > 300) {
+      throw new HttpsError("unauthenticated", "Please verify your sign-in again.");
+    }
+    const uid = request.auth.uid;
+    const [players, submissions, hostedRooms] = await Promise.all([
+      db.collectionGroup("players").where("uid", "==", uid).get(),
+      db.collectionGroup("submissions").where("uid", "==", uid).get(),
+      db.collection("rooms").where("hostUid", "==", uid).get(),
+    ]);
+    const writer = db.bulkWriter();
+    const writes: Promise<unknown>[] = [];
+    for (const doc of players.docs) writes.push(writer.delete(doc.ref));
+    for (const doc of submissions.docs) writes.push(writer.delete(doc.ref));
+    for (const doc of hostedRooms.docs) {
+      writes.push(writer.update(doc.ref, {
+        hostUid: "",
+        status: "cancelled",
+        phase: "cancelled",
+      }));
+    }
+    // Propagate failed writes; never report success with retained profile data.
+    writer.onWriteError((error) => error.failedAttempts < 3);
+    const resultsPromise = Promise.allSettled(writes);
+    await writer.close();
+    const results = await resultsPromise;
+    if (results.some((result) => result.status === "rejected")) {
+      throw new HttpsError("internal", "Could not delete all account data. Please try again.");
+    }
+    await getAuth().deleteUser(uid);
     return {ok: true};
   },
 );

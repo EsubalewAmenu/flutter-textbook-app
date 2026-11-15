@@ -144,7 +144,7 @@ class MultiplayerQuizRepository {
       );
     } on FirebaseAuthException {
       throw const MultiplayerQuizException(
-        'Google Sign-In is required. Please sign out and sign in again.',
+        'Sign-in is required. Please sign out and sign in again.',
       );
     } on FirebaseException catch (error) {
       final message = error.message?.toLowerCase() ?? '';

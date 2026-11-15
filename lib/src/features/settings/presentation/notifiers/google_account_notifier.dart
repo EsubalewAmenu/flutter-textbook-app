@@ -19,11 +19,11 @@ const _googleIosClientId = String.fromEnvironment(
 Future<void>? _googleSignInInitialization;
 
 final googleAccountNotifierProvider =
-    AsyncNotifierProvider<GoogleAccountNotifier, GoogleSignInAccount?>(
+    AsyncNotifierProvider<GoogleAccountNotifier, User?>(
   GoogleAccountNotifier.new,
 );
 
-class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
+class GoogleAccountNotifier extends AsyncNotifier<User?> {
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
   StreamSubscription<GoogleSignInAuthenticationEvent>? _subscription;
 
@@ -39,7 +39,7 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
   }
 
   @override
-  Future<GoogleSignInAccount?> build() async {
+  Future<User?> build() async {
     if (!isConfigured) return null;
 
     await (_googleSignInInitialization ??= _googleSignIn.initialize(
@@ -52,11 +52,14 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
     );
     ref.onDispose(() => _subscription?.cancel());
 
+    if (AppFirebase.isReady && FirebaseAuth.instance.currentUser != null) {
+      return FirebaseAuth.instance.currentUser;
+    }
     final restore = _googleSignIn.attemptLightweightAuthentication();
     if (restore == null) return null;
     final account = await restore;
     await _syncFirebaseAccount(account);
-    return account;
+    return FirebaseAuth.instance.currentUser;
   }
 
   Future<void> signIn() async {
@@ -73,7 +76,7 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
     try {
       final account = await _googleSignIn.authenticate();
       await _syncFirebaseAccount(account);
-      state = AsyncData(account);
+      state = AsyncData(FirebaseAuth.instance.currentUser);
     } on GoogleSignInException catch (error, stackTrace) {
       if (error.code == GoogleSignInExceptionCode.canceled ||
           error.code == GoogleSignInExceptionCode.interrupted) {
@@ -84,6 +87,67 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
       rethrow;
     } catch (error, stackTrace) {
       state = AsyncError(error, stackTrace);
+      rethrow;
+    }
+  }
+
+  bool get supportsApple =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS);
+
+  Future<void> signInWithApple() async {
+    if (!AppFirebase.isReady) {
+      throw StateError('Account service is unavailable. Please try again.');
+    }
+    state = const AsyncLoading();
+    try {
+      final provider = AppleAuthProvider()
+        ..addScope('email')
+        ..addScope('name');
+      final result = await FirebaseAuth.instance.signInWithProvider(provider);
+      state = AsyncData(result.user);
+    } catch (error) {
+      state = AsyncData(FirebaseAuth.instance.currentUser);
+      if (error is FirebaseAuthException &&
+          (error.code == 'canceled' ||
+              error.code == 'web-context-cancelled' ||
+              error.code == 'sign-in-cancelled')) {
+        return;
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> deleteAccount() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    state = const AsyncLoading();
+    try {
+      if (user.providerData
+          .any((provider) => provider.providerId == 'apple.com')) {
+        final result =
+            await user.reauthenticateWithProvider(AppleAuthProvider());
+        final code = result.additionalUserInfo?.authorizationCode;
+        if (code == null || code.isEmpty) {
+          throw StateError(
+              'Apple authorization was not completed. Please try again.',
+          );
+        }
+        await FirebaseAuth.instance.revokeTokenWithAuthorizationCode(code);
+      } else {
+        final account = await _googleSignIn.authenticate();
+        final token = account.authentication.idToken;
+        if (token == null) throw StateError('Please sign in again.');
+        await user.reauthenticateWithCredential(
+          GoogleAuthProvider.credential(idToken: token),
+        );
+      }
+      await user.getIdToken(true);
+      await AppFirebase.functions.httpsCallable('deleteMyAccount').call<void>();
+      await signOut();
+    } catch (error) {
+      state = AsyncData(FirebaseAuth.instance.currentUser);
       rethrow;
     }
   }
@@ -121,7 +185,7 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
       case GoogleSignInAuthenticationEventSignIn():
         unawaited(_applySignedInAccount(event.user));
       case GoogleSignInAuthenticationEventSignOut():
-        state = const AsyncData(null);
+        state = AsyncData(AppFirebase.isReady ? FirebaseAuth.instance.currentUser : null);
     }
   }
 
@@ -132,7 +196,7 @@ class GoogleAccountNotifier extends AsyncNotifier<GoogleSignInAccount?> {
   Future<void> _applySignedInAccount(GoogleSignInAccount account) async {
     try {
       await _syncFirebaseAccount(account);
-      state = AsyncData(account);
+      state = AsyncData(FirebaseAuth.instance.currentUser);
     } catch (error, stackTrace) {
       state = AsyncError(error, stackTrace);
     }

@@ -72,14 +72,14 @@ class _MultiplayerQuizHomeScreenState
         const Icon(Icons.groups_rounded, size: 56),
         const SizedBox(height: 16),
         Text(
-          'Google Sign-In is required',
+          'Sign in to play together',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
         ),
         const SizedBox(height: 8),
         const Text(
-          'Your Google account identifies you inside the room. Solo quizzes remain available without signing in.',
+          'Your account identifies you inside the room. Solo quizzes remain available without signing in.',
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 20),
@@ -97,6 +97,20 @@ class _MultiplayerQuizHomeScreenState
               : const Icon(Icons.login_rounded),
           label: const Text('Sign in with Google'),
         ),
+        if (ref.read(googleAccountNotifierProvider.notifier).supportsApple) ...[
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: account.isLoading
+                ? null
+                : () => _run(
+                      ref
+                          .read(googleAccountNotifierProvider.notifier)
+                          .signInWithApple,
+                    ),
+            icon: const Icon(Icons.apple),
+            label: const Text('Sign in with Apple'),
+          ),
+        ],
       ],
     );
   }

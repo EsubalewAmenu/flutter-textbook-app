@@ -157,21 +157,36 @@ class _GoogleAccountTile extends ConsumerWidget {
       ),
       data: (account) {
         if (account == null) {
-          return ListTile(
-            leading: const Icon(Icons.account_circle_outlined),
-            title: const Text('Google Account'),
-            subtitle: Text(
-              notifier.isConfigured
-                  ? 'Sign in to personalize your experience'
-                  : 'Google Sign-In needs app configuration',
-            ),
-            trailing: TextButton.icon(
-              icon: const Icon(Icons.login),
-              label: const Text('Sign in'),
-              onPressed: notifier.isConfigured
-                  ? () => _runAccountAction(context, notifier.signIn)
-                  : null,
-            ),
+          return Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.account_circle_outlined),
+                title: const Text('Google Account'),
+                subtitle: Text(
+                  notifier.isConfigured
+                      ? 'Sign in to personalize your experience'
+                      : 'Google Sign-In needs app configuration',
+                ),
+                trailing: TextButton.icon(
+                  icon: const Icon(Icons.login),
+                  label: const Text('Sign in'),
+                  onPressed: notifier.isConfigured
+                      ? () => _runAccountAction(context, notifier.signIn)
+                      : null,
+                ),
+              ),
+              if (notifier.supportsApple)
+                ListTile(
+                  leading: const Icon(Icons.apple),
+                  title: const Text('Apple Account'),
+                  trailing: TextButton.icon(
+                    icon: const Icon(Icons.apple),
+                    label: const Text('Sign in with Apple'),
+                    onPressed: () =>
+                        _runAccountAction(context, notifier.signInWithApple),
+                  ),
+                ),
+            ],
           );
         }
 
@@ -181,24 +196,36 @@ class _GoogleAccountTile extends ConsumerWidget {
             : name.split(RegExp(r'\s+')).first;
         return ListTile(
           leading: CircleAvatar(
-            foregroundImage: account.photoUrl == null
+            foregroundImage: account.photoURL == null
                 ? null
-                : NetworkImage(account.photoUrl!),
-            child: account.photoUrl == null
-                ? Text(_accountInitial(account.displayName, account.email))
+                : NetworkImage(account.photoURL!),
+            child: account.photoURL == null
+                ? Text(
+                    _accountInitial(account.displayName, account.email ?? ''),
+                  )
                 : null,
           ),
           title: Text(firstName == null ? 'Hello' : 'Hello $firstName'),
-          subtitle: Text(account.email),
+          subtitle: Text(account.email ?? ''),
           trailing: PopupMenuButton<_AccountAction>(
             tooltip: 'Account options',
             icon: const Icon(Icons.more_vert),
             onSelected: (action) {
               if (action == _AccountAction.signOut) {
                 _runAccountAction(context, notifier.signOut);
+              } else if (action == _AccountAction.deleteAccount) {
+                _confirmDelete(context, notifier);
               }
             },
             itemBuilder: (_) => const [
+              PopupMenuItem(
+                value: _AccountAction.deleteAccount,
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.delete_outline),
+                  title: Text('Delete account'),
+                ),
+              ),
               PopupMenuItem(
                 value: _AccountAction.signOut,
                 child: ListTile(
@@ -212,6 +239,35 @@ class _GoogleAccountTile extends ConsumerWidget {
         );
       },
     );
+  }
+
+  static Future<void> _confirmDelete(
+    BuildContext context,
+    GoogleAccountNotifier notifier,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete your account?'),
+        content: const Text(
+          'This permanently deletes your account and multiplayer profile and answers. '
+          'You will be asked to verify your sign-in. Downloaded books stay on this device.',
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+          ),
+          TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Delete account'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      await _runAccountAction(context, notifier.deleteAccount);
+    }
   }
 
   static Future<void> _runAccountAction(
@@ -230,7 +286,9 @@ class _GoogleAccountTile extends ConsumerWidget {
 
   static String _accountInitial(String? displayName, String email) {
     final value = displayName?.trim().isNotEmpty == true ? displayName! : email;
-    return value.trim().substring(0, 1).toUpperCase();
+    return value.trim().isEmpty
+        ? 'P'
+        : value.trim().substring(0, 1).toUpperCase();
   }
 
   static String _accountErrorMessage(Object error) {
@@ -238,11 +296,11 @@ class _GoogleAccountTile extends ConsumerWidget {
     if (message.contains('configuration') || message.contains('clientid')) {
       return 'Google Sign-In is not configured correctly.';
     }
-    return 'Could not connect to Google. Please try again.';
+    return 'The account action could not be completed. Please try again.';
   }
 }
 
-enum _AccountAction { signOut }
+enum _AccountAction { signOut, deleteAccount }
 
 class _ThemeSwitch extends ConsumerWidget {
   final IconData icon;

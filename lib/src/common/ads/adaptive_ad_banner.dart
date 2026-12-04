@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_ebook_app/src/common/ads/ad_config.dart';
+import 'package:flutter_ebook_app/src/common/ads/ios_ad_privacy.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 class AdaptiveAdBanner extends StatelessWidget {
@@ -75,6 +76,8 @@ class _AdaptiveBannerForWidthState extends State<_AdaptiveBannerForWidth> {
   }
 
   Future<void> _loadBanner() async {
+    if (IosAdPrivacy.applies && !await IosAdPrivacy.canRequestAds()) return;
+    if (!mounted) return;
     if (widget.loadDelay > Duration.zero) {
       await Future<void>.delayed(widget.loadDelay);
       if (!mounted) return;
@@ -93,7 +96,7 @@ class _AdaptiveBannerForWidthState extends State<_AdaptiveBannerForWidth> {
 
     final banner = BannerAd(
       adUnitId: widget.adUnitId,
-      request: const AdRequest(),
+      request: IosAdPrivacy.request,
       size: size,
       listener: BannerAdListener(
         onAdLoaded: (ad) {

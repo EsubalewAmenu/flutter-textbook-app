@@ -1,8 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ebook_app/src/common/ads/ios_ad_privacy.dart';
 import 'package:flutter_ebook_app/src/common/common.dart';
 import 'package:flutter_ebook_app/src/features/settings/presentation/notifiers/notifiers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreenSmall extends StatefulWidget {
   const SettingsScreenSmall({super.key});
@@ -66,6 +68,26 @@ class _SettingsScreenSmallState extends State<SettingsScreenSmall> {
             padding: EdgeInsets.symmetric(horizontal: 10),
             child: Divider(),
           ),
+          if (IosAdPrivacy.applies)
+            ListTile(
+              leading: const Icon(Icons.policy_outlined),
+              title: const Text('Privacy Policy'),
+              onTap: () => launchUrl(
+                Uri.parse('https://datascienceplc.com/privacy-policy'),
+                mode: LaunchMode.externalApplication,
+              ),
+            ),
+          if (IosAdPrivacy.applies)
+            FutureBuilder<bool>(
+              future: IosAdPrivacy.privacyOptionsRequired(),
+              builder: (context, snapshot) => snapshot.data == true
+                  ? const ListTile(
+                      leading: Icon(Icons.privacy_tip_outlined),
+                      title: Text('Ad privacy choices'),
+                      onTap: IosAdPrivacy.showPrivacyOptions,
+                    )
+                  : const SizedBox.shrink(),
+            ),
           ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             shrinkWrap: true,
@@ -255,12 +277,12 @@ class _GoogleAccountTile extends ConsumerWidget {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
           ),
           TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete account'),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete account'),
           ),
         ],
       ),

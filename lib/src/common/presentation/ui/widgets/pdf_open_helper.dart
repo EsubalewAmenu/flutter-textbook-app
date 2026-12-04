@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_ebook_app/src/common/presentation/ui/screens/pdf_reader_screen.dart';
@@ -36,9 +37,10 @@ Future<String> _preparePdfPath({
   required String path,
   required String originalFileName,
 }) async {
-  if (!Platform.isAndroid) {
+  if (defaultTargetPlatform != TargetPlatform.android &&
+      defaultTargetPlatform != TargetPlatform.iOS) {
     throw const FileSystemException(
-      'This reader is currently available on Android only.',
+      'This reader is currently available on Android and iOS only.',
     );
   }
 

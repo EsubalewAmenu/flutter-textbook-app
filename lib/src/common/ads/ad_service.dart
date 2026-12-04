@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_ebook_app/src/common/ads/ad_config.dart';
+import 'package:flutter_ebook_app/src/common/ads/ios_ad_privacy.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 enum RewardedAdResult { earned, dismissed, unavailable }
@@ -28,12 +29,23 @@ class AdService {
   }
 
   Future<void> _initialize() async {
+    if (!await IosAdPrivacy.canRequestAds()) return;
     await MobileAds.instance.initialize();
     unawaited(_loadAppOpenAd());
     _loadRewardedAd();
   }
 
   Future<void> _loadAppOpenAd() {
+    if (IosAdPrivacy.applies) return _loadConsentedAppOpenAd();
+    return _loadAppOpenAdUnchecked();
+  }
+
+  Future<void> _loadConsentedAppOpenAd() async {
+    if (!await IosAdPrivacy.canRequestAds()) return;
+    await _loadAppOpenAdUnchecked();
+  }
+
+  Future<void> _loadAppOpenAdUnchecked() {
     if (_appOpenAd != null || !AdConfig.isSupported) {
       return Future.value();
     }
@@ -43,7 +55,7 @@ class AdService {
     _appOpenLoadFuture = loaded.future;
     AppOpenAd.load(
       adUnitId: AdConfig.appOpenUnitId,
-      request: const AdRequest(),
+      request: IosAdPrivacy.request,
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpenAd = ad;
@@ -123,10 +135,23 @@ class AdService {
   }
 
   void _loadRewardedAd() {
+    if (IosAdPrivacy.applies) {
+      unawaited(_loadConsentedRewardedAd());
+      return;
+    }
+    _loadRewardedAdUnchecked();
+  }
+
+  Future<void> _loadConsentedRewardedAd() async {
+    if (!await IosAdPrivacy.canRequestAds()) return;
+    _loadRewardedAdUnchecked();
+  }
+
+  void _loadRewardedAdUnchecked() {
     if (_rewardedAd != null || !AdConfig.isSupported) return;
     RewardedAd.load(
       adUnitId: AdConfig.rewardedUnitId,
-      request: const AdRequest(),
+      request: IosAdPrivacy.request,
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) => _rewardedAd = ad,
         onAdFailedToLoad: (_) => _rewardedAd = null,
